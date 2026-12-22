@@ -7,23 +7,29 @@
 //   node src/cli.mjs status
 //       Print where the court stands.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { courtWorkflow, createCourt, createRunner, readCheckpoint } from "./court.mjs";
 import { nightOf } from "./log.mjs";
+import { inside } from "./safety.mjs";
 
 const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: {
     minutes: { type: "string", default: "25" },
-    config: { type: "string", default: "court.config.json" },
-    root: { type: "string", default: process.cwd() }
+    config: { type: "string", default: "court.config.json" }
   }
 });
 
-const root = resolve(values.root);
-const config = JSON.parse(readFileSync(resolve(root, values.config), "utf8"));
+// The court works in the folder it is started in, and reads its config only from inside it.
+const root = process.cwd();
+const config = JSON.parse(readFileSync(inside(root, values.config), "utf8"));
 const command = positionals[0] ?? "shift";
+const minutes = Number(values.minutes);
+if (!Number.isFinite(minutes) || minutes <= 0 || minutes > 360) {
+  console.error("--minutes must be a number from 1 to 360");
+  process.exit(2);
+}
 
 function courtState(court) {
   const file = join(court.paths.state, "court.json");
@@ -118,10 +124,10 @@ function status() {
   console.log(`ledger entries: ${court.ledger.entries().length}`);
 }
 
-if (command === "shift") await shift(Number(values.minutes));
+if (command === "shift") await shift(minutes);
 else if (command === "status") status();
 else {
-  console.error(`unknown command: ${command}`);
+  console.error("unknown command: use shift or status");
   process.exit(2);
 }
 // keep the process from waiting on idle handles once the shift is over

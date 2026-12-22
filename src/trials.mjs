@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { startPressure } from "./pressure.mjs";
 import { run } from "./proc.mjs";
+import { withoutSecrets } from "./safety.mjs";
 
 const EXCERPT_CHARS = 600;
 
@@ -51,7 +52,7 @@ export async function runRound({ config, targetDir, files, condition }) {
   try {
     const result = await run(command, args, {
       cwd: targetDir,
-      env: { ...process.env, CI: "1", FORCE_COLOR: "0" },
+      env: { ...withoutSecrets(), CI: "1", FORCE_COLOR: "0" },
       timeoutMs: (config.trials.roundTimeoutSeconds ?? 600) * 1000
     });
     let parsed = { results: {}, failures: {} };

@@ -28,7 +28,13 @@ jobs:
 
       - name: Install Tirion CLI
         run: |
-          curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh -s -- --no-shell-update
+          # the installer is pinned to one commit and checked against its SHA-256 before it runs;
+          # it then checks the release's own signature
+          installer="$RUNNER_TEMP/tirion-install.sh"
+          curl --proto '=https' --tlsv1.2 -fsS -o "$installer" \
+            https://raw.githubusercontent.com/tirioncode/tirion/b444b88eeaa0f5767c575011a77dfcdf78b6b376/install.sh
+          echo "a23306f3cc679eca5a225a3b2da5a92ebcfccba6db4b08c02101a98c74ad34fb  $installer" | sha256sum --check --strict
+          sh "$installer" --no-shell-update --version 0.6.0.998
           echo "TIRION_BIN=$HOME/.local/bin/tirion" >> "$GITHUB_ENV"
 
       - name: Point Tirion at Gemini, with telemetry and traces off

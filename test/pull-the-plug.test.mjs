@@ -16,7 +16,7 @@ const STAND_IN = join(REPO, "test", "fixtures", "stand-in-tirion.mjs");
 function shift(root, minutes) {
   const env = { ...process.env, TIRION_BIN: STAND_IN };
   delete env.GEMINI_API_KEY; // keyless: the analyst and the clerk are stand-ins too
-  return spawn(process.execPath, [CLI, "shift", "--minutes", String(minutes), "--config", "examples/demo.config.json", "--root", root], { env, stdio: "ignore" });
+  return spawn(process.execPath, [CLI, "shift", "--minutes", String(minutes), "--config", "examples/demo.config.json"], { cwd: root, env, stdio: "ignore" });
 }
 
 const rounds = (root) =>

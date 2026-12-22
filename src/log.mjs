@@ -2,6 +2,7 @@
 // morning without opening any other file.
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
+import { redact } from "./safety.mjs";
 
 const TIME_ZONE = process.env.COURT_TIME_ZONE ?? "Asia/Kolkata";
 
@@ -37,7 +38,7 @@ export class NightLog {
 
   write(tag, message) {
     this.count += 1;
-    const line = `[${clock()}] #${String(this.count).padStart(4, "0")} ${tag.padEnd(9)} ${message}`;
+    const line = `[${clock()}] #${String(this.count).padStart(4, "0")} ${tag.padEnd(9)} ${redact(message).replaceAll(/[\r\n]+/g, " ")}`;
     appendFileSync(this.file, `${line}\n`);
     console.log(line);
   }

@@ -29,7 +29,8 @@ import {
 } from "@future-agi/omega-core";
 import { functionModel } from "@future-agi/omega-core/testing";
 import { Ledger, tally } from "./ledger.mjs";
-import { NightLog } from "./log.mjs";
+import { NightLog, nightOf } from "./log.mjs";
+import { inside, sittingNumber, withoutSecrets } from "./safety.mjs";
 import { run } from "./proc.mjs";
 import { classify, fisherImprovement, wilson } from "./stats.mjs";
 import { applyPatch, askTirion, resetTarget, writeText } from "./tirion.mjs";
@@ -56,7 +57,7 @@ export function createCourt({ root = process.cwd(), config, deadline, log, model
   mkdirSync(paths.state, { recursive: true });
   const ledger = new Ledger(join(paths.state, "ledger.jsonl"));
   const nightLog = log ?? new NightLog(join(paths.runs, "night-shift.log"));
-  const court = { root, config, deadline, paths, ledger, log: nightLog };
+  const court = { root, config, deadline, paths, ledger, log: nightLog, night: nightOf() };
   court.timeLeft = () => deadline - Date.now();
   court.mustStop = (seconds = 0) => court.timeLeft() < seconds * 1000;
   court.model = model ?? pickModel(config);
@@ -130,7 +131,7 @@ async function ensureTarget(court) {
   if (config.install.length > 0) {
     log.write("docket", `installing ${config.target.name}'s dependencies`);
     const [command, ...args] = config.install;
-    const installed = await run(command, args, { cwd: paths.target, timeoutMs: 1_800_000, env: { ...process.env, COREPACK_ENABLE_DOWNLOAD_PROMPT: "0" } });
+    const installed = await run(command, args, { cwd: paths.target, timeoutMs: 1_800_000, env: { ...withoutSecrets(), COREPACK_ENABLE_DOWNLOAD_PROMPT: "0" } });
     if (installed.code !== 0) throw new Error(`install failed: ${installed.stderr.slice(-600)}`);
   }
   writeFileSync(marker, new Date().toISOString());
@@ -157,18 +158,23 @@ export function resolveFiles(targetDir, plan) {
     .sort((a, b) => a.localeCompare(b));
 }
 
-async function docket(court, { sitting, night }) {
-  await ensureTarget(court);
-  const chosen = sittingPlan(court.config, sitting);
-  const plan = { ...chosen, files: resolveFiles(court.paths.target, chosen) };
-  const scope = `${plan.files.length} test files`;
-  court.log.write("docket", `night ${night}, sitting ${sitting} (${plan.name}): ${scope}, ${plan.rounds} rounds`);
-  return { night, sitting, files: plan.files, rounds: plan.rounds, name: plan.name };
+/** This sitting's plan, with its files found in the target. Everything comes from the config. */
+function planFor(court, sitting) {
+  const chosen = sittingPlan(court.config, sittingNumber(sitting));
+  return { ...chosen, files: resolveFiles(court.paths.target, chosen) };
 }
 
-async function trials(court, { sitting, files, rounds: total }) {
+async function docket(court, { sitting }) {
+  await ensureTarget(court);
+  const plan = planFor(court, sitting);
+  court.log.write("docket", `night ${court.night}, sitting ${sitting} (${plan.name}): ${plan.files.length} test files, ${plan.rounds} rounds`);
+  return { night: court.night, sitting: sittingNumber(sitting), files: plan.files.length, rounds: plan.rounds, name: plan.name };
+}
+
+async function trials(court, { sitting }) {
   const { config, ledger, log } = court;
-  const phase = `sitting-${sitting}:trials`;
+  const { files, rounds: total } = planFor(court, sitting);
+  const phase = `sitting-${sittingNumber(sitting)}:trials`;
   for (let round = 1; round <= total; round += 1) {
     if (ledger.hasRound(phase, round)) continue;
     if (court.mustStop(config.trials.stopMarginSeconds ?? 90)) throw new Adjourned(`trials round ${round}/${total}`);
@@ -248,37 +254,46 @@ function caseId(testId) {
   return testId.replaceAll(/[^a-zA-Z0-9]+/g, "-").replaceAll(/(^-|-$)/g, "").slice(0, 80).toLowerCase();
 }
 
-async function fix(court, { sitting, night, indictment }) {
+/** The fixes on record for a sitting. Later steps read them here, never from a model's answer. */
+function fixesOnRecord(ledger, sitting) {
+  return ledger.entries().filter((e) => e.kind === "fix" && e.sitting === sitting).map((e) => e.fix);
+}
+
+/**
+ * Match the analyst's charges to tests the ledger knows. The analyst only chooses among real
+ * suspects: names, paths and patch files all come from the record.
+ */
+function chargedSuspects(court, sitting, indictment) {
+  const { config, ledger } = court;
+  const suspects = buildEvidence(trialRounds(ledger), config.fix.maxSuspects ?? 5).suspects.filter((s) => s.class === "flaky");
+  const fixedBefore = new Set(ledger.entries().filter((e) => e.kind === "fix" && e.sitting !== sitting && e.fix.ok).map((e) => e.fix.testId));
+  const charges = readIndictment(indictment).filter((c) => c.fixable && c.verdict === "flaky");
+  return suspects
+    .filter((s) => !fixedBefore.has(s.testId))
+    .flatMap((s) => {
+      const charge = charges.find((c) => c.testId === s.testId);
+      return charge ? [{ ...s, hypothesis: String(charge.hypothesis ?? "").slice(0, 300) }] : [];
+    })
+    .slice(0, config.fix.maxCases);
+}
+
+async function fix(court, { sitting: given, indictment }) {
   const { config, ledger, log, paths } = court;
-  const suspects = buildEvidence(trialRounds(ledger), config.fix.maxSuspects ?? 5).suspects;
-  const earlier = ledger.entries().filter((e) => e.kind === "fix" && e.sitting !== sitting && e.fix.ok);
-  const charged = readIndictment(indictment).filter((c) => c.fixable && c.verdict === "flaky" && !earlier.some((e) => e.fix.testId === c.testId));
-  const fixes = [];
-  for (const charge of charged.slice(0, config.fix.maxCases)) {
-    const suspect = suspects.find((s) => s.testId === charge.testId);
-    if (!suspect) continue;
-    const id = caseId(charge.testId);
-    const done = ledger.entries().find((e) => e.kind === "fix" && e.sitting === sitting && e.caseId === id);
-    if (done) {
-      fixes.push(done.fix);
-      continue;
-    }
-    if (process.env.TIRION_BIN && court.mustStop(config.fix.timeoutSeconds + 60)) throw new Adjourned(`the fix for ${shortName(charge.testId)}`);
-    log.write("fix", `Tirion is working on ${shortName(charge.testId)} (${charge.hypothesis})`);
-    const patchFile = join(paths.runs, night, "patches", `sitting-${sitting}-${id}.diff`);
-    const answer = await askTirion({
-      suspect: { ...suspect, hypothesis: charge.hypothesis },
-      targetDir: paths.target,
-      patchFile,
-      timeoutSeconds: config.fix.timeoutSeconds
-    });
-    const result = { caseId: id, testId: charge.testId, hypothesis: charge.hypothesis, ...answer, patchFile: answer.ok ? patchFile : null };
+  const sitting = sittingNumber(given);
+  const charged = chargedSuspects(court, sitting, indictment);
+  for (const suspect of charged) {
+    const id = caseId(suspect.testId);
+    if (fixesOnRecord(ledger, sitting).some((f) => f.caseId === id)) continue;
+    if (process.env.TIRION_BIN && court.mustStop(config.fix.timeoutSeconds + 60)) throw new Adjourned(`the fix for ${shortName(suspect.testId)}`);
+    log.write("fix", `Tirion is working on ${shortName(suspect.testId)} (${suspect.hypothesis})`);
+    const patchFile = join(paths.runs, court.night, "patches", `sitting-${sitting}-${id}.diff`);
+    const answer = await askTirion({ suspect, targetDir: paths.target, patchFile, timeoutSeconds: config.fix.timeoutSeconds });
+    const result = { caseId: id, testId: suspect.testId, hypothesis: suspect.hypothesis, ...answer, patchFile: answer.ok ? patchFile : null };
     ledger.record({ kind: "fix", sitting, caseId: id, fix: result });
-    log.write("fix", answer.ok ? `Tirion changed ${answer.linesChanged} lines for ${shortName(charge.testId)}` : `no fix for ${shortName(charge.testId)}: ${answer.reason}`);
-    fixes.push(result);
+    log.write("fix", answer.ok ? `Tirion changed ${answer.linesChanged} lines for ${shortName(suspect.testId)}` : `no fix for ${shortName(suspect.testId)}: ${answer.reason}`);
   }
   if (charged.length === 0) log.write("fix", "nothing to fix this sitting");
-  return { fixes };
+  return { fixes: fixesOnRecord(ledger, sitting) };
 }
 
 async function retrialRounds(court, { sitting, fix: f }) {
@@ -289,7 +304,7 @@ async function retrialRounds(court, { sitting, fix: f }) {
   const missing = Array.from({ length: total }, (_, i) => i + 1).filter((round) => !ledger.hasRound(phase, round));
   if (missing.length === 0) return true;
   await resetTarget(paths.target);
-  if (!(await applyPatch(paths.target, f.patchFile))) {
+  if (!(await applyPatch(paths.target, inside(paths.runs, f.patchFile)))) {
     log.write("retrial", `the patch for ${shortName(f.testId)} no longer applies`);
     return false;
   }
@@ -316,22 +331,32 @@ function beforeAndAfter(ledger, sitting, f) {
   return { caseId: f.caseId, testId: f.testId, before: b, after: a, p: fisherImprovement(b, a) };
 }
 
-async function retrial(court, { sitting, fixes }) {
+async function retrialResults(court, sitting) {
   const results = [];
-  for (const f of (fixes ?? []).filter((x) => x.ok)) {
+  for (const f of fixesOnRecord(court.ledger, sitting).filter((x) => x.ok)) {
     if (await retrialRounds(court, { sitting, fix: f })) results.push(beforeAndAfter(court.ledger, sitting, f));
   }
-  return { results };
+  return results;
 }
 
-async function report(court, { night, sitting, files, evidenceBrief, fixes, retrials, verdict }) {
-  const { paths, log } = court;
-  const sittingFile = join(paths.runs, night, `sitting-${sitting}.md`);
-  writeText(sittingFile, renderSitting({ night, sitting, files, evidence: JSON.parse(evidenceBrief), fixes, retrials, verdict }));
-  const morning = join(paths.runs, night, "morning-report.md");
-  writeText(morning, renderMorningReport({ night, ledger: court.ledger, runsDir: join(paths.runs, night), config: court.config }));
+async function retrial(court, { sitting }) {
+  return { results: await retrialResults(court, sittingNumber(sitting)) };
+}
+
+async function report(court, { sitting: given, verdict }) {
+  const { paths, log, night } = court;
+  const sitting = sittingNumber(given);
+  const plan = planFor(court, sitting);
+  const rounds = trialRounds(court.ledger);
+  const evidenceNow = { rounds: rounds.length, suspects: buildEvidence(rounds, court.config.fix.maxSuspects ?? 5).suspects };
+  const retrials = fixesOnRecord(court.ledger, sitting)
+    .filter((f) => f.ok)
+    .map((f) => beforeAndAfter(court.ledger, sitting, f));
+  const nightDir = join(paths.runs, night);
+  writeText(join(nightDir, `sitting-${sitting}.md`), renderSitting({ night, sitting, files: plan.files, evidence: evidenceNow, fixes: fixesOnRecord(court.ledger, sitting), retrials, verdict: String(verdict ?? "") }));
+  writeText(join(nightDir, "morning-report.md"), renderMorningReport({ night, ledger: court.ledger, runsDir: nightDir, config: court.config }));
   log.write("report", `sitting ${sitting} closed; morning report updated at runs/${night}/morning-report.md`);
-  return { sittingFile, morning };
+  return { night, sitting };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -340,18 +365,14 @@ async function report(court, { night, sitting, files, evidenceBrief, fixes, retr
 
 function courtTools(court) {
   const wrap = (name, description, inputSchema, fn) => tool({ name, description, inputSchema, execute: (args) => fn(court, args) });
+  const bySitting = { sitting: "number" };
   return [
-    wrap("docket", "Prepare the target and pick this sitting's test files.", { sitting: "number", night: "string" }, docket),
-    wrap("trials", "Run the docket's test files repeatedly, calm and under load.", { sitting: "number", files: "array", rounds: "number" }, trials),
-    wrap("evidence", "Fold the trial record into per-test numbers.", { sitting: "number" }, evidence),
-    wrap("fix", "Have Tirion fix each charged test.", { sitting: "number", night: "string", indictment: "string" }, fix),
-    wrap("retrial", "Put each fix on trial again.", { sitting: "number", fixes: "array" }, retrial),
-    wrap(
-      "report",
-      "Write the sitting's record and the morning report.",
-      { night: "string", sitting: "number", files: "array", evidenceBrief: "string", fixes: "array", retrials: "array", verdict: "string" },
-      report
-    )
+    wrap("docket", "Prepare the target and pick this sitting's test files.", bySitting, docket),
+    wrap("trials", "Run the docket's test files repeatedly, calm and under load.", bySitting, trials),
+    wrap("evidence", "Fold the trial record into per-test numbers.", bySitting, evidence),
+    wrap("fix", "Have Tirion fix each charged test.", { sitting: "number", indictment: "string" }, fix),
+    wrap("retrial", "Put each fix on trial again.", bySitting, retrial),
+    wrap("report", "Write the sitting's record and the morning report.", { sitting: "number", verdict: "string" }, report)
   ];
 }
 
@@ -385,29 +406,19 @@ export function courtWorkflow(model) {
     name: "Flake Court sitting",
     steps: [
       inputStep(),
-      toolStep("docket", "docket", { arguments: { sitting: "{{input.sitting}}", night: "{{input.night}}" }, retry: { maxAttempts: 2, backoffMs: 5_000 } }),
-      toolStep("trials", "trials", { arguments: { sitting: "{{input.sitting}}", files: "{{nodes.docket.content.files}}", rounds: "{{nodes.docket.content.rounds}}" } }),
+      toolStep("docket", "docket", { arguments: { sitting: "{{input.sitting}}" }, retry: { maxAttempts: 2, backoffMs: 5_000 } }),
+      toolStep("trials", "trials", { arguments: { sitting: "{{input.sitting}}" } }),
       toolStep("evidence", "evidence", { arguments: { sitting: "{{input.sitting}}" } }),
       agentStep("indictment", ANALYST(model), {
         input: "Decide each suspect. EVIDENCE: {{nodes.evidence.content.brief}}"
       }),
-      toolStep("fix", "fix", { arguments: { sitting: "{{input.sitting}}", night: "{{input.night}}", indictment: "{{nodes.indictment.content}}" } }),
-      toolStep("retrial", "retrial", { arguments: { sitting: "{{input.sitting}}", fixes: "{{nodes.fix.content.fixes}}" } }),
+      toolStep("fix", "fix", { arguments: { sitting: "{{input.sitting}}", indictment: "{{nodes.indictment.content}}" } }),
+      toolStep("retrial", "retrial", { arguments: { sitting: "{{input.sitting}}" } }),
       agentStep("verdict", CLERK(model), {
         input:
           "Evidence: {{nodes.evidence.content.brief}}\nFixes by Tirion: {{nodes.fix.content.fixes}}\nRetrials (before and after the fix, p = chance the improvement is luck): {{nodes.retrial.content.results}}"
       }),
-      toolStep("report", "report", {
-        arguments: {
-          night: "{{input.night}}",
-          sitting: "{{input.sitting}}",
-          files: "{{nodes.docket.content.files}}",
-          evidenceBrief: "{{nodes.evidence.content.brief}}",
-          fixes: "{{nodes.fix.content.fixes}}",
-          retrials: "{{nodes.retrial.content.results}}",
-          verdict: "{{nodes.verdict.content}}"
-        }
-      }),
+      toolStep("report", "report", { arguments: { sitting: "{{input.sitting}}", verdict: "{{nodes.verdict.content}}" } }),
       outputStep("final", { inputFrom: "nodes.report.content" })
     ]
   }).workflow;
