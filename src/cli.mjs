@@ -61,7 +61,8 @@ async function sitOnce(court, runner, workflow, state) {
   const interrupted = saved.checkpoint.phase !== "failed";
   if (interrupted) court.ledger.record({ kind: "session", event: "resumed-after-crash", sitting: input.sitting });
   const where = saved.checkpoint.nextNodeIds?.join(", ") || "the step that stopped";
-  court.log.write("system", `resuming sitting ${input.sitting} at ${where} (${interrupted ? "process was killed" : "last shift adjourned"})`);
+  const why = interrupted ? "process was killed" : "the last run stopped at this step";
+  court.log.write("system", `resuming sitting ${input.sitting} at ${where} (${why})`);
   return { key: `sitting-${input.sitting}`, result: await runner.resume(workflow, { input }, { checkpoint: saved.checkpoint }) };
 }
 
@@ -87,11 +88,10 @@ function settle(court, state, { key, result }) {
   }
   state.failures[key] = (state.failures[key] ?? 0) + 1;
   court.log.write("system", `step ${failedStep?.nodeId} failed: ${reason.slice(0, 300)}`);
-  if (state.failures[key] >= 3) {
-    court.log.write("system", `${key} failed three times; setting it aside and opening the next sitting`);
-    writeFileSync(join(court.paths.state, "checkpoint.json"), JSON.stringify({ checkpoint: { phase: "finished", nextNodeIds: [] }, setAside: key }));
-  }
-  return false;
+  if (state.failures[key] < 3) return false;
+  court.log.write("system", `${key} failed three times; setting it aside and ending this shift so a person can look`);
+  writeFileSync(join(court.paths.state, "checkpoint.json"), JSON.stringify({ checkpoint: { phase: "finished", nextNodeIds: [] }, setAside: key }));
+  return true;
 }
 
 async function shift(minutes) {

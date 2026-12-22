@@ -7,7 +7,7 @@
   },
   "install": [
     "corepack",
-    "pnpm",
+    "pnpm@12.8.1",
     "install",
     "--frozen-lockfile",
     "--ignore-scripts"
