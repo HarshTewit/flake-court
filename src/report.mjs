@@ -13,7 +13,7 @@ function shortName(testId) {
 }
 
 export function renderSitting({ night, sitting, files, evidence, fixes, retrials, verdict }) {
-  const docketList = files.map((f) => "`" + f + "`").join(", ");
+  const docketList = files.length > 12 ? `${files.length} test files` : files.map((f) => "`" + f + "`").join(", ");
   const lines = [`# Sitting ${sitting}, night of ${night}`, "", `Docket: ${docketList}`, "", `Trial rounds on record: ${evidence.rounds}`, ""];
   if (evidence.suspects.length === 0) {
     lines.push("Every test passed every round. No one was charged.");

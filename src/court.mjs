@@ -12,7 +12,7 @@
 // Every step's checkpoint is written to state/ before the next step starts, so a process killed at
 // any point resumes at the step it was in. Long steps (trials, fix, retrial) also keep their own
 // progress in the ledger, so a resumed step skips the rounds already on record.
-import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import {
   AgentWorkflowRunner,
@@ -145,10 +145,23 @@ export function sittingPlan(config, sitting) {
   return plans[sitting % plans.length];
 }
 
+/** A plan names its files, or says where to find them: folders, a pattern to match and one to skip. */
+export function resolveFiles(targetDir, plan) {
+  if (!plan.find) return plan.files;
+  const match = new RegExp(plan.find.match);
+  const skip = plan.find.skip ? new RegExp(plan.find.skip) : null;
+  return plan.find.dirs
+    .filter((dir) => existsSync(join(targetDir, dir)))
+    .flatMap((dir) => readdirSync(join(targetDir, dir), { recursive: true, encoding: "utf8" }).map((path) => `${dir}/${path.replaceAll("\\", "/")}`))
+    .filter((file) => match.test(file) && !(skip?.test(file) ?? false) && !file.includes("/node_modules/"))
+    .sort((a, b) => a.localeCompare(b));
+}
+
 async function docket(court, { sitting, night }) {
   await ensureTarget(court);
-  const plan = sittingPlan(court.config, sitting);
-  const scope = plan.files.length === 0 ? "the whole suite" : `${plan.files.length} test files`;
+  const chosen = sittingPlan(court.config, sitting);
+  const plan = { ...chosen, files: resolveFiles(court.paths.target, chosen) };
+  const scope = `${plan.files.length} test files`;
   court.log.write("docket", `night ${night}, sitting ${sitting} (${plan.name}): ${scope}, ${plan.rounds} rounds`);
   return { night, sitting, files: plan.files, rounds: plan.rounds, name: plan.name };
 }

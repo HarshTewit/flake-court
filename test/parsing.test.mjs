@@ -55,3 +55,16 @@ test("sittings take turns through the docket's plans", () => {
 test("shortName keeps the file's name and the test's", () => {
   assert.equal(shortName("src/daemon/lease-files.test.ts › leases end"), "lease-files.test.ts › leases end");
 });
+
+test("a plan can find its files by pattern", async () => {
+  const { mkdtempSync, mkdirSync, writeFileSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { resolveFiles } = await import("../src/court.mjs");
+  const dir = mkdtempSync(join(tmpdir(), "find-"));
+  mkdirSync(join(dir, "src", "a"), { recursive: true });
+  for (const f of ["src/a/x.test.ts", "src/a/y.e2e.test.ts", "src/b.test.ts", "src/c.ts"]) writeFileSync(join(dir, f), "");
+  const plan = { find: { dirs: ["src", "missing"], match: "\\.test\\.ts$", skip: "\\.e2e\\.test\\.ts$" } };
+  assert.deepEqual(resolveFiles(dir, plan), ["src/a/x.test.ts", "src/b.test.ts"]);
+  assert.deepEqual(resolveFiles(dir, { files: ["z"] }), ["z"]);
+});

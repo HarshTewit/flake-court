@@ -26,8 +26,14 @@
     "sittings": [
       {
         "name": "sweep",
-        "files": [],
-        "rounds": 12
+        "find": {
+          "dirs": [
+            "src"
+          ],
+          "match": "\\.test\\.ts$",
+          "skip": "\\.(e2e|timing)\\.test\\.ts$"
+        },
+        "rounds": 6
       },
       {
         "name": "focus",
