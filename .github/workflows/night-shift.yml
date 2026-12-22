@@ -1,0 +1,90 @@
+# The night shift: every hour from 21:35 to 05:35 IST, one 50-minute shift of Flake Court.
+# Each shift resumes from the checkpoint the last one committed, and commits its own record.
+name: Night shift
+
+on:
+  schedule:
+    - cron: "5 16-23 * * *" # 21:35 to 04:35 IST
+    - cron: "5 0 * * *" # 05:35 IST
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: Shift length in minutes
+        default: "50"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: night-shift
+  cancel-in-progress: false
+
+jobs:
+  shift:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      TIRION_HOME: ${{ github.workspace }}/.court/tirion-home
+      TIRION_MODEL: ${{ vars.TIRION_MODEL || 'gemini-3.5-flash' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Keep the target checkout and its dependencies between shifts
+        uses: actions/cache@v4
+        with:
+          path: .court/simlock
+          key: target-${{ hashFiles('court.config.json') }}
+
+      - name: Install Flake Court
+        run: npm ci --ignore-scripts
+
+      - name: Install Tirion CLI
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh -s -- --no-shell-update
+          echo "TIRION_BIN=$HOME/.local/bin/tirion" >> "$GITHUB_ENV"
+
+      - name: Point Tirion at Gemini, with telemetry and traces off
+        run: |
+          mkdir -p "$TIRION_HOME/config"
+          cat > "$TIRION_HOME/config/user-settings.toml" <<TOML
+          [provider_profiles.gemini]
+          service = "google"
+          authentication = { primary = { source = "environment", name = "GEMINI_API_KEY" } }
+
+          [model_profiles.night]
+          provider_profile = "gemini"
+          base_model = "${TIRION_MODEL}"
+
+          [roles]
+          build = "night"
+
+          [telemetry]
+          enabled = false
+
+          [traces]
+          uploads_enabled = false
+          TOML
+          "$TIRION_BIN" --version
+
+      - name: Work the shift
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node src/cli.mjs shift --minutes "${{ inputs.minutes || '50' }}"
+
+      - name: Commit the night's record
+        if: always()
+        run: |
+          git config user.name "flake-court[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add runs state
+          git diff --cached --quiet && exit 0
+          git commit -m "night shift: $(tail -n 1 runs/night-shift.log | cut -c1-90)"
+          for attempt in 1 2 3; do
+            git pull --rebase --quiet && git push --quiet && exit 0
+            sleep 5
+          done
+          exit 1

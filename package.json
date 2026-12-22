@@ -1,0 +1,19 @@
+{
+  "name": "flake-court",
+  "version": "0.1.0",
+  "description": "A night crew of AI agents that puts flaky tests on trial while you sleep. Omega runs the crew, Tirion fixes the tests, SonarQube Cloud guards the code.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "shift": "node src/cli.mjs shift",
+    "status": "node src/cli.mjs status",
+    "demo": "node src/cli.mjs shift --minutes 5 --config examples/demo.config.json",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.9.0"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "target": {
+    "name": "simlock",
+    "repo": "https://github.com/callstackincubator/simlock.git",
+    "ref": "43671cedb80b8d332b7990aa2fbc08e2be68c8f2",
+    "dir": ".court/simlock"
+  },
+  "install": ["corepack", "pnpm", "install", "--frozen-lockfile", "--ignore-scripts"],
+  "testCommand": ["node", "node_modules/vitest/vitest.mjs", "run", "--project", "unit", "--reporter=json", "--outputFile={out}", "{files}"],
+  "docket": {
+    "batchSize": 6,
+    "files": [
+      "src/daemon/lease-files.test.ts",
+      "src/daemon/gateway-lease-files.test.ts",
+      "src/daemon/live-leases.test.ts",
+      "src/daemon/optional-modules.test.ts",
+      "src/daemon/optional-modules-start.test.ts",
+      "src/daemon/optional-modules-stop.test.ts",
+      "src/daemon/server-leases.test.ts",
+      "src/daemon/server-claim-and-stop.test.ts",
+      "src/daemon/server-startup.test.ts",
+      "src/daemon/main-stop.test.ts",
+      "src/daemon/main-worker-lock.test.ts",
+      "src/daemon/relay.test.ts",
+      "src/daemon/dispatcher-leases.test.ts",
+      "src/daemon/dispatcher-handover.test.ts",
+      "src/daemon/dispatcher-events.test.ts",
+      "src/daemon/connection-host.test.ts",
+      "src/daemon/enrollment-wake.test.ts",
+      "src/daemon/main-host-load.test.ts"
+    ]
+  },
+  "trials": { "rounds": 40, "roundTimeoutSeconds": 600, "stopMarginSeconds": 120 },
+  "fix": { "maxCases": 2, "maxSuspects": 5, "timeoutSeconds": 900 },
+  "retrial": { "rounds": 120 },
+  "model": "google:gemini-3.5-flash"
+}
