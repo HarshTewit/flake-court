@@ -88,6 +88,7 @@ export function keylessAnswer(request) {
   if (marker >= 0) {
     const evidence = JSON.parse(text.slice(marker + "EVIDENCE:".length).trim());
     const cases = evidence.suspects.map((s) => ({
+      n: s.n,
       testId: s.testId,
       verdict: s.class === "flaky" ? "flaky" : "broken",
       fixable: s.class === "flaky",
@@ -224,7 +225,8 @@ async function evidence(court) {
   court.log.write("evidence", `${found.tests} tests over ${rounds.length} rounds on record; ${summary}; ${broken} failing every round`);
   const brief = JSON.stringify({
     rounds: rounds.length,
-    suspects: found.suspects.map(({ testId, runs, failures, failuresUnderLoad, failuresCalm, excerpts, class: c }) => ({
+    suspects: found.suspects.map(({ testId, runs, failures, failuresUnderLoad, failuresCalm, excerpts, class: c }, n) => ({
+      n,
       testId,
       runs,
       failures,
@@ -259,20 +261,33 @@ function fixesOnRecord(ledger, sitting) {
   return ledger.entries().filter((e) => e.kind === "fix" && e.sitting === sitting).map((e) => e.fix);
 }
 
+const isTrue = (value) => value === true || String(value).toLowerCase() === "true";
+
+const squash = (text) => String(text ?? "").replaceAll(/\s+/g, " ").trim();
+
+/** The analyst names a suspect by its number in the brief, or by its test id, possibly shortened. */
+function sameSuspect(charge, suspect, allSuspects) {
+  const n = Number(charge.n);
+  if (Number.isInteger(n) && allSuspects[n]?.testId === suspect.testId) return true;
+  const named = squash(charge.testId);
+  return named !== "" && (named === squash(suspect.testId) || (named.length > 20 && squash(suspect.testId).includes(named)));
+}
+
 /**
  * Match the analyst's charges to tests the ledger knows. The analyst only chooses among real
  * suspects: names, paths and patch files all come from the record.
  */
 function chargedSuspects(court, sitting, indictment) {
   const { config, ledger } = court;
-  const suspects = buildEvidence(trialRounds(ledger), config.fix.maxSuspects ?? 5).suspects.filter((s) => s.class === "flaky");
+  const all = buildEvidence(trialRounds(ledger), config.fix.maxSuspects ?? 5).suspects;
+  const suspects = all.filter((s) => s.class === "flaky");
   // one attempt per test: a fix that failed is reported, not retried every sitting
   const fixedBefore = new Set(ledger.entries().filter((e) => e.kind === "fix" && e.sitting !== sitting).map((e) => e.fix.testId));
-  const charges = readIndictment(indictment).filter((c) => c.fixable && c.verdict === "flaky");
+  const charges = readIndictment(indictment).filter((c) => isTrue(c.fixable) && String(c.verdict).toLowerCase() === "flaky");
   return suspects
     .filter((s) => !fixedBefore.has(s.testId))
     .flatMap((s) => {
-      const charge = charges.find((c) => c.testId === s.testId);
+      const charge = charges.find((c) => sameSuspect(c, s, all));
       return charge ? [{ ...s, hypothesis: String(charge.hypothesis ?? "").slice(0, 300) }] : [];
     })
     .slice(0, config.fix.maxCases);
@@ -282,6 +297,8 @@ async function fix(court, { sitting: given, indictment }) {
   const { config, ledger, log, paths } = court;
   const sitting = sittingNumber(given);
   const charged = chargedSuspects(court, sitting, indictment);
+  const decided = readIndictment(indictment);
+  log.write("indictment", decided.length === 0 ? "the analyst gave no verdicts" : decided.map((c) => `#${c.n ?? "?"} ${c.verdict}${isTrue(c.fixable) ? ", fixable" : ""}`).join("; "));
   for (const suspect of charged) {
     const id = caseId(suspect.testId);
     if (fixesOnRecord(ledger, sitting).some((f) => f.caseId === id)) continue;
@@ -384,9 +401,10 @@ const ANALYST = (model) => ({
     "You read the evidence on tests that failed during repeated runs of a test suite.",
     "For each suspect decide: 'flaky' (fails some runs, passes others, from timing, ordering, shared state or a leaked resource),",
     "'broken' (fails every run: a real bug or a setup problem), or 'environment' (fails because of the machine, such as a missing tool).",
-    "Mark fixable true only for flaky tests whose excerpts give enough to act on.",
+    "Mark fixable true for each flaky test that failed at least twice: the fixer reads the code itself, so the excerpt only has to point at the test.",
     "Give a one-sentence hypothesis for each, based only on the excerpts and the calm/load split.",
-    'Answer with JSON only: {"cases":[{"testId":"...","verdict":"flaky|broken|environment","fixable":true,"hypothesis":"..."}]}'
+    'Answer with JSON only, one case per suspect, using its number n from the evidence:',
+    '{"cases":[{"n":0,"testId":"...","verdict":"flaky|broken|environment","fixable":true,"hypothesis":"..."}]}'
   ].join(" "),
   model: model.id,
   tools: []

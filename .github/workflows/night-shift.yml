@@ -11,9 +11,13 @@ on:
       minutes:
         description: Shift length in minutes
         default: "50"
+      until:
+        description: Keep starting shifts until this time (UTC, like 2026-12-23T03:30:00Z); empty for one shift
+        default: ""
 
 permissions:
   contents: write
+  actions: write # to start the next shift of a long run
 
 concurrency:
   group: night-shift
@@ -114,3 +118,20 @@ jobs:
             sleep 5
           done
           exit 1
+
+      # A long run chains itself: each shift starts the next one until the run's end time, so the
+      # night does not depend on GitHub's schedule firing on time.
+      - name: Start the next shift
+        if: always() && steps.gate.outputs.on == 'true' && inputs.until != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UNTIL: ${{ inputs.until }}
+          MINUTES: ${{ inputs.minutes }}
+        run: |
+          case "$UNTIL" in [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T[0-9][0-9]:[0-9][0-9]:[0-9][0-9]Z) ;; *) echo "until must look like 2026-12-23T03:30:00Z"; exit 2 ;; esac
+          if [ "$(date -u +%s)" -lt "$(( $(date -u -d "$UNTIL" +%s) - 600 ))" ]; then
+            gh workflow run night-shift.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f minutes="$MINUTES" -f until="$UNTIL"
+            echo "started the next shift"
+          else
+            echo "the run's end time has come: no next shift"
+          fi
