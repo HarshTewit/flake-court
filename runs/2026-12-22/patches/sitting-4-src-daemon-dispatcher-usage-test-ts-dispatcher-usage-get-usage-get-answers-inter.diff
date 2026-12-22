@@ -1,0 +1,17 @@
+diff --git a/src/core/usage/index.ts b/src/core/usage/index.ts
+index 0ec73be..85ee953 100644
+--- a/src/core/usage/index.ts
++++ b/src/core/usage/index.ts
+@@ -104,7 +104,11 @@ export function createUsageReader(deps: UsageReaderDeps): UsageReader {
+     worker.on("error", (error: unknown) =>
+       drop(worker, error instanceof Error ? error : new Error(String(error))),
+     );
+-    worker.on("exit", () => drop(worker, new Error("The usage read thread exited")));
++    worker.on("exit", (code) => {
++      if (code !== 0) {
++        drop(worker, new Error(`The usage read thread exited with code ${code}`));
++      }
++    });
+     return worker;
+   };
+ 

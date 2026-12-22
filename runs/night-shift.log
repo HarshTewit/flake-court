@@ -383,3 +383,65 @@
 [23/12/2026 03:37:16] #0383 checkpoint failed after docket; next: none
 [23/12/2026 03:37:16] #0384 system    adjourned during trials; the next shift picks it up
 [23/12/2026 03:37:16] #0385 system    shift ends; 5 minutes were left
+[23/12/2026 03:37:57] #0386 system    shift starts: 50 minutes, model google:gemini-3.5-flash-lite, Tirion ready
+[23/12/2026 03:37:57] #0387 system    resuming sitting 3 at the step that stopped (the last run stopped at this step)
+[23/12/2026 03:38:26] #0388 trials    round 135/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 03:38:42] #0389 trials    round 136/150 (load) 72 passed in 16s, all passed
+[23/12/2026 03:38:47] #0390 trials    round 137/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 03:39:03] #0391 trials    round 138/150 (load) 72 passed in 16s, all passed
+[23/12/2026 03:39:08] #0392 trials    round 139/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 03:39:25] #0393 trials    round 140/150 (load) 72 passed in 17s, all passed
+[23/12/2026 03:39:29] #0394 trials    round 141/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 03:39:46] #0395 trials    round 142/150 (load) 72 passed in 16s, all passed
+[23/12/2026 03:39:51] #0396 trials    round 143/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 03:40:07] #0397 trials    round 144/150 (load) 72 passed in 16s, all passed
+[23/12/2026 03:40:12] #0398 trials    round 145/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 03:40:28] #0399 trials    round 146/150 (load) 71 passed in 16s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+[23/12/2026 03:40:32] #0400 trials    round 147/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 03:40:50] #0401 trials    round 148/150 (load) 72 passed in 17s, all passed
+[23/12/2026 03:40:54] #0402 trials    round 149/150 (calm) 72 passed in 5s, all passed
+[23/12/2026 03:41:10] #0403 trials    round 150/150 (load) 72 passed in 15s, all passed
+[23/12/2026 03:41:10] #0404 checkpoint after_superstep after trials; next: evidence
+[23/12/2026 03:41:10] #0405 evidence  9652 tests over 312 rounds on record; 3 flaky: structure.repo.test.ts › the repository's structure lets a driver load the driver model from... failed 3/12; dispatcher-usage.test.ts › Dispatcher: usage.get usage.get answers INTERNAL to a call in fligh... failed 1/12; lease-files.test.ts › a lease's files at lease end an upload still running when its lease... failed 24/312; 0 failing every round
+[23/12/2026 03:41:10] #0406 checkpoint after_superstep after evidence; next: indictment
+[23/12/2026 03:41:20] #0407 checkpoint after_superstep after indictment; next: fix
+[23/12/2026 03:41:20] #0408 indictment #0 flaky, fixable; #1 flaky; #2 flaky, fixable
+[23/12/2026 03:41:20] #0409 fix       Tirion is working on lease-files.test.ts › a lease's files at lease end an upload still running when its lease... (Timing issues between lease expiration and ongoing file uploads leave residual files behind, causing the array assertion to fail.)
+[23/12/2026 03:51:04] #0410 fix       no fix for lease-files.test.ts › a lease's files at lease end an upload still running when its lease...: Tirion changed nothing (exit 0)
+[23/12/2026 03:51:04] #0411 checkpoint after_superstep after fix; next: retrial
+[23/12/2026 03:51:04] #0412 checkpoint after_superstep after retrial; next: verdict
+[23/12/2026 03:51:06] #0413 checkpoint after_superstep after verdict; next: report
+[23/12/2026 03:51:07] #0414 report    sitting 3 closed; morning report updated at runs/2026-12-22/morning-report.md
+[23/12/2026 03:51:07] #0415 checkpoint after_superstep after report; next: final
+[23/12/2026 03:51:07] #0416 checkpoint after_superstep after final; next: none
+[23/12/2026 03:51:07] #0417 checkpoint finished after final; next: none
+[23/12/2026 03:51:07] #0418 system    sitting finished in 11 steps
+[23/12/2026 03:51:07] #0419 checkpoint after_superstep after input; next: docket
+[23/12/2026 03:51:07] #0420 docket    night 2026-12-22, sitting 4 (sweep): 784 test files, 6 rounds
+[23/12/2026 03:51:07] #0421 checkpoint after_superstep after docket; next: trials
+[23/12/2026 03:52:22] #0422 trials    round 1/6 (calm) 9652 passed in 74s, all passed
+[23/12/2026 03:56:30] #0423 trials    round 2/6 (load) 9652 passed in 248s, all passed
+[23/12/2026 03:57:43] #0424 trials    round 3/6 (calm) 9652 passed in 73s, all passed
+[23/12/2026 04:01:58] #0425 trials    round 4/6 (load) 9651 passed in 254s, 1 failed: structure.repo.test.ts › the repository's structure lets a driver load the driver model from...
+[23/12/2026 04:03:12] #0426 trials    round 5/6 (calm) 9652 passed in 74s, all passed
+[23/12/2026 04:07:23] #0427 trials    round 6/6 (load) 9652 passed in 250s, all passed
+[23/12/2026 04:07:23] #0428 checkpoint after_superstep after trials; next: evidence
+[23/12/2026 04:07:23] #0429 evidence  9652 tests over 318 rounds on record; 3 flaky: structure.repo.test.ts › the repository's structure lets a driver load the driver model from... failed 4/18; lease-files.test.ts › a lease's files at lease end an upload still running when its lease... failed 24/318; dispatcher-usage.test.ts › Dispatcher: usage.get usage.get answers INTERNAL to a call in fligh... failed 1/18; 0 failing every round
+[23/12/2026 04:07:23] #0430 checkpoint after_superstep after evidence; next: indictment
+[23/12/2026 04:07:30] #0431 checkpoint after_superstep after indictment; next: fix
+[23/12/2026 04:07:31] #0432 indictment #0 flaky, fixable; #1 flaky, fixable; #2 flaky, fixable
+[23/12/2026 04:07:31] #0433 fix       Tirion is working on dispatcher-usage.test.ts › Dispatcher: usage.get usage.get answers INTERNAL to a call in fligh... (A race condition in thread exit handling causes a promise to resolve successfully instead of rejecting when the read thread shuts down.)
+[23/12/2026 04:12:08] #0434 fix       Tirion changed 6 lines for dispatcher-usage.test.ts › Dispatcher: usage.get usage.get answers INTERNAL to a call in fligh...
+[23/12/2026 04:12:09] #0435 checkpoint after_superstep after fix; next: retrial
+[23/12/2026 04:14:12] #0436 retrial   dispatcher-usage.test.ts › Dispatcher: usage.get usage.get answers INTERNAL to a call in fligh... with the fix: round 10/200 (load) passed
+[23/12/2026 04:15:20] #0437 retrial   dispatcher-usage.test.ts › Dispatcher: usage.get usage.get answers INTERNAL to a call in fligh... with the fix: round 20/200 (load) passed
+[23/12/2026 04:16:22] #0438 retrial   dispatcher-usage.test.ts › Dispatcher: usage.get usage.get answers INTERNAL to a call in fligh... with the fix: round 30/200 (load) passed
+[23/12/2026 04:17:29] #0439 retrial   dispatcher-usage.test.ts › Dispatcher: usage.get usage.get answers INTERNAL to a call in fligh... with the fix: round 40/200 (load) passed
+[23/12/2026 04:18:33] #0440 retrial   dispatcher-usage.test.ts › Dispatcher: usage.get usage.get answers INTERNAL to a call in fligh... with the fix: round 50/200 (load) passed
+[23/12/2026 04:19:34] #0441 retrial   dispatcher-usage.test.ts › Dispatcher: usage.get usage.get answers INTERNAL to a call in fligh... with the fix: round 60/200 (load) passed
+[23/12/2026 04:20:39] #0442 retrial   dispatcher-usage.test.ts › Dispatcher: usage.get usage.get answers INTERNAL to a call in fligh... with the fix: round 70/200 (load) passed
+[23/12/2026 04:21:43] #0443 retrial   dispatcher-usage.test.ts › Dispatcher: usage.get usage.get answers INTERNAL to a call in fligh... with the fix: round 80/200 (load) passed
+[23/12/2026 04:22:50] #0444 retrial   dispatcher-usage.test.ts › Dispatcher: usage.get usage.get answers INTERNAL to a call in fligh... with the fix: round 90/200 (load) passed
+[23/12/2026 04:23:03] #0445 checkpoint failed after fix; next: none
+[23/12/2026 04:23:03] #0446 system    adjourned during retrial; the next shift picks it up
+[23/12/2026 04:23:03] #0447 system    shift ends; 5 minutes were left
