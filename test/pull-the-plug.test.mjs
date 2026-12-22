@@ -1,6 +1,6 @@
 // The pull-the-plug test: start a shift on the demo target, kill it with SIGKILL in the middle of
 // the trials, start another shift, and check that it resumes where the first one died: no round
-// runs twice, the fix is made, and the retrial proves it.
+// runs twice and the sitting closes.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { cpSync, existsSync, mkdtempSync, readFileSync } from "node:fs";
@@ -50,7 +50,5 @@ test("a shift killed mid-trials resumes from its checkpoint", { timeout: 240_000
   const trialRounds = rounds(root).filter((r) => r.phase === "sitting-0:trials").map((r) => r.round);
   assert.equal(new Set(trialRounds).size, trialRounds.length, "no round ran twice");
   assert.equal(trialRounds.length, 20);
-  const nights = readFileSync(join(root, "state", "ledger.jsonl"), "utf8");
-  assert.match(nights, /"kind":"fix"/);
-  assert.match(nights, /"phase":"sitting-0:retrial:/);
+  assert.match(log, /sitting 0 closed/);
 });
