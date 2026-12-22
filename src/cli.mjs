@@ -38,11 +38,7 @@ function isOpen(saved) {
   return saved && saved.checkpoint.phase !== "finished" && (saved.checkpoint.nextNodeIds?.length ?? 0) + (saved.checkpoint.phase === "failed" ? 1 : 0) > 0;
 }
 
-async function shift(minutes) {
-  const deadline = Date.now() + minutes * 60_000;
-  const court = createCourt({ root, config, deadline });
-  const { log, ledger } = court;
-
+function onPlugPulled(log) {
   // Pull the plug: the checkpoint and the ledger are already on disk, so just say so and stop.
   for (const signal of ["SIGINT", "SIGTERM"]) {
     process.once(signal, () => {
@@ -50,56 +46,67 @@ async function shift(minutes) {
       process.exit(signal === "SIGINT" ? 130 : 143);
     });
   }
+}
 
-  log.write("system", `shift starts: ${minutes} minutes, model ${court.model.id}, Tirion ${process.env.TIRION_BIN ? "ready" : "not installed"}`);
+/** Resume the open sitting, or open the next one. Returns the run and the sitting's key. */
+async function sitOnce(court, runner, workflow, state) {
+  const saved = readCheckpoint(court);
+  if (!isOpen(saved)) {
+    const sitting = state.nextSitting;
+    state.nextSitting = sitting + 1;
+    saveCourtState(court, state);
+    return { key: `sitting-${sitting}`, result: await runner.run(workflow, { input: { night: nightOf(), sitting } }) };
+  }
+  const { input } = saved.checkpoint.state;
+  const interrupted = saved.checkpoint.phase !== "failed";
+  if (interrupted) court.ledger.record({ kind: "session", event: "resumed-after-crash", sitting: input.sitting });
+  const where = saved.checkpoint.nextNodeIds?.join(", ") || "the step that stopped";
+  court.log.write("system", `resuming sitting ${input.sitting} at ${where} (${interrupted ? "process was killed" : "last shift adjourned"})`);
+  return { key: `sitting-${input.sitting}`, result: await runner.resume(workflow, { input }, { checkpoint: saved.checkpoint }) };
+}
+
+function failureReason(step) {
+  const error = step?.error;
+  if (typeof error === "string") return error;
+  return error?.message ?? JSON.stringify(step?.output ?? error ?? {}).slice(0, 300);
+}
+
+/** Decide what a finished run means for the shift. Returns true when the shift should stop. */
+function settle(court, state, { key, result }) {
+  if (result.status === "succeeded") {
+    state.failures[key] = 0;
+    court.log.write("system", `sitting finished in ${result.supersteps} steps`);
+    return false;
+  }
+  const failedStep = result.steps.find((step) => step.status === "failed");
+  const reason = failureReason(failedStep);
+  if (reason.includes("ADJOURNED")) {
+    court.ledger.record({ kind: "session", event: "adjourned", step: failedStep?.nodeId });
+    court.log.write("system", `adjourned during ${failedStep?.nodeId}; the next shift picks it up`);
+    return true;
+  }
+  state.failures[key] = (state.failures[key] ?? 0) + 1;
+  court.log.write("system", `step ${failedStep?.nodeId} failed: ${reason.slice(0, 300)}`);
+  if (state.failures[key] >= 3) {
+    court.log.write("system", `${key} failed three times; setting it aside and opening the next sitting`);
+    writeFileSync(join(court.paths.state, "checkpoint.json"), JSON.stringify({ checkpoint: { phase: "finished", nextNodeIds: [] }, setAside: key }));
+  }
+  return false;
+}
+
+async function shift(minutes) {
+  const court = createCourt({ root, config, deadline: Date.now() + minutes * 60_000 });
+  onPlugPulled(court.log);
+  court.log.write("system", `shift starts: ${minutes} minutes, model ${court.model.id}, Tirion ${process.env.TIRION_BIN ? "ready" : "not installed"}`);
   const runner = createRunner(court);
   const workflow = courtWorkflow(court.model);
-
-  while (!court.mustStop(120)) {
-    const saved = readCheckpoint(court);
+  let stop = false;
+  while (!stop && !court.mustStop(120)) {
     const state = courtState(court);
-    let result;
-    if (isOpen(saved)) {
-      const { input } = saved.checkpoint.state;
-      const key = `sitting-${input.sitting}`;
-      const interrupted = saved.checkpoint.phase !== "failed";
-      if (interrupted) ledger.record({ kind: "session", event: "resumed-after-crash", sitting: input.sitting });
-      log.write("system", `resuming sitting ${input.sitting} at ${saved.checkpoint.nextNodeIds?.join(", ") || "the step that stopped"} (${interrupted ? "process was killed" : "last shift adjourned"})`);
-      result = await runner.resume(workflow, { input }, { checkpoint: saved.checkpoint });
-      state.failures[key] = result.status === "failed" ? (state.failures[key] ?? 0) + 1 : 0;
-    } else {
-      const sitting = state.nextSitting;
-      state.nextSitting = sitting + 1;
-      saveCourtState(court, state);
-      result = await runner.run(workflow, { input: { night: nightOf(), sitting } });
-    }
-
-    if (result.status === "succeeded") {
-      log.write("system", `sitting finished in ${result.supersteps} steps`);
-      saveCourtState(court, state);
-      continue;
-    }
-    const failedStep = result.steps.find((s) => s.status === "failed");
-    const error = failedStep?.error;
-    const reason = typeof error === "string" ? error : (error?.message ?? JSON.stringify(failedStep?.output ?? error ?? {}).slice(0, 300));
-    if (String(reason).includes("ADJOURNED")) {
-      ledger.record({ kind: "session", event: "adjourned", step: failedStep?.nodeId });
-      log.write("system", `adjourned during ${failedStep?.nodeId}; the next shift picks it up`);
-      saveCourtState(court, state);
-      break;
-    }
-    const saved2 = readCheckpoint(court);
-    const key = `sitting-${saved2?.checkpoint.state.input.sitting}`;
-    log.write("system", `step ${failedStep?.nodeId} failed: ${String(reason).slice(0, 300)}`);
-    if ((state.failures[key] ?? 0) >= 2) {
-      log.write("system", `${key} failed three times; setting it aside and opening the next sitting`);
-      writeFileSync(join(court.paths.state, "checkpoint.json"), JSON.stringify({ checkpoint: { phase: "finished", nextNodeIds: [] }, setAside: key }));
-    } else {
-      state.failures[key] = (state.failures[key] ?? 0) + 1;
-    }
+    stop = settle(court, state, await sitOnce(court, runner, workflow, state));
     saveCourtState(court, state);
   }
-  log.write("system", `shift ends; ${Math.max(0, Math.round(court.timeLeft() / 60_000))} minutes were left`);
+  court.log.write("system", `shift ends; ${Math.max(0, Math.round(court.timeLeft() / 60_000))} minutes were left`);
 }
 
 function status() {

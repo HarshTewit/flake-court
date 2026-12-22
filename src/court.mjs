@@ -171,7 +171,8 @@ async function trials(court, { sitting, files }) {
 export function shortName(testId) {
   const [file, name = ""] = testId.split(" › ");
   const base = file.split("/").at(-1);
-  return `${base} › ${name.length > 70 ? `${name.slice(0, 67)}...` : name}`;
+  const shown = name.length > 70 ? name.slice(0, 67) + "..." : name;
+  return `${base} › ${shown}`;
 }
 
 export function buildEvidence(rounds, maxSuspects) {
@@ -190,11 +191,10 @@ export function buildEvidence(rounds, maxSuspects) {
 async function evidence(court, { sitting }) {
   const rounds = court.ledger.rounds(`sitting-${sitting}:trials`);
   const found = buildEvidence(rounds, court.config.fix.maxSuspects ?? 5);
+  const charges = found.suspects.map((s) => `${shortName(s.testId)} failed ${s.failures}/${s.runs}`).join("; ");
   court.log.write(
     "evidence",
-    found.suspects.length === 0
-      ? `${found.tests} tests, every one passed all ${rounds.length} rounds`
-      : `${found.tests} tests, ${found.suspects.length} on trial: ${found.suspects.map((s) => `${shortName(s.testId)} failed ${s.failures}/${s.runs}`).join("; ")}`
+    found.suspects.length === 0 ? `${found.tests} tests, every one passed all ${rounds.length} rounds` : `${found.tests} tests, ${found.suspects.length} on trial: ${charges}`
   );
   const brief = JSON.stringify({
     rounds: rounds.length,
@@ -260,39 +260,45 @@ async function fix(court, { sitting, night, indictment }) {
   return { fixes };
 }
 
-async function retrial(court, { sitting, fixes }) {
+async function retrialRounds(court, { sitting, fix: f }) {
   const { config, ledger, log, paths } = court;
-  const results = [];
-  for (const f of fixes ?? []) {
-    if (!f.ok) continue;
-    const phase = `sitting-${sitting}:retrial:${f.caseId}`;
-    const file = f.testId.split(" › ")[0];
-    const total = config.retrial.rounds;
-    const missing = Array.from({ length: total }, (_, i) => i + 1).filter((round) => !ledger.hasRound(phase, round));
-    if (missing.length > 0) {
-      await resetTarget(paths.target);
-      if (!(await applyPatch(paths.target, f.patchFile))) {
-        log.write("retrial", `the patch for ${shortName(f.testId)} no longer applies`);
-        continue;
-      }
-      try {
-        for (const round of missing) {
-          if (court.mustStop(config.trials.stopMarginSeconds ?? 90)) throw new Adjourned(`retrial round ${round}/${total} of ${shortName(f.testId)}`);
-          const condition = round % 2 === 0 ? "load" : "calm";
-          const outcome = await runRound({ config, targetDir: paths.target, files: [file], condition });
-          const status = outcome.results[f.testId] ?? "missing";
-          ledger.record({ kind: "round", phase, round, condition, durationMs: outcome.durationMs, results: { [f.testId]: status }, failures: outcome.failures });
-          if (round % 10 === 0 || status !== "passed") log.write("retrial", `${shortName(f.testId)} with the fix: round ${round}/${total} (${condition}) ${status}`);
-        }
-      } finally {
-        await resetTarget(paths.target);
-      }
+  const phase = `sitting-${sitting}:retrial:${f.caseId}`;
+  const file = f.testId.split(" › ")[0];
+  const total = config.retrial.rounds;
+  const missing = Array.from({ length: total }, (_, i) => i + 1).filter((round) => !ledger.hasRound(phase, round));
+  if (missing.length === 0) return true;
+  await resetTarget(paths.target);
+  if (!(await applyPatch(paths.target, f.patchFile))) {
+    log.write("retrial", `the patch for ${shortName(f.testId)} no longer applies`);
+    return false;
+  }
+  try {
+    for (const round of missing) {
+      if (court.mustStop(config.trials.stopMarginSeconds ?? 90)) throw new Adjourned(`retrial round ${round}/${total} of ${shortName(f.testId)}`);
+      const condition = round % 2 === 0 ? "load" : "calm";
+      const outcome = await runRound({ config, targetDir: paths.target, files: [file], condition });
+      const status = outcome.results[f.testId] ?? "missing";
+      ledger.record({ kind: "round", phase, round, condition, durationMs: outcome.durationMs, results: { [f.testId]: status }, failures: outcome.failures });
+      if (round % 10 === 0 || status !== "passed") log.write("retrial", `${shortName(f.testId)} with the fix: round ${round}/${total} (${condition}) ${status}`);
     }
-    const before = tally(ledger.rounds(`sitting-${sitting}:trials`))[f.testId];
-    const after = tally(ledger.rounds(phase))[f.testId] ?? { passes: 0, failures: 0 };
-    const b = { failures: before.failures, runs: before.passes + before.failures };
-    const a = { failures: after.failures, runs: after.passes + after.failures };
-    results.push({ caseId: f.caseId, testId: f.testId, before: b, after: a, p: fisherImprovement(b, a) });
+  } finally {
+    await resetTarget(paths.target);
+  }
+  return true;
+}
+
+function beforeAndAfter(ledger, sitting, f) {
+  const before = tally(ledger.rounds(`sitting-${sitting}:trials`))[f.testId] ?? { passes: 0, failures: 0 };
+  const after = tally(ledger.rounds(`sitting-${sitting}:retrial:${f.caseId}`))[f.testId] ?? { passes: 0, failures: 0 };
+  const b = { failures: before.failures, runs: before.passes + before.failures };
+  const a = { failures: after.failures, runs: after.passes + after.failures };
+  return { caseId: f.caseId, testId: f.testId, before: b, after: a, p: fisherImprovement(b, a) };
+}
+
+async function retrial(court, { sitting, fixes }) {
+  const results = [];
+  for (const f of (fixes ?? []).filter((x) => x.ok)) {
+    if (await retrialRounds(court, { sitting, fix: f })) results.push(beforeAndAfter(court.ledger, sitting, f));
   }
   return { results };
 }

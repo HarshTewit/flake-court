@@ -28,10 +28,10 @@ test("parseReport reads a Vitest/Jest JSON report", () => {
 });
 
 test("expandCommand puts the files and the report path in place", () => {
-  assert.deepEqual(expandCommand(["node", "vitest", "--outputFile={out}", "{files}"], { files: ["a", "b"], out: "/tmp/r.json" }), [
+  assert.deepEqual(expandCommand(["node", "vitest", "--outputFile={out}", "{files}"], { files: ["a", "b"], out: "report.json" }), [
     "node",
     "vitest",
-    "--outputFile=/tmp/r.json",
+    "--outputFile=report.json",
     "a",
     "b"
   ]);

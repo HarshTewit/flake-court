@@ -9,11 +9,12 @@ const percent = (x) => `${(x * 100).toFixed(1)}%`;
 
 function shortName(testId) {
   const [file, name = ""] = testId.split(" › ");
-  return `\`${file.split("/").at(-1)}\` › ${name}`;
+  return "`" + file.split("/").at(-1) + "` › " + name;
 }
 
 export function renderSitting({ night, sitting, files, evidence, fixes, retrials, verdict }) {
-  const lines = [`# Sitting ${sitting}, night of ${night}`, "", `Docket: ${files.map((f) => `\`${f}\``).join(", ")}`, "", `Rounds: ${evidence.rounds}`, ""];
+  const docketList = files.map((f) => "`" + f + "`").join(", ");
+  const lines = [`# Sitting ${sitting}, night of ${night}`, "", `Docket: ${docketList}`, "", `Rounds: ${evidence.rounds}`, ""];
   if (evidence.suspects.length === 0) {
     lines.push("Every test passed every round. No one was charged.");
   } else {
@@ -23,7 +24,8 @@ export function renderSitting({ night, sitting, files, evidence, fixes, retrials
   lines.push("", "## Fixes", "");
   if ((fixes ?? []).length === 0) lines.push("None attempted.");
   for (const f of fixes ?? []) {
-    lines.push(`- ${shortName(f.testId)}: ${f.ok ? `patch \`${f.patchFile?.split("/runs/").at(-1)}\`` : `no fix (${f.reason})`}`);
+    const what = f.ok ? "patch `" + f.patchFile?.split("/runs/").at(-1) + "`" : `no fix (${f.reason})`;
+    lines.push(`- ${shortName(f.testId)}: ${what}`);
   }
   lines.push("", "## Retrials", "");
   if ((retrials ?? []).length === 0) lines.push("None.");
@@ -84,32 +86,59 @@ function shiftSpan(logFile) {
   return { first: fmt(stamps[0]), last: fmt(stamps.at(-1)) };
 }
 
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+function headline(s) {
+  const fixed = s.verdicts.filter((v) => v.outcome === "fixed").length;
+  if (fixed > 0) return `**${plural(fixed, "flaky test")} fixed and proven, ${s.flaky.length} caught in all.** Patches are in \`patches/\`, ready for a pull request.`;
+  if (s.flaky.length > 0) return `**${plural(s.flaky.length, "flaky test")} caught; no fix proven yet.** Details below.`;
+  return "**Quiet night: no flaky tests caught.** Every test passed every round.";
+}
+
+function verdictLine(v) {
+  let numbers = "";
+  if (v.before) numbers = `: before ${v.before.failures}/${v.before.runs}, after ${v.after.failures}/${v.after.runs}, p = ${v.p.toFixed(4)}`;
+  else if (v.detail) numbers = `: ${v.detail}`;
+  return `- **${v.outcome}** ${shortName(v.testId)}${numbers}`;
+}
+
+function problems(entries, s) {
+  const found = [];
+  const adjourned = entries.filter((e) => e.kind === "session" && e.event === "adjourned").length;
+  const crashed = entries.filter((e) => e.kind === "session" && e.event === "resumed-after-crash").length;
+  if (adjourned > 0) found.push(`${plural(adjourned, "shift")} ended mid-step and the next one resumed it.`);
+  if (crashed > 0) found.push(`${plural(crashed, "restart")} after the process was killed; work resumed from the last checkpoint.`);
+  for (const v of s.verdicts.filter((x) => x.outcome !== "fixed")) {
+    const detail = v.detail ? ` (${v.detail})` : "";
+    found.push(`${shortName(v.testId)}: ${v.outcome}${detail}.`);
+  }
+  if (s.broken.length > 0) found.push(`${plural(s.broken.length, "test")} failed every round, so they are broken here, not flaky: ${s.broken.map(shortName).join(", ")}.`);
+  return found;
+}
+
+function targetLine(config) {
+  const ref = "`" + config.target.ref.slice(0, 9) + "`";
+  const where = config.target.repo ? `[${config.target.name}](${config.target.repo.replace(/\.git$/, "")})` : "`" + config.target.name + "`";
+  return `Target: ${where} at ${ref}`;
+}
+
 export function renderMorningReport({ night, ledger, runsDir, config }) {
   const entries = ledger.entries();
   const s = nightSummary(entries);
   const span = shiftSpan(join(runsDir, "..", "night-shift.log"));
-  const fixed = s.verdicts.filter((v) => v.outcome === "fixed");
-  const lines = [`# Morning report: night of ${night}`, ""];
-  lines.push(
-    fixed.length > 0
-      ? `**${fixed.length} flaky test${fixed.length > 1 ? "s" : ""} fixed and proven, ${s.flaky.length} caught in all.** Patches are in \`patches/\`, ready for a pull request.`
-      : s.flaky.length > 0
-        ? `**${s.flaky.length} flaky test${s.flaky.length > 1 ? "s" : ""} caught; no fix proven yet.** Details below.`
-        : `**Quiet night: no flaky tests caught.** Every test passed every round.`
-  );
-  const where = config.target.repo ? `[${config.target.name}](${config.target.repo.replace(/\.git$/, "")})` : `\`${config.target.name}\``;
-  lines.push("", `Target: ${where} at \`${config.target.ref.slice(0, 9)}\``);
+  const lines = [`# Morning report: night of ${night}`, "", headline(s), "", targetLine(config)];
   if (span) lines.push(`Log spans: ${span.first} to ${span.last} (${process.env.COURT_TIME_ZONE ?? "Asia/Kolkata"})`);
   lines.push(
     "",
     "## The night in numbers",
     "",
     `- ${s.rounds} rounds (${s.trialRounds} trials, ${s.rounds - s.trialRounds} retrials), ${s.testRuns.toLocaleString("en-US")} test runs, ${s.minutes.toFixed(0)} minutes of testing`,
-    `- ${s.tests} distinct tests watched across ${s.sittings.length} sitting${s.sittings.length === 1 ? "" : "s"}`,
+    `- ${s.tests} distinct tests watched across ${plural(s.sittings.length, "sitting")}`,
     `- ${s.flaky.length} flaky, ${s.broken.length} failing every time`,
+    "",
+    "## Caught",
     ""
   );
-  lines.push("## Caught", "");
   if (s.flaky.length === 0) lines.push("No test failed some runs and passed others.");
   for (const f of s.flaky) {
     const ci = wilson(f.failures, f.runs);
@@ -117,20 +146,10 @@ export function renderMorningReport({ night, ledger, runsDir, config }) {
   }
   lines.push("", "## Fixes and retrials", "");
   if (s.verdicts.length === 0) lines.push("No fixes attempted.");
-  for (const v of s.verdicts) {
-    const numbers = v.before ? `: before ${v.before.failures}/${v.before.runs}, after ${v.after.failures}/${v.after.runs}, p = ${v.p.toFixed(4)}` : v.detail ? `: ${v.detail}` : "";
-    lines.push(`- **${v.outcome}** ${shortName(v.testId)}${numbers}`);
-  }
-  lines.push("", "## What went wrong", "");
-  const problems = [];
-  const adjourned = entries.filter((e) => e.kind === "session" && e.event === "adjourned").length;
-  const crashed = entries.filter((e) => e.kind === "session" && e.event === "resumed-after-crash").length;
-  if (adjourned > 0) problems.push(`${adjourned} shift${adjourned > 1 ? "s" : ""} ended mid-step and the next one resumed it.`);
-  if (crashed > 0) problems.push(`${crashed} restart${crashed > 1 ? "s" : ""} after the process was killed; work resumed from the last checkpoint.`);
-  for (const v of s.verdicts.filter((x) => x.outcome !== "fixed")) problems.push(`${shortName(v.testId)}: ${v.outcome}${v.detail ? ` (${v.detail})` : ""}.`);
-  if (s.broken.length > 0) problems.push(`${s.broken.length} test${s.broken.length > 1 ? "s" : ""} failed every round, so they are broken here, not flaky: ${s.broken.map(shortName).join(", ")}.`);
-  lines.push(...(problems.length === 0 ? ["Nothing."] : problems.map((p) => `- ${p}`)));
-  const sittingFiles = existsSync(runsDir) ? readdirSync(runsDir).filter((f) => /^sitting-\d+\.md$/.test(f)).sort() : [];
+  lines.push(...s.verdicts.map(verdictLine), "", "## What went wrong", "");
+  const found = problems(entries, s);
+  lines.push(...(found.length === 0 ? ["Nothing."] : found.map((p) => `- ${p}`)));
+  const sittingFiles = existsSync(runsDir) ? readdirSync(runsDir).filter((f) => /^sitting-\d+\.md$/.test(f)).sort((a, b) => a.localeCompare(b)) : [];
   lines.push("", "## Records", "", ...sittingFiles.map((f) => `- [${f}](${f})`), "- [Night log](../night-shift.log)", "");
   return lines.join("\n");
 }

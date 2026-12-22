@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const dir = process.argv[process.argv.indexOf("--cd") + 1];
-const file = join(dir, "tests", "cache.test.mjs");
+const file = join(dir, "tests", "cache-checks.mjs");
 const source = readFileSync(file, "utf8");
 writeFileSync(file, source.replace("cache.warm(keys);\n    await sleep(25); // waits on time instead of on the warm-up", "await cache.warm(keys);"));
 console.log(JSON.stringify({ final_text: "The test slept 25 ms instead of awaiting warm(); it now awaits it.", outcome: "completed", usage: {} }));
