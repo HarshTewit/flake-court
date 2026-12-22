@@ -1,10 +1,39 @@
 {
-  "target": { "name": "demo-target", "path": "examples/demo-target", "ref": "local", "dir": ".court/demo-target" },
+  "target": {
+    "name": "demo-target",
+    "path": "examples/demo-target",
+    "ref": "local",
+    "dir": ".court/demo-target"
+  },
   "install": [],
-  "testCommand": ["node", "run-tests.mjs", "--outputFile={out}", "{files}"],
-  "docket": { "files": ["tests/cache-checks.mjs"], "batchSize": 1 },
-  "trials": { "rounds": 20, "roundTimeoutSeconds": 60, "stopMarginSeconds": 5 },
-  "fix": { "maxCases": 1, "maxSuspects": 5, "timeoutSeconds": 120 },
-  "retrial": { "rounds": 30 },
+  "testCommand": [
+    "node",
+    "run-tests.mjs",
+    "--outputFile={out}",
+    "{files}"
+  ],
+  "docket": {
+    "sittings": [
+      {
+        "name": "focus",
+        "files": [
+          "tests/cache-checks.mjs"
+        ],
+        "rounds": 20
+      }
+    ]
+  },
+  "trials": {
+    "roundTimeoutSeconds": 60,
+    "stopMarginSeconds": 5
+  },
+  "fix": {
+    "maxCases": 1,
+    "maxSuspects": 5,
+    "timeoutSeconds": 120
+  },
+  "retrial": {
+    "rounds": 30
+  },
   "model": "google:gemini-3.5-flash"
 }

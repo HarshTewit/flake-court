@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readIndictment, shortName, sittingFiles } from "../src/court.mjs";
+import { readIndictment, shortName, sittingPlan } from "../src/court.mjs";
 import { expandCommand, parseReport } from "../src/trials.mjs";
 
 test("parseReport reads a Vitest/Jest JSON report", () => {
@@ -45,11 +45,11 @@ test("readIndictment finds the JSON in an answer, or nothing", () => {
   assert.deepEqual(readIndictment("{not json}"), []);
 });
 
-test("sittings rotate through the docket in batches", () => {
-  const config = { docket: { files: ["a", "b", "c", "d", "e"], batchSize: 2 } };
-  assert.deepEqual(sittingFiles(config, 0), ["a", "b"]);
-  assert.deepEqual(sittingFiles(config, 2), ["e"]);
-  assert.deepEqual(sittingFiles(config, 3), ["a", "b"]);
+test("sittings take turns through the docket's plans", () => {
+  const config = { docket: { sittings: [{ name: "sweep", files: [], rounds: 12 }, { name: "focus", files: ["a"], rounds: 150 }] } };
+  assert.equal(sittingPlan(config, 0).name, "sweep");
+  assert.equal(sittingPlan(config, 1).name, "focus");
+  assert.equal(sittingPlan(config, 4).name, "sweep");
 });
 
 test("shortName keeps the file's name and the test's", () => {

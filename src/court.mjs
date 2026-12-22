@@ -136,24 +136,26 @@ async function ensureTarget(court) {
   writeFileSync(marker, new Date().toISOString());
 }
 
-export function sittingFiles(config, sitting) {
-  const { files, batchSize } = config.docket;
-  const batches = Math.ceil(files.length / batchSize);
-  const index = sitting % batches;
-  return files.slice(index * batchSize, (index + 1) * batchSize);
+/**
+ * The docket is a list of sitting plans that the court works through in turn: a wide sweep of the
+ * whole suite, then a focused sitting that runs a few suspect files hundreds of times, and so on.
+ */
+export function sittingPlan(config, sitting) {
+  const plans = config.docket.sittings;
+  return plans[sitting % plans.length];
 }
 
 async function docket(court, { sitting, night }) {
   await ensureTarget(court);
-  const files = sittingFiles(court.config, sitting);
-  court.log.write("docket", `night ${night}, sitting ${sitting}: ${files.length} test files on the docket`);
-  return { night, sitting, files };
+  const plan = sittingPlan(court.config, sitting);
+  const scope = plan.files.length === 0 ? "the whole suite" : `${plan.files.length} test files`;
+  court.log.write("docket", `night ${night}, sitting ${sitting} (${plan.name}): ${scope}, ${plan.rounds} rounds`);
+  return { night, sitting, files: plan.files, rounds: plan.rounds, name: plan.name };
 }
 
-async function trials(court, { sitting, files }) {
+async function trials(court, { sitting, files, rounds: total }) {
   const { config, ledger, log } = court;
   const phase = `sitting-${sitting}:trials`;
-  const total = config.trials.rounds;
   for (let round = 1; round <= total; round += 1) {
     if (ledger.hasRound(phase, round)) continue;
     if (court.mustStop(config.trials.stopMarginSeconds ?? 90)) throw new Adjourned(`trials round ${round}/${total}`);
@@ -162,7 +164,7 @@ async function trials(court, { sitting, files }) {
     ledger.record({ kind: "round", phase, round, condition, durationMs: result.durationMs, results: result.results, failures: result.failures });
     const failed = Object.entries(result.results).filter(([, status]) => status === "failed").map(([id]) => id);
     const passed = Object.keys(result.results).length - failed.length;
-    const note = failed.length === 0 ? "all passed" : `FAILED: ${failed.map(shortName).join("; ")}`;
+    const note = failed.length === 0 ? "all passed" : `${failed.length} failed: ${failed.slice(0, 4).map(shortName).join("; ")}`;
     log.write("trials", `round ${round}/${total} (${condition}) ${passed} passed in ${(result.durationMs / 1000).toFixed(0)}s, ${note}`);
   }
   return { rounds: total };
@@ -188,14 +190,19 @@ export function buildEvidence(rounds, maxSuspects) {
   return { tests: all.length, steady: all.filter((t) => t.class === "steady").length, suspects };
 }
 
-async function evidence(court, { sitting }) {
-  const rounds = court.ledger.rounds(`sitting-${sitting}:trials`);
+/** Every trial round on record, from every sitting: evidence builds up over the night and across nights. */
+export function trialRounds(ledger) {
+  return ledger.entries().filter((e) => e.kind === "round" && e.phase.endsWith(":trials"));
+}
+
+async function evidence(court) {
+  const rounds = trialRounds(court.ledger);
   const found = buildEvidence(rounds, court.config.fix.maxSuspects ?? 5);
-  const charges = found.suspects.map((s) => `${shortName(s.testId)} failed ${s.failures}/${s.runs}`).join("; ");
-  court.log.write(
-    "evidence",
-    found.suspects.length === 0 ? `${found.tests} tests, every one passed all ${rounds.length} rounds` : `${found.tests} tests, ${found.suspects.length} on trial: ${charges}`
-  );
+  const flaky = found.suspects.filter((t) => t.class === "flaky");
+  const broken = found.suspects.length - flaky.length;
+  const charges = flaky.map((t) => `${shortName(t.testId)} failed ${t.failures}/${t.runs}`).join("; ");
+  const summary = flaky.length === 0 ? "no test failed some rounds and passed others" : `${flaky.length} flaky: ${charges}`;
+  court.log.write("evidence", `${found.tests} tests over ${rounds.length} rounds on record; ${summary}; ${broken} failing every round`);
   const brief = JSON.stringify({
     rounds: rounds.length,
     suspects: found.suspects.map(({ testId, runs, failures, failuresUnderLoad, failuresCalm, excerpts, class: c }) => ({
@@ -230,8 +237,9 @@ function caseId(testId) {
 
 async function fix(court, { sitting, night, indictment }) {
   const { config, ledger, log, paths } = court;
-  const suspects = buildEvidence(ledger.rounds(`sitting-${sitting}:trials`), config.fix.maxSuspects ?? 5).suspects;
-  const charged = readIndictment(indictment).filter((c) => c.fixable && c.verdict === "flaky");
+  const suspects = buildEvidence(trialRounds(ledger), config.fix.maxSuspects ?? 5).suspects;
+  const earlier = ledger.entries().filter((e) => e.kind === "fix" && e.sitting !== sitting && e.fix.ok);
+  const charged = readIndictment(indictment).filter((c) => c.fixable && c.verdict === "flaky" && !earlier.some((e) => e.fix.testId === c.testId));
   const fixes = [];
   for (const charge of charged.slice(0, config.fix.maxCases)) {
     const suspect = suspects.find((s) => s.testId === charge.testId);
@@ -288,7 +296,7 @@ async function retrialRounds(court, { sitting, fix: f }) {
 }
 
 function beforeAndAfter(ledger, sitting, f) {
-  const before = tally(ledger.rounds(`sitting-${sitting}:trials`))[f.testId] ?? { passes: 0, failures: 0 };
+  const before = tally(trialRounds(ledger))[f.testId] ?? { passes: 0, failures: 0 };
   const after = tally(ledger.rounds(`sitting-${sitting}:retrial:${f.caseId}`))[f.testId] ?? { passes: 0, failures: 0 };
   const b = { failures: before.failures, runs: before.passes + before.failures };
   const a = { failures: after.failures, runs: after.passes + after.failures };
@@ -321,7 +329,7 @@ function courtTools(court) {
   const wrap = (name, description, inputSchema, fn) => tool({ name, description, inputSchema, execute: (args) => fn(court, args) });
   return [
     wrap("docket", "Prepare the target and pick this sitting's test files.", { sitting: "number", night: "string" }, docket),
-    wrap("trials", "Run the docket's test files repeatedly, calm and under load.", { sitting: "number", files: "array" }, trials),
+    wrap("trials", "Run the docket's test files repeatedly, calm and under load.", { sitting: "number", files: "array", rounds: "number" }, trials),
     wrap("evidence", "Fold the trial record into per-test numbers.", { sitting: "number" }, evidence),
     wrap("fix", "Have Tirion fix each charged test.", { sitting: "number", night: "string", indictment: "string" }, fix),
     wrap("retrial", "Put each fix on trial again.", { sitting: "number", fixes: "array" }, retrial),
@@ -365,7 +373,7 @@ export function courtWorkflow(model) {
     steps: [
       inputStep(),
       toolStep("docket", "docket", { arguments: { sitting: "{{input.sitting}}", night: "{{input.night}}" }, retry: { maxAttempts: 2, backoffMs: 5_000 } }),
-      toolStep("trials", "trials", { arguments: { sitting: "{{input.sitting}}", files: "{{nodes.docket.content.files}}" } }),
+      toolStep("trials", "trials", { arguments: { sitting: "{{input.sitting}}", files: "{{nodes.docket.content.files}}", rounds: "{{nodes.docket.content.rounds}}" } }),
       toolStep("evidence", "evidence", { arguments: { sitting: "{{input.sitting}}" } }),
       agentStep("indictment", ANALYST(model), {
         input: "Decide each suspect. EVIDENCE: {{nodes.evidence.content.brief}}"

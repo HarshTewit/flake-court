@@ -14,7 +14,7 @@ function shortName(testId) {
 
 export function renderSitting({ night, sitting, files, evidence, fixes, retrials, verdict }) {
   const docketList = files.map((f) => "`" + f + "`").join(", ");
-  const lines = [`# Sitting ${sitting}, night of ${night}`, "", `Docket: ${docketList}`, "", `Rounds: ${evidence.rounds}`, ""];
+  const lines = [`# Sitting ${sitting}, night of ${night}`, "", `Docket: ${docketList}`, "", `Trial rounds on record: ${evidence.rounds}`, ""];
   if (evidence.suspects.length === 0) {
     lines.push("Every test passed every round. No one was charged.");
   } else {
@@ -27,7 +27,7 @@ export function renderSitting({ night, sitting, files, evidence, fixes, retrials
     const what = f.ok ? "patch `" + f.patchFile?.split("/runs/").at(-1) + "`" : `no fix (${f.reason})`;
     lines.push(`- ${shortName(f.testId)}: ${what}`);
   }
-  lines.push("", "## Retrials", "");
+  lines.push("", "## Retrials", "", "Before is every trial round on record for the test; after is the retrial with the fix.", "");
   if ((retrials ?? []).length === 0) lines.push("None.");
   for (const r of retrials ?? []) {
     lines.push(`- ${shortName(r.testId)}: before ${r.before.failures}/${r.before.runs} failed, after ${r.after.failures}/${r.after.runs} failed, p = ${r.p.toFixed(4)}`);
@@ -60,7 +60,7 @@ export function nightSummary(entries) {
   const fixes = entries.filter((e) => e.kind === "fix").map((e) => ({ sitting: e.sitting, ...e.fix }));
   const verdicts = fixes.map((f) => {
     if (!f.ok) return { ...f, outcome: "no fix", detail: f.reason };
-    const before = tally(trialRounds.filter((e) => e.phase === `sitting-${f.sitting}:trials`))[f.testId];
+    const before = outcomes[f.testId];
     const after = tally(rounds.filter((e) => e.phase === `sitting-${f.sitting}:retrial:${f.caseId}`))[f.testId];
     if (!before || !after) return { ...f, outcome: "retrial pending" };
     const b = { failures: before.failures, runs: before.passes + before.failures };
