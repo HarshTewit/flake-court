@@ -21,6 +21,8 @@ concurrency:
 
 jobs:
   shift:
+    # the schedule stays off until the repository variable NIGHT_SHIFT_ON is "true"
+    if: github.event_name == 'workflow_dispatch' || vars.NIGHT_SHIFT_ON == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
