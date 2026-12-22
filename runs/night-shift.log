@@ -196,3 +196,28 @@
 [22/12/2026 23:59:00] #0196 checkpoint failed after docket; next: none
 [22/12/2026 23:59:00] #0197 system    adjourned during trials; the next shift picks it up
 [22/12/2026 23:59:00] #0198 system    shift ends; 4 minutes were left
+[23/12/2026 02:06:09] #0199 system    shift starts: 50 minutes, model google:gemini-3.5-flash-lite, Tirion ready
+[23/12/2026 02:06:09] #0200 system    resuming sitting 2 at the step that stopped (the last run stopped at this step)
+[23/12/2026 02:11:42] #0201 trials    round 2/6 (load) 9651 passed in 332s, 1 failed: structure.repo.test.ts › the repository's structure lets a driver load the driver model from...
+[23/12/2026 02:13:20] #0202 trials    round 3/6 (calm) 9652 passed in 97s, all passed
+[23/12/2026 02:18:56] #0203 trials    round 4/6 (load) 9651 passed in 336s, 1 failed: structure.repo.test.ts › the repository's structure lets a driver load the driver model from...
+[23/12/2026 02:20:34] #0204 trials    round 5/6 (calm) 9652 passed in 97s, all passed
+[23/12/2026 02:26:08] #0205 trials    round 6/6 (load) 9651 passed in 334s, 1 failed: structure.repo.test.ts › the repository's structure lets a driver load the driver model from...
+[23/12/2026 02:26:08] #0206 checkpoint after_superstep after trials; next: evidence
+[23/12/2026 02:26:08] #0207 evidence  9652 tests over 162 rounds on record; 3 flaky: structure.repo.test.ts › the repository's structure lets a driver load the driver model from... failed 3/12; dispatcher-usage.test.ts › Dispatcher: usage.get usage.get answers INTERNAL to a call in fligh... failed 1/12; lease-files.test.ts › a lease's files at lease end an upload still running when its lease... failed 12/162; 0 failing every round
+[23/12/2026 02:26:08] #0208 checkpoint after_superstep after evidence; next: indictment
+[23/12/2026 02:26:12] #0209 checkpoint after_superstep after indictment; next: fix
+[23/12/2026 02:26:12] #0210 indictment #0 flaky, fixable; #1 flaky; #2 flaky, fixable
+[23/12/2026 02:26:12] #0211 fix       Tirion is working on structure.repo.test.ts › the repository's structure lets a driver load the driver model from... (The test times out under heavy system load because the file system operations or module resolution take longer than the 20000ms limit.)
+[23/12/2026 02:28:27] #0212 fix       Tirion changed 2 lines for structure.repo.test.ts › the repository's structure lets a driver load the driver model from...
+[23/12/2026 02:28:28] #0213 checkpoint after_superstep after fix; next: retrial
+[23/12/2026 02:32:01] #0214 retrial   structure.repo.test.ts › the repository's structure lets a driver load the driver model from... with the fix: round 10/200 (load) passed
+[23/12/2026 02:34:58] #0215 retrial   structure.repo.test.ts › the repository's structure lets a driver load the driver model from... with the fix: round 20/200 (load) passed
+[23/12/2026 02:37:50] #0216 retrial   structure.repo.test.ts › the repository's structure lets a driver load the driver model from... with the fix: round 30/200 (load) passed
+[23/12/2026 02:40:44] #0217 retrial   structure.repo.test.ts › the repository's structure lets a driver load the driver model from... with the fix: round 40/200 (load) passed
+[23/12/2026 02:43:30] #0218 retrial   structure.repo.test.ts › the repository's structure lets a driver load the driver model from... with the fix: round 50/200 (load) passed
+[23/12/2026 02:46:17] #0219 retrial   structure.repo.test.ts › the repository's structure lets a driver load the driver model from... with the fix: round 60/200 (load) passed
+[23/12/2026 02:49:06] #0220 retrial   structure.repo.test.ts › the repository's structure lets a driver load the driver model from... with the fix: round 70/200 (load) passed
+[23/12/2026 02:51:21] #0221 checkpoint failed after fix; next: none
+[23/12/2026 02:51:21] #0222 system    adjourned during trials; the next shift picks it up
+[23/12/2026 02:51:21] #0223 system    shift ends; 5 minutes were left

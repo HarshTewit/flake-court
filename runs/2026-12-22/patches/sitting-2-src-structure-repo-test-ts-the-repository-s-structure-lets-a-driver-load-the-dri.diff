@@ -1,0 +1,13 @@
+diff --git a/src/structure.repo.test.ts b/src/structure.repo.test.ts
+index 59b04c1..3d5ee0c 100644
+--- a/src/structure.repo.test.ts
++++ b/src/structure.repo.test.ts
+@@ -732,7 +732,7 @@ describe("the repository's structure", () => {
+ 
+     expect(usesDriverApi).toBe(true);
+     expect(fromCore).toEqual([]);
+-  });
++  }, 60000);
+ 
+   it("passes with .structure-known.json as committed, which lists exactly the components and modules over their limits", async () => {
+     const known = JSON.parse(
