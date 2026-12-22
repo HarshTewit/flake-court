@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 75
     env:
       TIRION_HOME: ${{ github.workspace }}/.court/tirion-home
-      TIRION_MODEL: ${{ vars.TIRION_MODEL || 'gemini-3.5-flash' }}
+      TIRION_MODEL: ${{ vars.TIRION_MODEL || 'gemini-3.6-flash' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 

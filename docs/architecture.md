@@ -57,4 +57,4 @@ Then it saves `git diff` as the patch and resets the working copy with `git chec
 
 ## Models
 
-With `GEMINI_API_KEY` set, the analyst and the clerk run on `google:gemini-3.5-flash` through Omega's `createProviderFromModel`, with the vendor's extra billed defaults turned off, and Tirion runs on the same key through a provider profile. Without a key, Omega's `functionModel` plays both agents from the numbers alone, so the whole court can be tried offline.
+With `GEMINI_API_KEY` set, the analyst and the clerk run on `google:gemini-3.6-flash` through Omega's `createProviderFromModel`, with the vendor's extra billed defaults turned off, and Tirion runs on the same key through a provider profile. Without a key, Omega's `functionModel` plays both agents from the numbers alone, so the whole court can be tried offline.

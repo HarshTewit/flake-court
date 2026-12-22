@@ -55,5 +55,5 @@
   "retrial": {
     "rounds": 200
   },
-  "model": "google:gemini-3.5-flash"
+  "model": "google:gemini-3.6-flash"
 }
