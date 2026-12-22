@@ -49,6 +49,12 @@ jobs:
           path: .court/simlock
           key: target-${{ hashFiles('court.config.json') }}
 
+      - name: Put pnpm on the path, as simlock's own CI does
+        if: steps.gate.outputs.on == 'true'
+        run: |
+          corepack enable
+          COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack prepare pnpm@12.8.1 --activate
+
       - name: Install Flake Court
         if: steps.gate.outputs.on == 'true'
         run: npm ci --ignore-scripts
