@@ -89,6 +89,7 @@ To point the court at your own project, edit `court.config.json`: the repository
 - [Pitch deck](docs/pitch-deck.md)
 - [Architecture](docs/architecture.md)
 - [Demo video script](docs/demo-script.md)
+- [Submission text](docs/submission.md)
 
 ## AI tools used
 
