@@ -1,0 +1,79 @@
+# Tirion builds a feature of Flake Court from a spec in specs/, on its own branch.
+# A person reviews the branch and merges it.
+name: Tirion build
+
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: Spec file in specs/
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      TIRION_HOME: ${{ github.workspace }}/../tirion-home
+      TIRION_MODEL: ${{ vars.TIRION_MODEL || 'gemini-3.5-flash' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+
+      - name: Install Tirion CLI
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh -s -- --no-shell-update
+          echo "TIRION_BIN=$HOME/.local/bin/tirion" >> "$GITHUB_ENV"
+
+      - name: Point Tirion at Gemini, with telemetry and traces off
+        run: |
+          mkdir -p "$TIRION_HOME/config"
+          cat > "$TIRION_HOME/config/user-settings.toml" <<TOML
+          [provider_profiles.gemini]
+          service = "google"
+          authentication = { primary = { source = "environment", name = "GEMINI_API_KEY" } }
+
+          [model_profiles.night]
+          provider_profile = "gemini"
+          base_model = "${TIRION_MODEL}"
+
+          [roles]
+          build = "night"
+
+          [telemetry]
+          enabled = false
+
+          [traces]
+          uploads_enabled = false
+          TOML
+
+      - name: Tirion builds the spec
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SPEC: ${{ inputs.spec }}
+        run: |
+          case "$SPEC" in specs/*.md) ;; *) echo "spec must be a file in specs/"; exit 2 ;; esac
+          test -f "$SPEC"
+          "$TIRION_BIN" --prompt "@$SPEC" --cd "$GITHUB_WORKSPACE" --format result-json --timeout 1800 | tee tirion-result.json
+
+      - name: Check the work
+        run: npm test
+
+      - name: Push Tirion's branch
+        env:
+          SPEC: ${{ inputs.spec }}
+        run: |
+          branch="tirion/$(basename "$SPEC" .md)"
+          git config user.name "flake-court[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          rm -f tirion-result.json
+          git add -A
+          git commit -m "Tirion: $(basename "$SPEC" .md)" -m "Built by Tirion (Sonar) from $SPEC, on Gemini."
+          git push --force origin "$branch"
