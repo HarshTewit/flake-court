@@ -1,0 +1,13 @@
+[22/12/2026 15:01:42] #0001 system    shift starts: 30 minutes, model keyless-clerk, Tirion ready
+[22/12/2026 15:01:42] #0002 checkpoint after_superstep after input; next: docket
+[22/12/2026 15:01:42] #0003 docket    cloning simlock at 43671cedb
+[22/12/2026 15:01:45] #0004 docket    installing simlock's dependencies
+[22/12/2026 15:01:54] #0005 docket    night 2026-12-22, sitting 0 (sweep): 784 test files, 6 rounds
+[22/12/2026 15:01:55] #0006 checkpoint after_superstep after docket; next: trials
+[22/12/2026 15:06:09] #0007 trials    round 1/6 (calm) 9647 passed in 254s, 5 failed: release-pack.test.ts › the Release workflow's Pack step (.github/workflows/release.yml) fa...; release-pack.test.ts › the Release workflow's Pack step (.github/workflows/release.yml) ke...; release-pack.test.ts › the Release workflow's Pack step (.github/workflows/release.yml) a ...; release-pack.test.ts › the Release workflow's Pack step (.github/workflows/release.yml) pa...
+[22/12/2026 15:20:38] #0008 trials    round 2/6 (load) 9646 passed in 868s, 6 failed: release-pack.test.ts › the Release workflow's Pack step (.github/workflows/release.yml) fa...; release-pack.test.ts › the Release workflow's Pack step (.github/workflows/release.yml) ke...; release-pack.test.ts › the Release workflow's Pack step (.github/workflows/release.yml) a ...; release-pack.test.ts › the Release workflow's Pack step (.github/workflows/release.yml) pa...
+[22/12/2026 15:24:22] #0009 trials    round 3/6 (calm) 9647 passed in 224s, 5 failed: release-pack.test.ts › the Release workflow's Pack step (.github/workflows/release.yml) fa...; release-pack.test.ts › the Release workflow's Pack step (.github/workflows/release.yml) ke...; release-pack.test.ts › the Release workflow's Pack step (.github/workflows/release.yml) a ...; release-pack.test.ts › the Release workflow's Pack step (.github/workflows/release.yml) pa...
+[22/12/2026 15:38:14] #0010 trials    round 4/6 (load) 9645 passed in 832s, 7 failed: release-pack.test.ts › the Release workflow's Pack step (.github/workflows/release.yml) fa...; release-pack.test.ts › the Release workflow's Pack step (.github/workflows/release.yml) ke...; release-pack.test.ts › the Release workflow's Pack step (.github/workflows/release.yml) a ...; release-pack.test.ts › the Release workflow's Pack step (.github/workflows/release.yml) pa...
+[22/12/2026 15:38:14] #0011 checkpoint failed after docket; next: none
+[22/12/2026 15:38:14] #0012 system    adjourned during trials; the next shift picks it up
+[22/12/2026 15:38:14] #0013 system    shift ends; 0 minutes were left
