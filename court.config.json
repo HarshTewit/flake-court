@@ -54,12 +54,12 @@
     "stopMarginSeconds": 300
   },
   "fix": {
-    "maxCases": 2,
+    "maxCases": 1,
     "maxSuspects": 5,
     "timeoutSeconds": 900
   },
   "retrial": {
     "rounds": 200
   },
-  "model": "google:gemini-3.6-flash"
+  "model": "google:gemini-3.5-flash-lite"
 }

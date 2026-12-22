@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 45
     env:
       TIRION_HOME: ${{ github.workspace }}/../tirion-home
-      TIRION_MODEL: ${{ vars.TIRION_MODEL || 'gemini-3.6-flash' }}
+      TIRION_MODEL: ${{ vars.TIRION_MODEL || 'gemini-3.1-flash-lite' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -80,6 +80,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
           rm -f tirion-result.json
+          git checkout -- .github # the spec never asks for workflow changes
           git add -A
           git commit -m "Tirion: $(basename "$SPEC" .md)" -m "Built by Tirion (Sonar) from $SPEC, on Gemini."
           git push --force origin "$branch"

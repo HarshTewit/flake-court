@@ -266,7 +266,8 @@ function fixesOnRecord(ledger, sitting) {
 function chargedSuspects(court, sitting, indictment) {
   const { config, ledger } = court;
   const suspects = buildEvidence(trialRounds(ledger), config.fix.maxSuspects ?? 5).suspects.filter((s) => s.class === "flaky");
-  const fixedBefore = new Set(ledger.entries().filter((e) => e.kind === "fix" && e.sitting !== sitting && e.fix.ok).map((e) => e.fix.testId));
+  // one attempt per test: a fix that failed is reported, not retried every sitting
+  const fixedBefore = new Set(ledger.entries().filter((e) => e.kind === "fix" && e.sitting !== sitting).map((e) => e.fix.testId));
   const charges = readIndictment(indictment).filter((c) => c.fixable && c.verdict === "flaky");
   return suspects
     .filter((s) => !fixedBefore.has(s.testId))
