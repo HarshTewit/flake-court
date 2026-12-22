@@ -21,8 +21,6 @@ concurrency:
 
 jobs:
   shift:
-    # the schedule stays off until the repository variable NIGHT_SHIFT_ON is "true"
-    if: github.event_name == 'workflow_dispatch' || vars.NIGHT_SHIFT_ON == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
@@ -31,25 +29,38 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
+      # The schedule does nothing until the file night-shift.on is in the repository.
+      - name: Is the night shift switched on?
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = workflow_dispatch ] || [ -f night-shift.on ]; then echo "on=true" >> "$GITHUB_OUTPUT"; else echo "Switched off: night-shift.on is not in the repository"; fi
+
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: steps.gate.outputs.on == 'true'
         with:
           node-version: 22
 
       - name: Keep the target checkout and its dependencies between shifts
+        if: steps.gate.outputs.on == 'true'
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: .court/simlock
           key: target-${{ hashFiles('court.config.json') }}
 
       - name: Install Flake Court
+        if: steps.gate.outputs.on == 'true'
         run: npm ci --ignore-scripts
 
       - name: Install Tirion CLI
+        if: steps.gate.outputs.on == 'true'
         run: |
           curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh -s -- --no-shell-update
           echo "TIRION_BIN=$HOME/.local/bin/tirion" >> "$GITHUB_ENV"
 
       - name: Point Tirion at Gemini, with telemetry and traces off
+        if: steps.gate.outputs.on == 'true'
         run: |
           mkdir -p "$TIRION_HOME/config"
           cat > "$TIRION_HOME/config/user-settings.toml" <<TOML
@@ -73,12 +84,13 @@ jobs:
           "$TIRION_BIN" --version
 
       - name: Work the shift
+        if: steps.gate.outputs.on == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node src/cli.mjs shift --minutes "${{ inputs.minutes || '50' }}"
 
       - name: Commit the night's record
-        if: always()
+        if: always() && steps.gate.outputs.on == 'true'
         run: |
           git config user.name "flake-court[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
