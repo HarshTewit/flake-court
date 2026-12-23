@@ -84,3 +84,53 @@
 [23/12/2026 12:38:43] #0084 checkpoint failed after fix; next: none
 [23/12/2026 12:38:43] #0085 system    adjourned during fix; the next shift picks it up
 [23/12/2026 12:38:43] #0086 system    shift ends; 3 minutes were left
+[23/12/2026 12:39:26] #0087 system    shift starts: 50 minutes, model google:gemini-3.5-flash-lite, Tirion ready
+[23/12/2026 12:39:26] #0088 system    resuming sitting 0 at the step that stopped (the last run stopped at this step)
+[23/12/2026 12:41:18] #0089 retrial   Markdown.test.tsx › Markdown stays linear on pathological input (#362) link opens with the fix: round 40/60 (load) passed
+[23/12/2026 12:50:37] #0090 retrial   Markdown.test.tsx › Markdown stays linear on pathological input (#362) link opens with the fix: round 50/60 (load) passed
+[23/12/2026 12:59:46] #0091 retrial   Markdown.test.tsx › Markdown stays linear on pathological input (#362) link opens with the fix: round 60/60 (load) passed
+[23/12/2026 12:59:46] #0092 checkpoint after_superstep after retrial; next: verdict
+[23/12/2026 12:59:49] #0093 checkpoint after_superstep after verdict; next: report
+[23/12/2026 12:59:49] #0094 report    sitting 0 closed; morning report updated at runs/2026-12-23/morning-report.md
+[23/12/2026 12:59:49] #0095 checkpoint after_superstep after report; next: final
+[23/12/2026 12:59:49] #0096 checkpoint after_superstep after final; next: none
+[23/12/2026 12:59:49] #0097 checkpoint finished after final; next: none
+[23/12/2026 12:59:49] #0098 system    sitting finished in 12 steps
+[23/12/2026 12:59:49] #0099 checkpoint after_superstep after input; next: docket
+[23/12/2026 12:59:49] #0100 docket    night 2026-12-23, sitting 1 (sweep): 134 test files, 4 rounds
+[23/12/2026 12:59:49] #0101 checkpoint after_superstep after docket; next: trials
+[23/12/2026 13:01:59] #0102 trials    round 1/4 (calm) 2572 passed in 130s, 17 failed: activityContrast.test.ts › (file failed to load); boardStrip.test.ts › (file failed to load); boardWallHeight.test.ts › (file failed to load); chartsFill.test.ts › (file failed to load)
+[23/12/2026 13:09:29] #0103 trials    round 2/4 (load) 2571 passed in 450s, 18 failed: activityContrast.test.ts › (file failed to load); boardStrip.test.ts › (file failed to load); boardWallHeight.test.ts › (file failed to load); chartsFill.test.ts › (file failed to load)
+[23/12/2026 13:11:36] #0104 trials    round 3/4 (calm) 2572 passed in 127s, 17 failed: activityContrast.test.ts › (file failed to load); boardStrip.test.ts › (file failed to load); boardWallHeight.test.ts › (file failed to load); chartsFill.test.ts › (file failed to load)
+[23/12/2026 13:19:07] #0105 trials    round 4/4 (load) 2572 passed in 451s, 17 failed: activityContrast.test.ts › (file failed to load); boardStrip.test.ts › (file failed to load); boardWallHeight.test.ts › (file failed to load); chartsFill.test.ts › (file failed to load)
+[23/12/2026 13:19:07] #0106 checkpoint after_superstep after trials; next: evidence
+[23/12/2026 13:19:07] #0107 evidence  2589 tests over 64 rounds on record; no test failed some rounds and passed others; 5 failing every round
+[23/12/2026 13:19:07] #0108 checkpoint after_superstep after evidence; next: indictment
+[23/12/2026 13:19:15] #0109 checkpoint after_superstep after indictment; next: fix
+[23/12/2026 13:19:15] #0110 indictment #0 broken; #1 broken; #2 broken; #3 broken; #4 broken
+[23/12/2026 13:19:15] #0111 fix       nothing to fix this sitting
+[23/12/2026 13:19:15] #0112 checkpoint after_superstep after fix; next: retrial
+[23/12/2026 13:19:15] #0113 checkpoint after_superstep after retrial; next: verdict
+[23/12/2026 13:19:16] #0114 checkpoint failed after retrial; next: none
+[23/12/2026 13:19:16] #0115 system    step verdict failed: Model provider google:gemini-3.5-flash-lite stream ended before a finish_reason or [DONE] (chat.completions): the answer is incomplete.
+[23/12/2026 13:19:16] #0116 system    resuming sitting 1 at the step that stopped (the last run stopped at this step)
+[23/12/2026 13:19:17] #0117 checkpoint after_superstep after verdict; next: report
+[23/12/2026 13:19:18] #0118 report    sitting 1 closed; morning report updated at runs/2026-12-23/morning-report.md
+[23/12/2026 13:19:18] #0119 checkpoint after_superstep after report; next: final
+[23/12/2026 13:19:18] #0120 checkpoint after_superstep after final; next: none
+[23/12/2026 13:19:18] #0121 checkpoint finished after final; next: none
+[23/12/2026 13:19:18] #0122 system    sitting finished in 11 steps
+[23/12/2026 13:19:18] #0123 checkpoint after_superstep after input; next: docket
+[23/12/2026 13:19:18] #0124 docket    night 2026-12-23, sitting 2 (focus): 1 test files, 60 rounds
+[23/12/2026 13:19:18] #0125 checkpoint after_superstep after docket; next: trials
+[23/12/2026 13:19:36] #0126 trials    round 1/60 (calm) 43 passed in 19s, all passed
+[23/12/2026 13:21:05] #0127 trials    round 2/60 (load) 43 passed in 89s, all passed
+[23/12/2026 13:21:23] #0128 trials    round 3/60 (calm) 43 passed in 18s, all passed
+[23/12/2026 13:22:56] #0129 trials    round 4/60 (load) 43 passed in 92s, all passed
+[23/12/2026 13:23:14] #0130 trials    round 5/60 (calm) 43 passed in 18s, all passed
+[23/12/2026 13:24:47] #0131 trials    round 6/60 (load) 43 passed in 93s, all passed
+[23/12/2026 13:25:06] #0132 trials    round 7/60 (calm) 43 passed in 19s, all passed
+[23/12/2026 13:26:43] #0133 trials    round 8/60 (load) 43 passed in 97s, all passed
+[23/12/2026 13:26:43] #0134 checkpoint failed after docket; next: none
+[23/12/2026 13:26:43] #0135 system    adjourned during trials; the next shift picks it up
+[23/12/2026 13:26:43] #0136 system    shift ends; 3 minutes were left
