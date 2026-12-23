@@ -3,18 +3,18 @@
 **1 flaky test fixed and proven, 3 caught in all.** Patches are in `patches/`, ready for a pull request.
 
 Target: [simlock](https://github.com/callstackincubator/simlock) at `43671cedb`
-Log spans: 2026-12-22 23:12 to 2026-12-23 07:26 (Asia/Kolkata)
+Log spans: 2026-12-22 23:12 to 2026-12-23 08:47 (Asia/Kolkata)
 
 ## The night in numbers
 
-- 1342 rounds (942 trials, 400 retrials), 470,584 test runs, 333 minutes of testing
-- 9652 distinct tests watched across 13 sittings
+- 1492 rounds (1092 trials, 400 retrials), 481,384 test runs, 365 minutes of testing
+- 9652 distinct tests watched across 14 sittings
 - 3 flaky, 0 failing every time
 
 ## Caught
 
 - `structure.repo.test.ts` › the repository's structure lets a driver load the driver model from driver-api and not from core: failed 6 of 42 runs (14.3%, 95% range 6.7% to 27.8%), 6 of them under load
-- `lease-files.test.ts` › a lease's files at lease end an upload still running when its lease ends answers 404 UNKNOWN_LEASE and leaves nothing behind: failed 73 of 942 runs (7.7%, 95% range 6.2% to 9.6%), 70 of them under load
+- `lease-files.test.ts` › a lease's files at lease end an upload still running when its lease ends answers 404 UNKNOWN_LEASE and leaves nothing behind: failed 81 of 1092 runs (7.4%, 95% range 6.0% to 9.1%), 78 of them under load
 - `dispatcher-usage.test.ts` › Dispatcher: usage.get usage.get answers INTERNAL to a call in flight when the read thread exits, and answers the next call from a new thread: failed 1 of 42 runs (2.4%, 95% range 0.4% to 12.3%), 0 of them under load
 
 ## Fixes and retrials
@@ -25,7 +25,7 @@ Log spans: 2026-12-22 23:12 to 2026-12-23 07:26 (Asia/Kolkata)
 
 ## What went wrong
 
-- 7 shifts ended mid-step and the next one resumed it.
+- 8 shifts ended mid-step and the next one resumed it.
 - `lease-files.test.ts` › a lease's files at lease end an upload still running when its lease ends answers 404 UNKNOWN_LEASE and leaves nothing behind: no fix (Tirion changed nothing (exit 0)).
 - `dispatcher-usage.test.ts` › Dispatcher: usage.get usage.get answers INTERNAL to a call in flight when the read thread exits, and answers the next call from a new thread: not proven.
 
@@ -36,6 +36,7 @@ Log spans: 2026-12-22 23:12 to 2026-12-23 07:26 (Asia/Kolkata)
 - [sitting-10.md](sitting-10.md)
 - [sitting-11.md](sitting-11.md)
 - [sitting-12.md](sitting-12.md)
+- [sitting-13.md](sitting-13.md)
 - [sitting-2.md](sitting-2.md)
 - [sitting-3.md](sitting-3.md)
 - [sitting-4.md](sitting-4.md)
