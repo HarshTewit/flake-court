@@ -134,3 +134,79 @@
 [23/12/2026 13:26:43] #0134 checkpoint failed after docket; next: none
 [23/12/2026 13:26:43] #0135 system    adjourned during trials; the next shift picks it up
 [23/12/2026 13:26:43] #0136 system    shift ends; 3 minutes were left
+[23/12/2026 13:27:19] #0137 system    shift starts: 50 minutes, model google:gemini-3.5-flash-lite, Tirion ready
+[23/12/2026 13:27:19] #0138 system    resuming sitting 2 at the step that stopped (the last run stopped at this step)
+[23/12/2026 13:27:34] #0139 trials    round 9/60 (calm) 43 passed in 15s, all passed
+[23/12/2026 13:28:50] #0140 trials    round 10/60 (load) 43 passed in 76s, all passed
+[23/12/2026 13:29:04] #0141 trials    round 11/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 13:30:20] #0142 trials    round 12/60 (load) 43 passed in 76s, all passed
+[23/12/2026 13:30:35] #0143 trials    round 13/60 (calm) 43 passed in 15s, all passed
+[23/12/2026 13:31:51] #0144 trials    round 14/60 (load) 43 passed in 76s, all passed
+[23/12/2026 13:32:05] #0145 trials    round 15/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 13:33:17] #0146 trials    round 16/60 (load) 43 passed in 72s, all passed
+[23/12/2026 13:33:31] #0147 trials    round 17/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 13:34:49] #0148 trials    round 18/60 (load) 43 passed in 77s, all passed
+[23/12/2026 13:35:03] #0149 trials    round 19/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 13:36:16] #0150 trials    round 20/60 (load) 42 passed in 72s, 1 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) many dash lines
+[23/12/2026 13:36:30] #0151 trials    round 21/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 13:37:49] #0152 trials    round 22/60 (load) 41 passed in 79s, 2 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link text then c...; Markdown.test.tsx › Markdown stays linear on pathological input (#362) link url nested ...
+[23/12/2026 13:38:04] #0153 trials    round 23/60 (calm) 43 passed in 15s, all passed
+[23/12/2026 13:39:25] #0154 trials    round 24/60 (load) 43 passed in 81s, all passed
+[23/12/2026 13:39:41] #0155 trials    round 25/60 (calm) 43 passed in 15s, all passed
+[23/12/2026 13:41:00] #0156 trials    round 26/60 (load) 43 passed in 79s, all passed
+[23/12/2026 13:41:15] #0157 trials    round 27/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 13:42:25] #0158 trials    round 28/60 (load) 43 passed in 70s, all passed
+[23/12/2026 13:42:39] #0159 trials    round 29/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 13:43:51] #0160 trials    round 30/60 (load) 42 passed in 72s, 1 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link url nested ...
+[23/12/2026 13:44:06] #0161 trials    round 31/60 (calm) 43 passed in 15s, all passed
+[23/12/2026 13:45:19] #0162 trials    round 32/60 (load) 43 passed in 72s, all passed
+[23/12/2026 13:45:34] #0163 trials    round 33/60 (calm) 43 passed in 15s, all passed
+[23/12/2026 13:46:51] #0164 trials    round 34/60 (load) 43 passed in 77s, all passed
+[23/12/2026 13:47:07] #0165 trials    round 35/60 (calm) 43 passed in 16s, all passed
+[23/12/2026 13:48:24] #0166 trials    round 36/60 (load) 42 passed in 77s, 1 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link text then a...
+[23/12/2026 13:48:39] #0167 trials    round 37/60 (calm) 43 passed in 15s, all passed
+[23/12/2026 13:49:55] #0168 trials    round 38/60 (load) 43 passed in 76s, all passed
+[23/12/2026 13:50:10] #0169 trials    round 39/60 (calm) 43 passed in 15s, all passed
+[23/12/2026 13:51:16] #0170 trials    round 40/60 (load) 43 passed in 66s, all passed
+[23/12/2026 13:51:31] #0171 trials    round 41/60 (calm) 43 passed in 15s, all passed
+[23/12/2026 13:52:48] #0172 trials    round 42/60 (load) 43 passed in 77s, all passed
+[23/12/2026 13:53:03] #0173 trials    round 43/60 (calm) 43 passed in 15s, all passed
+[23/12/2026 13:54:20] #0174 trials    round 44/60 (load) 43 passed in 76s, all passed
+[23/12/2026 13:54:34] #0175 trials    round 45/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 13:55:46] #0176 trials    round 46/60 (load) 42 passed in 72s, 1 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link opens
+[23/12/2026 13:56:00] #0177 trials    round 47/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 13:57:17] #0178 trials    round 48/60 (load) 42 passed in 76s, 1 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link opens
+[23/12/2026 13:57:32] #0179 trials    round 49/60 (calm) 43 passed in 15s, all passed
+[23/12/2026 13:58:47] #0180 trials    round 50/60 (load) 43 passed in 76s, all passed
+[23/12/2026 13:59:03] #0181 trials    round 51/60 (calm) 43 passed in 15s, all passed
+[23/12/2026 14:00:23] #0182 trials    round 52/60 (load) 41 passed in 80s, 2 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link url parens; Markdown.test.tsx › Markdown stays linear on pathological input (#362) link url nested ...
+[23/12/2026 14:00:38] #0183 trials    round 53/60 (calm) 43 passed in 15s, all passed
+[23/12/2026 14:01:54] #0184 trials    round 54/60 (load) 43 passed in 76s, all passed
+[23/12/2026 14:02:10] #0185 trials    round 55/60 (calm) 43 passed in 15s, all passed
+[23/12/2026 14:03:30] #0186 trials    round 56/60 (load) 43 passed in 80s, all passed
+[23/12/2026 14:03:44] #0187 trials    round 57/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 14:04:47] #0188 trials    round 58/60 (load) 41 passed in 62s, 2 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link opens; Markdown.test.tsx › Markdown stays linear on pathological input (#362) link text then c...
+[23/12/2026 14:05:01] #0189 trials    round 59/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 14:06:19] #0190 trials    round 60/60 (load) 42 passed in 78s, 1 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link text then a...
+[23/12/2026 14:06:19] #0191 checkpoint after_superstep after trials; next: evidence
+[23/12/2026 14:06:19] #0192 evidence  2589 tests over 124 rounds on record; no test failed some rounds and passed others; 5 failing every round
+[23/12/2026 14:06:19] #0193 checkpoint after_superstep after evidence; next: indictment
+[23/12/2026 14:06:22] #0194 checkpoint after_superstep after indictment; next: fix
+[23/12/2026 14:06:22] #0195 indictment #0 broken; #1 broken; #2 broken; #3 broken; #4 broken
+[23/12/2026 14:06:22] #0196 fix       nothing to fix this sitting
+[23/12/2026 14:06:22] #0197 checkpoint after_superstep after fix; next: retrial
+[23/12/2026 14:06:22] #0198 checkpoint after_superstep after retrial; next: verdict
+[23/12/2026 14:06:23] #0199 checkpoint after_superstep after verdict; next: report
+[23/12/2026 14:06:23] #0200 report    sitting 2 closed; morning report updated at runs/2026-12-23/morning-report.md
+[23/12/2026 14:06:23] #0201 checkpoint after_superstep after report; next: final
+[23/12/2026 14:06:23] #0202 checkpoint after_superstep after final; next: none
+[23/12/2026 14:06:23] #0203 checkpoint finished after final; next: none
+[23/12/2026 14:06:23] #0204 system    sitting finished in 11 steps
+[23/12/2026 14:06:23] #0205 checkpoint after_superstep after input; next: docket
+[23/12/2026 14:06:23] #0206 docket    night 2026-12-23, sitting 3 (sweep): 134 test files, 4 rounds
+[23/12/2026 14:06:23] #0207 checkpoint after_superstep after docket; next: trials
+[23/12/2026 14:08:03] #0208 trials    round 1/4 (calm) 2572 passed in 100s, 17 failed: activityContrast.test.ts › (file failed to load); boardStrip.test.ts › (file failed to load); boardWallHeight.test.ts › (file failed to load); chartsFill.test.ts › (file failed to load)
+[23/12/2026 14:14:29] #0209 trials    round 2/4 (load) 2572 passed in 385s, 17 failed: activityContrast.test.ts › (file failed to load); boardStrip.test.ts › (file failed to load); boardWallHeight.test.ts › (file failed to load); chartsFill.test.ts › (file failed to load)
+[23/12/2026 14:14:29] #0210 checkpoint failed after docket; next: none
+[23/12/2026 14:14:29] #0211 system    adjourned during trials; the next shift picks it up
+[23/12/2026 14:14:29] #0212 system    shift ends; 3 minutes were left
