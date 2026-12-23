@@ -3,12 +3,12 @@
 **Quiet night: no flaky tests caught.** Every test passed every round.
 
 Target: [simlock](https://github.com/callstackincubator/simlock) at `f8e3db405`
-Log spans: 2026-12-23 11:14 to 2026-12-23 13:26 (Asia/Kolkata)
+Log spans: 2026-12-23 11:14 to 2026-12-23 14:04 (Asia/Kolkata)
 
 ## The night in numbers
 
-- 1200 rounds (1200 trials, 0 retrials), 14,400 test runs, 128 minutes of testing
-- 12 distinct tests watched across 6 sittings
+- 1600 rounds (1600 trials, 0 retrials), 19,200 test runs, 165 minutes of testing
+- 12 distinct tests watched across 8 sittings
 - 0 flaky, 0 failing every time
 
 ## Caught
@@ -21,7 +21,7 @@ No fixes attempted.
 
 ## What went wrong
 
-- 2 shifts ended mid-step and the next one resumed it.
+- 3 shifts ended mid-step and the next one resumed it.
 
 ## Records
 
@@ -30,4 +30,6 @@ No fixes attempted.
 - [sitting-3.md](sitting-3.md)
 - [sitting-4.md](sitting-4.md)
 - [sitting-5.md](sitting-5.md)
+- [sitting-6.md](sitting-6.md)
+- [sitting-7.md](sitting-7.md)
 - [Night log](../night-shift.log)
