@@ -210,3 +210,57 @@
 [23/12/2026 14:14:29] #0210 checkpoint failed after docket; next: none
 [23/12/2026 14:14:29] #0211 system    adjourned during trials; the next shift picks it up
 [23/12/2026 14:14:29] #0212 system    shift ends; 3 minutes were left
+[23/12/2026 14:15:07] #0213 system    shift starts: 50 minutes, model google:gemini-3.5-flash-lite, Tirion ready
+[23/12/2026 14:15:07] #0214 system    resuming sitting 3 at the step that stopped (the last run stopped at this step)
+[23/12/2026 14:17:52] #0215 trials    round 3/4 (calm) 2572 passed in 165s, 17 failed: activityContrast.test.ts › (file failed to load); boardStrip.test.ts › (file failed to load); boardWallHeight.test.ts › (file failed to load); chartsFill.test.ts › (file failed to load)
+[23/12/2026 14:27:07] #0216 trials    round 4/4 (load) 2571 passed in 555s, 18 failed: activityContrast.test.ts › (file failed to load); boardStrip.test.ts › (file failed to load); boardWallHeight.test.ts › (file failed to load); chartsFill.test.ts › (file failed to load)
+[23/12/2026 14:27:07] #0217 checkpoint after_superstep after trials; next: evidence
+[23/12/2026 14:27:07] #0218 evidence  2589 tests over 128 rounds on record; no test failed some rounds and passed others; 5 failing every round
+[23/12/2026 14:27:07] #0219 checkpoint after_superstep after evidence; next: indictment
+[23/12/2026 14:27:08] #0220 checkpoint after_superstep after indictment; next: fix
+[23/12/2026 14:27:08] #0221 indictment #0 broken; #1 broken; #2 broken; #3 broken; #4 broken
+[23/12/2026 14:27:08] #0222 fix       nothing to fix this sitting
+[23/12/2026 14:27:08] #0223 checkpoint after_superstep after fix; next: retrial
+[23/12/2026 14:27:08] #0224 checkpoint after_superstep after retrial; next: verdict
+[23/12/2026 14:27:13] #0225 checkpoint after_superstep after verdict; next: report
+[23/12/2026 14:27:13] #0226 report    sitting 3 closed; morning report updated at runs/2026-12-23/morning-report.md
+[23/12/2026 14:27:13] #0227 checkpoint after_superstep after report; next: final
+[23/12/2026 14:27:13] #0228 checkpoint after_superstep after final; next: none
+[23/12/2026 14:27:13] #0229 checkpoint finished after final; next: none
+[23/12/2026 14:27:13] #0230 system    sitting finished in 11 steps
+[23/12/2026 14:27:13] #0231 checkpoint after_superstep after input; next: docket
+[23/12/2026 14:27:13] #0232 docket    night 2026-12-23, sitting 4 (focus): 1 test files, 60 rounds
+[23/12/2026 14:27:13] #0233 checkpoint after_superstep after docket; next: trials
+[23/12/2026 14:27:36] #0234 trials    round 1/60 (calm) 43 passed in 23s, all passed
+[23/12/2026 14:29:37] #0235 trials    round 2/60 (load) 43 passed in 121s, all passed
+[23/12/2026 14:29:59] #0236 trials    round 3/60 (calm) 43 passed in 23s, all passed
+[23/12/2026 14:31:55] #0237 trials    round 4/60 (load) 42 passed in 115s, 1 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) spaces then dash
+[23/12/2026 14:32:18] #0238 trials    round 5/60 (calm) 43 passed in 23s, all passed
+[23/12/2026 14:34:12] #0239 trials    round 6/60 (load) 43 passed in 114s, all passed
+[23/12/2026 14:34:34] #0240 trials    round 7/60 (calm) 43 passed in 22s, all passed
+[23/12/2026 14:36:32] #0241 trials    round 8/60 (load) 43 passed in 118s, all passed
+[23/12/2026 14:36:55] #0242 trials    round 9/60 (calm) 43 passed in 23s, all passed
+[23/12/2026 14:38:57] #0243 trials    round 10/60 (load) 43 passed in 122s, all passed
+[23/12/2026 14:39:19] #0244 trials    round 11/60 (calm) 43 passed in 22s, all passed
+[23/12/2026 14:41:16] #0245 trials    round 12/60 (load) 43 passed in 117s, all passed
+[23/12/2026 14:41:39] #0246 trials    round 13/60 (calm) 43 passed in 23s, all passed
+[23/12/2026 14:43:30] #0247 trials    round 14/60 (load) 43 passed in 111s, all passed
+[23/12/2026 14:43:53] #0248 trials    round 15/60 (calm) 43 passed in 22s, all passed
+[23/12/2026 14:45:50] #0249 trials    round 16/60 (load) 43 passed in 117s, all passed
+[23/12/2026 14:46:12] #0250 trials    round 17/60 (calm) 43 passed in 23s, all passed
+[23/12/2026 14:48:12] #0251 trials    round 18/60 (load) 43 passed in 119s, all passed
+[23/12/2026 14:48:35] #0252 trials    round 19/60 (calm) 43 passed in 23s, all passed
+[23/12/2026 14:50:27] #0253 trials    round 20/60 (load) 43 passed in 112s, all passed
+[23/12/2026 14:50:49] #0254 trials    round 21/60 (calm) 43 passed in 22s, all passed
+[23/12/2026 14:52:42] #0255 trials    round 22/60 (load) 43 passed in 113s, all passed
+[23/12/2026 14:53:04] #0256 trials    round 23/60 (calm) 43 passed in 22s, all passed
+[23/12/2026 14:54:59] #0257 trials    round 24/60 (load) 43 passed in 115s, all passed
+[23/12/2026 14:55:22] #0258 trials    round 25/60 (calm) 43 passed in 22s, all passed
+[23/12/2026 14:57:24] #0259 trials    round 26/60 (load) 43 passed in 122s, all passed
+[23/12/2026 14:57:46] #0260 trials    round 27/60 (calm) 43 passed in 22s, all passed
+[23/12/2026 14:59:38] #0261 trials    round 28/60 (load) 43 passed in 112s, all passed
+[23/12/2026 15:00:01] #0262 trials    round 29/60 (calm) 43 passed in 23s, all passed
+[23/12/2026 15:01:59] #0263 trials    round 30/60 (load) 43 passed in 117s, all passed
+[23/12/2026 15:01:59] #0264 checkpoint failed after docket; next: none
+[23/12/2026 15:01:59] #0265 system    adjourned during trials; the next shift picks it up
+[23/12/2026 15:01:59] #0266 system    shift ends; 3 minutes were left
