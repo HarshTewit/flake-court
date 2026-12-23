@@ -846,3 +846,532 @@
 [23/12/2026 12:45:29] #0846 checkpoint failed after docket; next: none
 [23/12/2026 12:45:29] #0847 system    adjourned during trials; the next shift picks it up
 [23/12/2026 12:45:29] #0848 system    shift ends; 5 minutes were left
+[23/12/2026 12:46:15] #0849 system    shift starts: 50 minutes, model google:gemini-3.5-flash-lite, Tirion ready
+[23/12/2026 12:46:15] #0850 system    resuming sitting 3 at the step that stopped (the last run stopped at this step)
+[23/12/2026 12:46:25] #0851 trials    round 184/200 (load) 12 passed in 10s, all passed
+[23/12/2026 12:46:27] #0852 trials    round 185/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:46:36] #0853 trials    round 186/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:46:39] #0854 trials    round 187/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:46:48] #0855 trials    round 188/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:46:50] #0856 trials    round 189/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:47:00] #0857 trials    round 190/200 (load) 12 passed in 10s, all passed
+[23/12/2026 12:47:03] #0858 trials    round 191/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:47:14] #0859 trials    round 192/200 (load) 12 passed in 11s, all passed
+[23/12/2026 12:47:16] #0860 trials    round 193/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:47:27] #0861 trials    round 194/200 (load) 12 passed in 11s, all passed
+[23/12/2026 12:47:30] #0862 trials    round 195/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:47:38] #0863 trials    round 196/200 (load) 12 passed in 8s, all passed
+[23/12/2026 12:47:40] #0864 trials    round 197/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:47:51] #0865 trials    round 198/200 (load) 12 passed in 10s, all passed
+[23/12/2026 12:47:53] #0866 trials    round 199/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:48:02] #0867 trials    round 200/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:48:02] #0868 checkpoint after_superstep after trials; next: evidence
+[23/12/2026 12:48:02] #0869 evidence  12 tests over 800 rounds on record; no test failed some rounds and passed others; 0 failing every round
+[23/12/2026 12:48:02] #0870 checkpoint after_superstep after evidence; next: indictment
+[23/12/2026 12:48:03] #0871 checkpoint after_superstep after indictment; next: fix
+[23/12/2026 12:48:03] #0872 indictment the analyst gave no verdicts
+[23/12/2026 12:48:03] #0873 fix       nothing to fix this sitting
+[23/12/2026 12:48:03] #0874 checkpoint after_superstep after fix; next: retrial
+[23/12/2026 12:48:03] #0875 checkpoint after_superstep after retrial; next: verdict
+[23/12/2026 12:48:05] #0876 checkpoint after_superstep after verdict; next: report
+[23/12/2026 12:48:05] #0877 report    sitting 3 closed; morning report updated at runs/2026-12-23/morning-report.md
+[23/12/2026 12:48:05] #0878 checkpoint after_superstep after report; next: final
+[23/12/2026 12:48:05] #0879 checkpoint after_superstep after final; next: none
+[23/12/2026 12:48:05] #0880 checkpoint finished after final; next: none
+[23/12/2026 12:48:05] #0881 system    sitting finished in 11 steps
+[23/12/2026 12:48:05] #0882 checkpoint after_superstep after input; next: docket
+[23/12/2026 12:48:05] #0883 docket    night 2026-12-23, sitting 4 (after the maintainers' fix): 2 test files, 200 rounds
+[23/12/2026 12:48:05] #0884 checkpoint after_superstep after docket; next: trials
+[23/12/2026 12:48:07] #0885 trials    round 1/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:48:15] #0886 trials    round 2/200 (load) 12 passed in 8s, all passed
+[23/12/2026 12:48:17] #0887 trials    round 3/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:48:28] #0888 trials    round 4/200 (load) 12 passed in 10s, all passed
+[23/12/2026 12:48:30] #0889 trials    round 5/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:48:39] #0890 trials    round 6/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:48:41] #0891 trials    round 7/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:48:51] #0892 trials    round 8/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:48:53] #0893 trials    round 9/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:49:01] #0894 trials    round 10/200 (load) 12 passed in 8s, all passed
+[23/12/2026 12:49:03] #0895 trials    round 11/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:49:12] #0896 trials    round 12/200 (load) 12 passed in 8s, all passed
+[23/12/2026 12:49:14] #0897 trials    round 13/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:49:23] #0898 trials    round 14/200 (load) 12 passed in 8s, all passed
+[23/12/2026 12:49:25] #0899 trials    round 15/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:49:36] #0900 trials    round 16/200 (load) 12 passed in 11s, all passed
+[23/12/2026 12:49:38] #0901 trials    round 17/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:49:50] #0902 trials    round 18/200 (load) 12 passed in 12s, all passed
+[23/12/2026 12:49:52] #0903 trials    round 19/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:50:02] #0904 trials    round 20/200 (load) 12 passed in 10s, all passed
+[23/12/2026 12:50:05] #0905 trials    round 21/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:50:17] #0906 trials    round 22/200 (load) 12 passed in 12s, all passed
+[23/12/2026 12:50:19] #0907 trials    round 23/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:50:29] #0908 trials    round 24/200 (load) 12 passed in 10s, all passed
+[23/12/2026 12:50:31] #0909 trials    round 25/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:50:41] #0910 trials    round 26/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:50:43] #0911 trials    round 27/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:50:55] #0912 trials    round 28/200 (load) 12 passed in 11s, all passed
+[23/12/2026 12:50:57] #0913 trials    round 29/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:51:06] #0914 trials    round 30/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:51:08] #0915 trials    round 31/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:51:17] #0916 trials    round 32/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:51:20] #0917 trials    round 33/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:51:30] #0918 trials    round 34/200 (load) 12 passed in 10s, all passed
+[23/12/2026 12:51:32] #0919 trials    round 35/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:51:42] #0920 trials    round 36/200 (load) 12 passed in 10s, all passed
+[23/12/2026 12:51:45] #0921 trials    round 37/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:51:54] #0922 trials    round 38/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:51:57] #0923 trials    round 39/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:52:07] #0924 trials    round 40/200 (load) 12 passed in 10s, all passed
+[23/12/2026 12:52:09] #0925 trials    round 41/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:52:19] #0926 trials    round 42/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:52:21] #0927 trials    round 43/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:52:30] #0928 trials    round 44/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:52:32] #0929 trials    round 45/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:52:41] #0930 trials    round 46/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:52:43] #0931 trials    round 47/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:52:54] #0932 trials    round 48/200 (load) 12 passed in 10s, all passed
+[23/12/2026 12:52:56] #0933 trials    round 49/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:53:05] #0934 trials    round 50/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:53:07] #0935 trials    round 51/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:53:18] #0936 trials    round 52/200 (load) 12 passed in 11s, all passed
+[23/12/2026 12:53:20] #0937 trials    round 53/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:53:30] #0938 trials    round 54/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:53:32] #0939 trials    round 55/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:53:40] #0940 trials    round 56/200 (load) 12 passed in 8s, all passed
+[23/12/2026 12:53:42] #0941 trials    round 57/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:53:51] #0942 trials    round 58/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:53:54] #0943 trials    round 59/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:54:03] #0944 trials    round 60/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:54:05] #0945 trials    round 61/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:54:13] #0946 trials    round 62/200 (load) 12 passed in 8s, all passed
+[23/12/2026 12:54:15] #0947 trials    round 63/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:54:25] #0948 trials    round 64/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:54:27] #0949 trials    round 65/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:54:35] #0950 trials    round 66/200 (load) 12 passed in 8s, all passed
+[23/12/2026 12:54:37] #0951 trials    round 67/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:54:46] #0952 trials    round 68/200 (load) 12 passed in 8s, all passed
+[23/12/2026 12:54:48] #0953 trials    round 69/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:54:58] #0954 trials    round 70/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:55:00] #0955 trials    round 71/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:55:08] #0956 trials    round 72/200 (load) 12 passed in 8s, all passed
+[23/12/2026 12:55:10] #0957 trials    round 73/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:55:20] #0958 trials    round 74/200 (load) 12 passed in 10s, all passed
+[23/12/2026 12:55:22] #0959 trials    round 75/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:55:31] #0960 trials    round 76/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:55:34] #0961 trials    round 77/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:55:45] #0962 trials    round 78/200 (load) 12 passed in 11s, all passed
+[23/12/2026 12:55:47] #0963 trials    round 79/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:55:57] #0964 trials    round 80/200 (load) 12 passed in 10s, all passed
+[23/12/2026 12:55:59] #0965 trials    round 81/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:56:08] #0966 trials    round 82/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:56:11] #0967 trials    round 83/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:56:22] #0968 trials    round 84/200 (load) 12 passed in 11s, all passed
+[23/12/2026 12:56:24] #0969 trials    round 85/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:56:33] #0970 trials    round 86/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:56:35] #0971 trials    round 87/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:56:44] #0972 trials    round 88/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:56:46] #0973 trials    round 89/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:56:56] #0974 trials    round 90/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:56:58] #0975 trials    round 91/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:57:07] #0976 trials    round 92/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:57:09] #0977 trials    round 93/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:57:19] #0978 trials    round 94/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:57:21] #0979 trials    round 95/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:57:30] #0980 trials    round 96/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:57:32] #0981 trials    round 97/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:57:40] #0982 trials    round 98/200 (load) 12 passed in 8s, all passed
+[23/12/2026 12:57:43] #0983 trials    round 99/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:57:52] #0984 trials    round 100/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:57:54] #0985 trials    round 101/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:58:05] #0986 trials    round 102/200 (load) 12 passed in 10s, all passed
+[23/12/2026 12:58:07] #0987 trials    round 103/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:58:15] #0988 trials    round 104/200 (load) 12 passed in 8s, all passed
+[23/12/2026 12:58:18] #0989 trials    round 105/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:58:28] #0990 trials    round 106/200 (load) 12 passed in 10s, all passed
+[23/12/2026 12:58:31] #0991 trials    round 107/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:58:40] #0992 trials    round 108/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:58:43] #0993 trials    round 109/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:58:50] #0994 trials    round 110/200 (load) 12 passed in 7s, all passed
+[23/12/2026 12:58:52] #0995 trials    round 111/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:59:02] #0996 trials    round 112/200 (load) 12 passed in 10s, all passed
+[23/12/2026 12:59:04] #0997 trials    round 113/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:59:16] #0998 trials    round 114/200 (load) 12 passed in 11s, all passed
+[23/12/2026 12:59:18] #0999 trials    round 115/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:59:27] #1000 trials    round 116/200 (load) 12 passed in 9s, all passed
+[23/12/2026 12:59:29] #1001 trials    round 117/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:59:37] #1002 trials    round 118/200 (load) 12 passed in 8s, all passed
+[23/12/2026 12:59:39] #1003 trials    round 119/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 12:59:50] #1004 trials    round 120/200 (load) 12 passed in 10s, all passed
+[23/12/2026 12:59:52] #1005 trials    round 121/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:00:01] #1006 trials    round 122/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:00:03] #1007 trials    round 123/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:00:14] #1008 trials    round 124/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:00:16] #1009 trials    round 125/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:00:25] #1010 trials    round 126/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:00:27] #1011 trials    round 127/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:00:35] #1012 trials    round 128/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:00:37] #1013 trials    round 129/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:00:48] #1014 trials    round 130/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:00:50] #1015 trials    round 131/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:01:00] #1016 trials    round 132/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:01:03] #1017 trials    round 133/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:01:12] #1018 trials    round 134/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:01:14] #1019 trials    round 135/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:01:22] #1020 trials    round 136/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:01:24] #1021 trials    round 137/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:01:34] #1022 trials    round 138/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:01:36] #1023 trials    round 139/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:01:45] #1024 trials    round 140/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:01:47] #1025 trials    round 141/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:01:58] #1026 trials    round 142/200 (load) 12 passed in 11s, all passed
+[23/12/2026 13:02:00] #1027 trials    round 143/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:02:09] #1028 trials    round 144/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:02:11] #1029 trials    round 145/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:02:21] #1030 trials    round 146/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:02:23] #1031 trials    round 147/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:02:31] #1032 trials    round 148/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:02:33] #1033 trials    round 149/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:02:42] #1034 trials    round 150/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:02:44] #1035 trials    round 151/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:02:52] #1036 trials    round 152/200 (load) 12 passed in 7s, all passed
+[23/12/2026 13:02:54] #1037 trials    round 153/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:03:04] #1038 trials    round 154/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:03:06] #1039 trials    round 155/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:03:14] #1040 trials    round 156/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:03:17] #1041 trials    round 157/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:03:24] #1042 trials    round 158/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:03:27] #1043 trials    round 159/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:03:38] #1044 trials    round 160/200 (load) 12 passed in 11s, all passed
+[23/12/2026 13:03:40] #1045 trials    round 161/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:03:47] #1046 trials    round 162/200 (load) 12 passed in 7s, all passed
+[23/12/2026 13:03:49] #1047 trials    round 163/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:03:57] #1048 trials    round 164/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:04:00] #1049 trials    round 165/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:04:08] #1050 trials    round 166/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:04:10] #1051 trials    round 167/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:04:18] #1052 trials    round 168/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:04:21] #1053 trials    round 169/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:04:30] #1054 trials    round 170/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:04:32] #1055 trials    round 171/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:04:42] #1056 trials    round 172/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:04:44] #1057 trials    round 173/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:04:53] #1058 trials    round 174/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:04:55] #1059 trials    round 175/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:05:06] #1060 trials    round 176/200 (load) 12 passed in 11s, all passed
+[23/12/2026 13:05:08] #1061 trials    round 177/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:05:17] #1062 trials    round 178/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:05:19] #1063 trials    round 179/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:05:26] #1064 trials    round 180/200 (load) 12 passed in 7s, all passed
+[23/12/2026 13:05:28] #1065 trials    round 181/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:05:38] #1066 trials    round 182/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:05:40] #1067 trials    round 183/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:05:50] #1068 trials    round 184/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:05:52] #1069 trials    round 185/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:06:02] #1070 trials    round 186/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:06:05] #1071 trials    round 187/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:06:15] #1072 trials    round 188/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:06:17] #1073 trials    round 189/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:06:25] #1074 trials    round 190/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:06:27] #1075 trials    round 191/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:06:37] #1076 trials    round 192/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:06:40] #1077 trials    round 193/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:06:47] #1078 trials    round 194/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:06:49] #1079 trials    round 195/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:06:58] #1080 trials    round 196/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:07:00] #1081 trials    round 197/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:07:10] #1082 trials    round 198/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:07:12] #1083 trials    round 199/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:07:21] #1084 trials    round 200/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:07:21] #1085 checkpoint after_superstep after trials; next: evidence
+[23/12/2026 13:07:21] #1086 evidence  12 tests over 1000 rounds on record; no test failed some rounds and passed others; 0 failing every round
+[23/12/2026 13:07:21] #1087 checkpoint after_superstep after evidence; next: indictment
+[23/12/2026 13:07:22] #1088 checkpoint after_superstep after indictment; next: fix
+[23/12/2026 13:07:22] #1089 indictment the analyst gave no verdicts
+[23/12/2026 13:07:22] #1090 fix       nothing to fix this sitting
+[23/12/2026 13:07:22] #1091 checkpoint after_superstep after fix; next: retrial
+[23/12/2026 13:07:22] #1092 checkpoint after_superstep after retrial; next: verdict
+[23/12/2026 13:07:23] #1093 checkpoint after_superstep after verdict; next: report
+[23/12/2026 13:07:23] #1094 report    sitting 4 closed; morning report updated at runs/2026-12-23/morning-report.md
+[23/12/2026 13:07:23] #1095 checkpoint after_superstep after report; next: final
+[23/12/2026 13:07:23] #1096 checkpoint after_superstep after final; next: none
+[23/12/2026 13:07:23] #1097 checkpoint finished after final; next: none
+[23/12/2026 13:07:23] #1098 system    sitting finished in 10 steps
+[23/12/2026 13:07:23] #1099 checkpoint after_superstep after input; next: docket
+[23/12/2026 13:07:23] #1100 docket    night 2026-12-23, sitting 5 (after the maintainers' fix): 2 test files, 200 rounds
+[23/12/2026 13:07:23] #1101 checkpoint after_superstep after docket; next: trials
+[23/12/2026 13:07:25] #1102 trials    round 1/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:07:34] #1103 trials    round 2/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:07:36] #1104 trials    round 3/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:07:45] #1105 trials    round 4/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:07:48] #1106 trials    round 5/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:07:56] #1107 trials    round 6/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:07:58] #1108 trials    round 7/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:08:06] #1109 trials    round 8/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:08:09] #1110 trials    round 9/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:08:18] #1111 trials    round 10/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:08:20] #1112 trials    round 11/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:08:29] #1113 trials    round 12/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:08:31] #1114 trials    round 13/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:08:39] #1115 trials    round 14/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:08:42] #1116 trials    round 15/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:08:51] #1117 trials    round 16/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:08:54] #1118 trials    round 17/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:09:04] #1119 trials    round 18/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:09:06] #1120 trials    round 19/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:09:18] #1121 trials    round 20/200 (load) 12 passed in 12s, all passed
+[23/12/2026 13:09:20] #1122 trials    round 21/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:09:30] #1123 trials    round 22/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:09:32] #1124 trials    round 23/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:09:40] #1125 trials    round 24/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:09:42] #1126 trials    round 25/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:09:50] #1127 trials    round 26/200 (load) 12 passed in 7s, all passed
+[23/12/2026 13:09:52] #1128 trials    round 27/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:10:01] #1129 trials    round 28/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:10:03] #1130 trials    round 29/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:10:13] #1131 trials    round 30/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:10:15] #1132 trials    round 31/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:10:24] #1133 trials    round 32/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:10:26] #1134 trials    round 33/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:10:35] #1135 trials    round 34/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:10:37] #1136 trials    round 35/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:10:46] #1137 trials    round 36/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:10:48] #1138 trials    round 37/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:10:57] #1139 trials    round 38/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:10:59] #1140 trials    round 39/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:11:09] #1141 trials    round 40/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:11:11] #1142 trials    round 41/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:11:19] #1143 trials    round 42/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:11:22] #1144 trials    round 43/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:11:30] #1145 trials    round 44/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:11:32] #1146 trials    round 45/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:11:40] #1147 trials    round 46/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:11:43] #1148 trials    round 47/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:11:52] #1149 trials    round 48/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:11:54] #1150 trials    round 49/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:12:03] #1151 trials    round 50/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:12:05] #1152 trials    round 51/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:12:15] #1153 trials    round 52/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:12:18] #1154 trials    round 53/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:12:26] #1155 trials    round 54/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:12:29] #1156 trials    round 55/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:12:36] #1157 trials    round 56/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:12:39] #1158 trials    round 57/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:12:47] #1159 trials    round 58/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:12:49] #1160 trials    round 59/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:13:00] #1161 trials    round 60/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:13:02] #1162 trials    round 61/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:13:12] #1163 trials    round 62/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:13:15] #1164 trials    round 63/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:13:25] #1165 trials    round 64/200 (load) 12 passed in 11s, all passed
+[23/12/2026 13:13:28] #1166 trials    round 65/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:13:38] #1167 trials    round 66/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:13:40] #1168 trials    round 67/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:13:50] #1169 trials    round 68/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:13:52] #1170 trials    round 69/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:14:00] #1171 trials    round 70/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:14:02] #1172 trials    round 71/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:14:11] #1173 trials    round 72/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:14:13] #1174 trials    round 73/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:14:22] #1175 trials    round 74/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:14:24] #1176 trials    round 75/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:14:33] #1177 trials    round 76/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:14:35] #1178 trials    round 77/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:14:44] #1179 trials    round 78/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:14:46] #1180 trials    round 79/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:14:56] #1181 trials    round 80/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:14:58] #1182 trials    round 81/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:15:05] #1183 trials    round 82/200 (load) 12 passed in 7s, all passed
+[23/12/2026 13:15:08] #1184 trials    round 83/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:15:16] #1185 trials    round 84/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:15:18] #1186 trials    round 85/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:15:27] #1187 trials    round 86/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:15:29] #1188 trials    round 87/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:15:37] #1189 trials    round 88/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:15:39] #1190 trials    round 89/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:15:48] #1191 trials    round 90/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:15:50] #1192 trials    round 91/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:15:58] #1193 trials    round 92/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:16:00] #1194 trials    round 93/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:16:07] #1195 trials    round 94/200 (load) 12 passed in 7s, all passed
+[23/12/2026 13:16:09] #1196 trials    round 95/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:16:19] #1197 trials    round 96/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:16:21] #1198 trials    round 97/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:16:31] #1199 trials    round 98/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:16:33] #1200 trials    round 99/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:16:43] #1201 trials    round 100/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:16:45] #1202 trials    round 101/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:16:54] #1203 trials    round 102/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:16:57] #1204 trials    round 103/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:17:05] #1205 trials    round 104/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:17:07] #1206 trials    round 105/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:17:18] #1207 trials    round 106/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:17:20] #1208 trials    round 107/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:17:29] #1209 trials    round 108/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:17:32] #1210 trials    round 109/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:17:40] #1211 trials    round 110/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:17:42] #1212 trials    round 111/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:17:51] #1213 trials    round 112/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:17:53] #1214 trials    round 113/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:18:02] #1215 trials    round 114/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:18:05] #1216 trials    round 115/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:18:13] #1217 trials    round 116/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:18:15] #1218 trials    round 117/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:18:26] #1219 trials    round 118/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:18:28] #1220 trials    round 119/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:18:37] #1221 trials    round 120/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:18:40] #1222 trials    round 121/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:18:49] #1223 trials    round 122/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:18:52] #1224 trials    round 123/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:19:00] #1225 trials    round 124/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:19:02] #1226 trials    round 125/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:19:10] #1227 trials    round 126/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:19:12] #1228 trials    round 127/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:19:21] #1229 trials    round 128/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:19:23] #1230 trials    round 129/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:19:33] #1231 trials    round 130/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:19:36] #1232 trials    round 131/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:19:42] #1233 trials    round 132/200 (load) 12 passed in 6s, all passed
+[23/12/2026 13:19:44] #1234 trials    round 133/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:19:52] #1235 trials    round 134/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:19:55] #1236 trials    round 135/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:20:01] #1237 trials    round 136/200 (load) 12 passed in 6s, all passed
+[23/12/2026 13:20:03] #1238 trials    round 137/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:20:12] #1239 trials    round 138/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:20:14] #1240 trials    round 139/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:20:22] #1241 trials    round 140/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:20:25] #1242 trials    round 141/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:20:34] #1243 trials    round 142/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:20:37] #1244 trials    round 143/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:20:47] #1245 trials    round 144/200 (load) 12 passed in 11s, all passed
+[23/12/2026 13:20:50] #1246 trials    round 145/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:21:00] #1247 trials    round 146/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:21:02] #1248 trials    round 147/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:21:11] #1249 trials    round 148/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:21:13] #1250 trials    round 149/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:21:22] #1251 trials    round 150/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:21:24] #1252 trials    round 151/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:21:34] #1253 trials    round 152/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:21:36] #1254 trials    round 153/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:21:47] #1255 trials    round 154/200 (load) 12 passed in 11s, all passed
+[23/12/2026 13:21:49] #1256 trials    round 155/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:21:57] #1257 trials    round 156/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:21:59] #1258 trials    round 157/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:22:09] #1259 trials    round 158/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:22:11] #1260 trials    round 159/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:22:21] #1261 trials    round 160/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:22:23] #1262 trials    round 161/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:22:32] #1263 trials    round 162/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:22:34] #1264 trials    round 163/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:22:42] #1265 trials    round 164/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:22:44] #1266 trials    round 165/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:22:55] #1267 trials    round 166/200 (load) 12 passed in 11s, all passed
+[23/12/2026 13:22:58] #1268 trials    round 167/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:23:08] #1269 trials    round 168/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:23:10] #1270 trials    round 169/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:23:20] #1271 trials    round 170/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:23:23] #1272 trials    round 171/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:23:29] #1273 trials    round 172/200 (load) 12 passed in 7s, all passed
+[23/12/2026 13:23:32] #1274 trials    round 173/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:23:40] #1275 trials    round 174/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:23:42] #1276 trials    round 175/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:23:53] #1277 trials    round 176/200 (load) 12 passed in 11s, all passed
+[23/12/2026 13:23:56] #1278 trials    round 177/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:24:04] #1279 trials    round 178/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:24:06] #1280 trials    round 179/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:24:14] #1281 trials    round 180/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:24:16] #1282 trials    round 181/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:24:27] #1283 trials    round 182/200 (load) 12 passed in 11s, all passed
+[23/12/2026 13:24:29] #1284 trials    round 183/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:24:39] #1285 trials    round 184/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:24:41] #1286 trials    round 185/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:24:50] #1287 trials    round 186/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:24:52] #1288 trials    round 187/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:25:02] #1289 trials    round 188/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:25:04] #1290 trials    round 189/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:25:13] #1291 trials    round 190/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:25:15] #1292 trials    round 191/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:25:25] #1293 trials    round 192/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:25:27] #1294 trials    round 193/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:25:36] #1295 trials    round 194/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:25:39] #1296 trials    round 195/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:25:48] #1297 trials    round 196/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:25:50] #1298 trials    round 197/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:25:59] #1299 trials    round 198/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:26:01] #1300 trials    round 199/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:26:11] #1301 trials    round 200/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:26:11] #1302 checkpoint after_superstep after trials; next: evidence
+[23/12/2026 13:26:11] #1303 evidence  12 tests over 1200 rounds on record; no test failed some rounds and passed others; 0 failing every round
+[23/12/2026 13:26:11] #1304 checkpoint after_superstep after evidence; next: indictment
+[23/12/2026 13:26:12] #1305 checkpoint after_superstep after indictment; next: fix
+[23/12/2026 13:26:12] #1306 indictment the analyst gave no verdicts
+[23/12/2026 13:26:12] #1307 fix       nothing to fix this sitting
+[23/12/2026 13:26:12] #1308 checkpoint after_superstep after fix; next: retrial
+[23/12/2026 13:26:12] #1309 checkpoint after_superstep after retrial; next: verdict
+[23/12/2026 13:26:13] #1310 checkpoint after_superstep after verdict; next: report
+[23/12/2026 13:26:13] #1311 report    sitting 5 closed; morning report updated at runs/2026-12-23/morning-report.md
+[23/12/2026 13:26:13] #1312 checkpoint after_superstep after report; next: final
+[23/12/2026 13:26:13] #1313 checkpoint after_superstep after final; next: none
+[23/12/2026 13:26:13] #1314 checkpoint finished after final; next: none
+[23/12/2026 13:26:13] #1315 system    sitting finished in 10 steps
+[23/12/2026 13:26:13] #1316 checkpoint after_superstep after input; next: docket
+[23/12/2026 13:26:13] #1317 docket    night 2026-12-23, sitting 6 (after the maintainers' fix): 2 test files, 200 rounds
+[23/12/2026 13:26:13] #1318 checkpoint after_superstep after docket; next: trials
+[23/12/2026 13:26:15] #1319 trials    round 1/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:26:24] #1320 trials    round 2/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:26:26] #1321 trials    round 3/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:26:36] #1322 trials    round 4/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:26:38] #1323 trials    round 5/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:26:47] #1324 trials    round 6/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:26:49] #1325 trials    round 7/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:27:00] #1326 trials    round 8/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:27:02] #1327 trials    round 9/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:27:13] #1328 trials    round 10/200 (load) 12 passed in 11s, all passed
+[23/12/2026 13:27:15] #1329 trials    round 11/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:27:24] #1330 trials    round 12/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:27:27] #1331 trials    round 13/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:27:35] #1332 trials    round 14/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:27:37] #1333 trials    round 15/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:27:45] #1334 trials    round 16/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:27:48] #1335 trials    round 17/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:27:56] #1336 trials    round 18/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:27:58] #1337 trials    round 19/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:28:06] #1338 trials    round 20/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:28:08] #1339 trials    round 21/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:28:16] #1340 trials    round 22/200 (load) 12 passed in 7s, all passed
+[23/12/2026 13:28:18] #1341 trials    round 23/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:28:27] #1342 trials    round 24/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:28:29] #1343 trials    round 25/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:28:40] #1344 trials    round 26/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:28:42] #1345 trials    round 27/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:28:50] #1346 trials    round 28/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:28:52] #1347 trials    round 29/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:28:59] #1348 trials    round 30/200 (load) 12 passed in 7s, all passed
+[23/12/2026 13:29:02] #1349 trials    round 31/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:29:11] #1350 trials    round 32/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:29:13] #1351 trials    round 33/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:29:23] #1352 trials    round 34/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:29:26] #1353 trials    round 35/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:29:35] #1354 trials    round 36/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:29:37] #1355 trials    round 37/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:29:45] #1356 trials    round 38/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:29:47] #1357 trials    round 39/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:29:58] #1358 trials    round 40/200 (load) 12 passed in 11s, all passed
+[23/12/2026 13:30:00] #1359 trials    round 41/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:30:08] #1360 trials    round 42/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:30:10] #1361 trials    round 43/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:30:20] #1362 trials    round 44/200 (load) 12 passed in 9s, all passed
+[23/12/2026 13:30:22] #1363 trials    round 45/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:30:30] #1364 trials    round 46/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:30:32] #1365 trials    round 47/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:30:41] #1366 trials    round 48/200 (load) 12 passed in 8s, all passed
+[23/12/2026 13:30:43] #1367 trials    round 49/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:30:50] #1368 trials    round 50/200 (load) 12 passed in 7s, all passed
+[23/12/2026 13:30:52] #1369 trials    round 51/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:31:00] #1370 trials    round 52/200 (load) 12 passed in 7s, all passed
+[23/12/2026 13:31:02] #1371 trials    round 53/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:31:12] #1372 trials    round 54/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:31:14] #1373 trials    round 55/200 (calm) 12 passed in 2s, all passed
+[23/12/2026 13:31:25] #1374 trials    round 56/200 (load) 12 passed in 10s, all passed
+[23/12/2026 13:31:25] #1375 checkpoint failed after docket; next: none
+[23/12/2026 13:31:25] #1376 system    adjourned during trials; the next shift picks it up
+[23/12/2026 13:31:25] #1377 system    shift ends; 5 minutes were left
