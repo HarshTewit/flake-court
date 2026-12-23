@@ -49,6 +49,11 @@ jobs:
           path: cases/${{ inputs.case }}/.court
           key: case-${{ inputs.case }}-${{ hashFiles(format('cases/{0}/court.config.json', inputs.case)) }}
 
+      - name: Put pnpm on the path, for targets that use it
+        run: |
+          corepack enable
+          COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack prepare pnpm@12.8.1 --activate
+
       - name: Install Flake Court
         run: npm ci --ignore-scripts
 

@@ -1,0 +1,50 @@
+{
+  "target": {
+    "name": "simlock",
+    "repo": "https://github.com/callstackincubator/simlock.git",
+    "ref": "f8e3db405116a649c684753e46d19d068f07aefd",
+    "dir": ".court/simlock"
+  },
+  "install": [
+    "corepack",
+    "pnpm@12.8.1",
+    "install",
+    "--frozen-lockfile",
+    "--ignore-scripts"
+  ],
+  "testCommand": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "--project",
+    "unit",
+    "--reporter=json",
+    "--outputFile={out}",
+    "{files}"
+  ],
+  "docket": {
+    "sittings": [
+      {
+        "name": "after the maintainers' fix",
+        "files": [
+          "src/daemon/lease-files.test.ts",
+          "src/daemon/gateway-lease-files.test.ts"
+        ],
+        "rounds": 200
+      }
+    ]
+  },
+  "trials": {
+    "roundTimeoutSeconds": 900,
+    "stopMarginSeconds": 300
+  },
+  "fix": {
+    "maxCases": 1,
+    "maxSuspects": 5,
+    "timeoutSeconds": 900
+  },
+  "retrial": {
+    "rounds": 200
+  },
+  "model": "google:gemini-3.5-flash-lite"
+}
