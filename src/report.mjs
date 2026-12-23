@@ -107,7 +107,10 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 function headline(s) {
   const fixed = s.verdicts.filter((v) => v.outcome === "fixed").length;
   const timeOnly = s.verdicts.filter((v) => v.outcome === "time limit raised").length;
-  if (fixed === 0 && timeOnly > 0) return `**${plural(s.flaky.length, "flaky test")} caught; no real fix yet.** ${timeOnly === 1 ? "One patch" : `${timeOnly} patches`} only raised a time limit, which hides a flaky test rather than fixing it.`;
+  if (fixed === 0 && timeOnly > 0) {
+    const patches = timeOnly === 1 ? "One patch" : plural(timeOnly, "patch").replace(/patchs$/, "patches");
+    return `**${plural(s.flaky.length, "flaky test")} caught; no real fix yet.** ${patches} only raised a time limit, which hides a flaky test rather than fixing it.`;
+  }
   if (fixed > 0) return `**${plural(fixed, "flaky test")} fixed and proven, ${s.flaky.length} caught in all.** Patches are in \`patches/\`, ready for a pull request.`;
   if (s.flaky.length > 0) return `**${plural(s.flaky.length, "flaky test")} caught; no fix proven yet.** Details below.`;
   return "**Quiet night: no flaky tests caught.** Every test passed every round.";
