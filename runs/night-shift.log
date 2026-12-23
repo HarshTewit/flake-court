@@ -642,3 +642,239 @@
 [23/12/2026 05:09:23] #0642 checkpoint failed after docket; next: none
 [23/12/2026 05:09:23] #0643 system    adjourned during trials; the next shift picks it up
 [23/12/2026 05:09:23] #0644 system    shift ends; 4 minutes were left
+[23/12/2026 05:10:19] #0645 system    shift starts: 50 minutes, model google:gemini-3.5-flash-lite, Tirion ready
+[23/12/2026 05:10:19] #0646 system    resuming sitting 6 at the step that stopped (the last run stopped at this step)
+[23/12/2026 05:11:24] #0647 trials    round 5/6 (calm) 9652 passed in 64s, all passed
+[23/12/2026 05:15:01] #0648 trials    round 6/6 (load) 9652 passed in 216s, all passed
+[23/12/2026 05:15:01] #0649 checkpoint after_superstep after trials; next: evidence
+[23/12/2026 05:15:01] #0650 evidence  9652 tests over 474 rounds on record; 3 flaky: structure.repo.test.ts › the repository's structure lets a driver load the driver model from... failed 4/24; lease-files.test.ts › a lease's files at lease end an upload still running when its lease... failed 37/474; dispatcher-usage.test.ts › Dispatcher: usage.get usage.get answers INTERNAL to a call in fligh... failed 1/24; 0 failing every round
+[23/12/2026 05:15:01] #0651 checkpoint after_superstep after evidence; next: indictment
+[23/12/2026 05:15:03] #0652 checkpoint after_superstep after indictment; next: fix
+[23/12/2026 05:15:03] #0653 indictment #0 flaky, fixable; #1 flaky, fixable; #2 flaky
+[23/12/2026 05:15:03] #0654 fix       nothing to fix this sitting
+[23/12/2026 05:15:04] #0655 checkpoint after_superstep after fix; next: retrial
+[23/12/2026 05:15:04] #0656 checkpoint after_superstep after retrial; next: verdict
+[23/12/2026 05:15:05] #0657 checkpoint after_superstep after verdict; next: report
+[23/12/2026 05:15:06] #0658 report    sitting 6 closed; morning report updated at runs/2026-12-22/morning-report.md
+[23/12/2026 05:15:06] #0659 checkpoint after_superstep after report; next: final
+[23/12/2026 05:15:06] #0660 checkpoint after_superstep after final; next: none
+[23/12/2026 05:15:06] #0661 checkpoint finished after final; next: none
+[23/12/2026 05:15:06] #0662 system    sitting finished in 11 steps
+[23/12/2026 05:15:06] #0663 checkpoint after_superstep after input; next: docket
+[23/12/2026 05:15:06] #0664 docket    night 2026-12-22, sitting 7 (focus): 6 test files, 150 rounds
+[23/12/2026 05:15:06] #0665 checkpoint after_superstep after docket; next: trials
+[23/12/2026 05:15:11] #0666 trials    round 1/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:15:27] #0667 trials    round 2/150 (load) 72 passed in 16s, all passed
+[23/12/2026 05:15:31] #0668 trials    round 3/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:15:46] #0669 trials    round 4/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:15:50] #0670 trials    round 5/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:16:06] #0671 trials    round 6/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:16:09] #0672 trials    round 7/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:16:24] #0673 trials    round 8/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:16:28] #0674 trials    round 9/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:16:43] #0675 trials    round 10/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:16:47] #0676 trials    round 11/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:17:00] #0677 trials    round 12/150 (load) 72 passed in 13s, all passed
+[23/12/2026 05:17:04] #0678 trials    round 13/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:17:21] #0679 trials    round 14/150 (load) 71 passed in 16s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+[23/12/2026 05:17:24] #0680 trials    round 15/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:17:40] #0681 trials    round 16/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:17:44] #0682 trials    round 17/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:17:58] #0683 trials    round 18/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:18:02] #0684 trials    round 19/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:18:17] #0685 trials    round 20/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:18:21] #0686 trials    round 21/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:18:34] #0687 trials    round 22/150 (load) 72 passed in 12s, all passed
+[23/12/2026 05:18:37] #0688 trials    round 23/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:18:52] #0689 trials    round 24/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:18:56] #0690 trials    round 25/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:19:11] #0691 trials    round 26/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:19:16] #0692 trials    round 27/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:19:31] #0693 trials    round 28/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:19:35] #0694 trials    round 29/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:19:51] #0695 trials    round 30/150 (load) 72 passed in 16s, all passed
+[23/12/2026 05:19:55] #0696 trials    round 31/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:20:11] #0697 trials    round 32/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:20:15] #0698 trials    round 33/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:20:29] #0699 trials    round 34/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:20:33] #0700 trials    round 35/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:20:48] #0701 trials    round 36/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:20:52] #0702 trials    round 37/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:21:08] #0703 trials    round 38/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:21:12] #0704 trials    round 39/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:21:27] #0705 trials    round 40/150 (load) 71 passed in 15s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+[23/12/2026 05:21:31] #0706 trials    round 41/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:21:45] #0707 trials    round 42/150 (load) 72 passed in 13s, all passed
+[23/12/2026 05:21:49] #0708 trials    round 43/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:22:05] #0709 trials    round 44/150 (load) 72 passed in 16s, all passed
+[23/12/2026 05:22:09] #0710 trials    round 45/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:22:23] #0711 trials    round 46/150 (load) 72 passed in 13s, all passed
+[23/12/2026 05:22:27] #0712 trials    round 47/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:22:39] #0713 trials    round 48/150 (load) 72 passed in 12s, all passed
+[23/12/2026 05:22:43] #0714 trials    round 49/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:22:59] #0715 trials    round 50/150 (load) 71 passed in 16s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+[23/12/2026 05:23:03] #0716 trials    round 51/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:23:19] #0717 trials    round 52/150 (load) 71 passed in 15s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+[23/12/2026 05:23:23] #0718 trials    round 53/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:23:39] #0719 trials    round 54/150 (load) 72 passed in 16s, all passed
+[23/12/2026 05:23:43] #0720 trials    round 55/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:23:57] #0721 trials    round 56/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:24:01] #0722 trials    round 57/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:24:17] #0723 trials    round 58/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:24:21] #0724 trials    round 59/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:24:36] #0725 trials    round 60/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:24:40] #0726 trials    round 61/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:24:53] #0727 trials    round 62/150 (load) 72 passed in 12s, all passed
+[23/12/2026 05:24:57] #0728 trials    round 63/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:25:11] #0729 trials    round 64/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:25:15] #0730 trials    round 65/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:25:30] #0731 trials    round 66/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:25:34] #0732 trials    round 67/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:25:49] #0733 trials    round 68/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:25:53] #0734 trials    round 69/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:26:08] #0735 trials    round 70/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:26:12] #0736 trials    round 71/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:26:27] #0737 trials    round 72/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:26:31] #0738 trials    round 73/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:26:46] #0739 trials    round 74/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:26:50] #0740 trials    round 75/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:27:05] #0741 trials    round 76/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:27:09] #0742 trials    round 77/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:27:24] #0743 trials    round 78/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:27:28] #0744 trials    round 79/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:27:43] #0745 trials    round 80/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:27:47] #0746 trials    round 81/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:28:02] #0747 trials    round 82/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:28:06] #0748 trials    round 83/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:28:19] #0749 trials    round 84/150 (load) 72 passed in 13s, all passed
+[23/12/2026 05:28:23] #0750 trials    round 85/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:28:37] #0751 trials    round 86/150 (load) 72 passed in 13s, all passed
+[23/12/2026 05:28:41] #0752 trials    round 87/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:28:56] #0753 trials    round 88/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:28:59] #0754 trials    round 89/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:29:14] #0755 trials    round 90/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:29:18] #0756 trials    round 91/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:29:33] #0757 trials    round 92/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:29:37] #0758 trials    round 93/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:29:52] #0759 trials    round 94/150 (load) 71 passed in 15s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+[23/12/2026 05:29:56] #0760 trials    round 95/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:30:11] #0761 trials    round 96/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:30:14] #0762 trials    round 97/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:30:29] #0763 trials    round 98/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:30:33] #0764 trials    round 99/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:30:48] #0765 trials    round 100/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:30:52] #0766 trials    round 101/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:31:07] #0767 trials    round 102/150 (load) 71 passed in 15s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+[23/12/2026 05:31:11] #0768 trials    round 103/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:31:27] #0769 trials    round 104/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:31:31] #0770 trials    round 105/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:31:45] #0771 trials    round 106/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:31:49] #0772 trials    round 107/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:32:05] #0773 trials    round 108/150 (load) 72 passed in 16s, all passed
+[23/12/2026 05:32:09] #0774 trials    round 109/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:32:22] #0775 trials    round 110/150 (load) 72 passed in 13s, all passed
+[23/12/2026 05:32:26] #0776 trials    round 111/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:32:39] #0777 trials    round 112/150 (load) 72 passed in 13s, all passed
+[23/12/2026 05:32:43] #0778 trials    round 113/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:32:58] #0779 trials    round 114/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:33:02] #0780 trials    round 115/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:33:16] #0781 trials    round 116/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:33:20] #0782 trials    round 117/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:33:36] #0783 trials    round 118/150 (load) 71 passed in 15s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+[23/12/2026 05:33:39] #0784 trials    round 119/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:33:54] #0785 trials    round 120/150 (load) 71 passed in 14s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+[23/12/2026 05:33:58] #0786 trials    round 121/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:34:12] #0787 trials    round 122/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:34:16] #0788 trials    round 123/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:34:30] #0789 trials    round 124/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:34:34] #0790 trials    round 125/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:34:49] #0791 trials    round 126/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:34:53] #0792 trials    round 127/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:35:07] #0793 trials    round 128/150 (load) 72 passed in 13s, all passed
+[23/12/2026 05:35:10] #0794 trials    round 129/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:35:25] #0795 trials    round 130/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:35:29] #0796 trials    round 131/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:35:42] #0797 trials    round 132/150 (load) 71 passed in 13s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+[23/12/2026 05:35:46] #0798 trials    round 133/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:35:59] #0799 trials    round 134/150 (load) 72 passed in 13s, all passed
+[23/12/2026 05:36:03] #0800 trials    round 135/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:36:17] #0801 trials    round 136/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:36:21] #0802 trials    round 137/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:36:37] #0803 trials    round 138/150 (load) 71 passed in 16s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+[23/12/2026 05:36:41] #0804 trials    round 139/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:36:55] #0805 trials    round 140/150 (load) 71 passed in 13s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+[23/12/2026 05:36:58] #0806 trials    round 141/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:37:11] #0807 trials    round 142/150 (load) 72 passed in 12s, all passed
+[23/12/2026 05:37:15] #0808 trials    round 143/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:37:30] #0809 trials    round 144/150 (load) 71 passed in 15s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+[23/12/2026 05:37:34] #0810 trials    round 145/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:37:49] #0811 trials    round 146/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:37:52] #0812 trials    round 147/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:38:08] #0813 trials    round 148/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:38:11] #0814 trials    round 149/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:38:25] #0815 trials    round 150/150 (load) 71 passed in 13s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+[23/12/2026 05:38:25] #0816 checkpoint after_superstep after trials; next: evidence
+[23/12/2026 05:38:25] #0817 evidence  9652 tests over 624 rounds on record; 3 flaky: structure.repo.test.ts › the repository's structure lets a driver load the driver model from... failed 4/24; lease-files.test.ts › a lease's files at lease end an upload still running when its lease... failed 50/624; dispatcher-usage.test.ts › Dispatcher: usage.get usage.get answers INTERNAL to a call in fligh... failed 1/24; 0 failing every round
+[23/12/2026 05:38:25] #0818 checkpoint after_superstep after evidence; next: indictment
+[23/12/2026 05:38:26] #0819 checkpoint after_superstep after indictment; next: fix
+[23/12/2026 05:38:27] #0820 indictment #0 flaky, fixable; #1 flaky, fixable; #2 flaky, fixable
+[23/12/2026 05:38:27] #0821 fix       nothing to fix this sitting
+[23/12/2026 05:38:27] #0822 checkpoint after_superstep after fix; next: retrial
+[23/12/2026 05:38:27] #0823 checkpoint after_superstep after retrial; next: verdict
+[23/12/2026 05:38:32] #0824 checkpoint after_superstep after verdict; next: report
+[23/12/2026 05:38:33] #0825 report    sitting 7 closed; morning report updated at runs/2026-12-22/morning-report.md
+[23/12/2026 05:38:33] #0826 checkpoint after_superstep after report; next: final
+[23/12/2026 05:38:33] #0827 checkpoint after_superstep after final; next: none
+[23/12/2026 05:38:33] #0828 checkpoint finished after final; next: none
+[23/12/2026 05:38:33] #0829 system    sitting finished in 10 steps
+[23/12/2026 05:38:33] #0830 checkpoint after_superstep after input; next: docket
+[23/12/2026 05:38:33] #0831 docket    night 2026-12-22, sitting 8 (sweep): 784 test files, 6 rounds
+[23/12/2026 05:38:33] #0832 checkpoint after_superstep after docket; next: trials
+[23/12/2026 05:39:36] #0833 trials    round 1/6 (calm) 9652 passed in 62s, all passed
+[23/12/2026 05:43:01] #0834 trials    round 2/6 (load) 9652 passed in 205s, all passed
+[23/12/2026 05:44:04] #0835 trials    round 3/6 (calm) 9652 passed in 62s, all passed
+[23/12/2026 05:47:31] #0836 trials    round 4/6 (load) 9652 passed in 207s, all passed
+[23/12/2026 05:48:33] #0837 trials    round 5/6 (calm) 9652 passed in 62s, all passed
+[23/12/2026 05:51:58] #0838 trials    round 6/6 (load) 9652 passed in 204s, all passed
+[23/12/2026 05:51:58] #0839 checkpoint after_superstep after trials; next: evidence
+[23/12/2026 05:51:58] #0840 evidence  9652 tests over 630 rounds on record; 3 flaky: structure.repo.test.ts › the repository's structure lets a driver load the driver model from... failed 4/30; lease-files.test.ts › a lease's files at lease end an upload still running when its lease... failed 50/630; dispatcher-usage.test.ts › Dispatcher: usage.get usage.get answers INTERNAL to a call in fligh... failed 1/30; 0 failing every round
+[23/12/2026 05:51:58] #0841 checkpoint after_superstep after evidence; next: indictment
+[23/12/2026 05:51:59] #0842 checkpoint after_superstep after indictment; next: fix
+[23/12/2026 05:52:00] #0843 indictment #0 flaky, fixable; #1 flaky, fixable; #2 flaky, fixable
+[23/12/2026 05:52:00] #0844 fix       nothing to fix this sitting
+[23/12/2026 05:52:01] #0845 checkpoint after_superstep after fix; next: retrial
+[23/12/2026 05:52:01] #0846 checkpoint after_superstep after retrial; next: verdict
+[23/12/2026 05:52:02] #0847 checkpoint after_superstep after verdict; next: report
+[23/12/2026 05:52:04] #0848 report    sitting 8 closed; morning report updated at runs/2026-12-22/morning-report.md
+[23/12/2026 05:52:04] #0849 checkpoint after_superstep after report; next: final
+[23/12/2026 05:52:04] #0850 checkpoint after_superstep after final; next: none
+[23/12/2026 05:52:04] #0851 checkpoint finished after final; next: none
+[23/12/2026 05:52:04] #0852 system    sitting finished in 10 steps
+[23/12/2026 05:52:04] #0853 checkpoint after_superstep after input; next: docket
+[23/12/2026 05:52:04] #0854 docket    night 2026-12-22, sitting 9 (focus): 6 test files, 150 rounds
+[23/12/2026 05:52:04] #0855 checkpoint after_superstep after docket; next: trials
+[23/12/2026 05:52:08] #0856 trials    round 1/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:52:23] #0857 trials    round 2/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:52:27] #0858 trials    round 3/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:52:39] #0859 trials    round 4/150 (load) 72 passed in 12s, all passed
+[23/12/2026 05:52:43] #0860 trials    round 5/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:52:59] #0861 trials    round 6/150 (load) 72 passed in 15s, all passed
+[23/12/2026 05:53:03] #0862 trials    round 7/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:53:15] #0863 trials    round 8/150 (load) 72 passed in 12s, all passed
+[23/12/2026 05:53:19] #0864 trials    round 9/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:53:34] #0865 trials    round 10/150 (load) 71 passed in 14s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+[23/12/2026 05:53:38] #0866 trials    round 11/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:53:51] #0867 trials    round 12/150 (load) 72 passed in 13s, all passed
+[23/12/2026 05:53:55] #0868 trials    round 13/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:54:09] #0869 trials    round 14/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:54:13] #0870 trials    round 15/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:54:27] #0871 trials    round 16/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:54:31] #0872 trials    round 17/150 (calm) 72 passed in 4s, all passed
+[23/12/2026 05:54:46] #0873 trials    round 18/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:54:50] #0874 trials    round 19/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:55:05] #0875 trials    round 20/150 (load) 72 passed in 14s, all passed
+[23/12/2026 05:55:09] #0876 trials    round 21/150 (calm) 72 passed in 3s, all passed
+[23/12/2026 05:55:21] #0877 trials    round 22/150 (load) 72 passed in 12s, all passed
+[23/12/2026 05:55:21] #0878 checkpoint failed after docket; next: none
+[23/12/2026 05:55:21] #0879 system    adjourned during trials; the next shift picks it up
+[23/12/2026 05:55:21] #0880 system    shift ends; 5 minutes were left
