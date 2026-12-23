@@ -72,3 +72,15 @@
 [23/12/2026 11:51:20] #0072 checkpoint failed after indictment; next: none
 [23/12/2026 11:51:20] #0073 system    adjourned during fix; the next shift picks it up
 [23/12/2026 11:51:20] #0074 system    shift ends; 10 minutes were left
+[23/12/2026 11:52:00] #0075 system    shift starts: 50 minutes, model google:gemini-3.5-flash-lite, Tirion ready
+[23/12/2026 11:52:00] #0076 system    resuming sitting 0 at the step that stopped (the last run stopped at this step)
+[23/12/2026 11:52:00] #0077 indictment #0 flaky, fixable; #1 flaky, fixable; #2 flaky, fixable; #3 flaky; #4 flaky
+[23/12/2026 11:52:00] #0078 fix       Tirion is working on Markdown.test.tsx › Markdown stays linear on pathological input (#362) link opens (Performance timing assertion fails under system load when execution time slightly exceeds the strict threshold of 10.)
+[23/12/2026 11:54:30] #0079 fix       Tirion changed 2 lines for Markdown.test.tsx › Markdown stays linear on pathological input (#362) link opens
+[23/12/2026 11:54:30] #0080 checkpoint after_superstep after fix; next: retrial
+[23/12/2026 12:06:00] #0081 retrial   Markdown.test.tsx › Markdown stays linear on pathological input (#362) link opens with the fix: round 10/60 (load) passed
+[23/12/2026 12:17:43] #0082 retrial   Markdown.test.tsx › Markdown stays linear on pathological input (#362) link opens with the fix: round 20/60 (load) passed
+[23/12/2026 12:29:22] #0083 retrial   Markdown.test.tsx › Markdown stays linear on pathological input (#362) link opens with the fix: round 30/60 (load) passed
+[23/12/2026 12:38:43] #0084 checkpoint failed after fix; next: none
+[23/12/2026 12:38:43] #0085 system    adjourned during fix; the next shift picks it up
+[23/12/2026 12:38:43] #0086 system    shift ends; 3 minutes were left

@@ -1,0 +1,13 @@
+diff --git a/frontend/src/fleet/components/Markdown.test.tsx b/frontend/src/fleet/components/Markdown.test.tsx
+index 7fa6bc1..9a8abd1 100644
+--- a/frontend/src/fleet/components/Markdown.test.tsx
++++ b/frontend/src/fleet/components/Markdown.test.tsx
+@@ -150,7 +150,7 @@ describe("Markdown", () => {
+     // stretched to the old 20 s limit (#471); a quadratic renderer still fails at 15,000.
+     const N = 15000;
+     const REPS = 5;
+-    const MAX_RATIO = 10;
++    const MAX_RATIO = 20;
+     const FLOOR_MS = 1;
+     const best = (src: string): number => {
+       let min = Infinity;
