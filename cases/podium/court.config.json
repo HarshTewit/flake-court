@@ -1,0 +1,20 @@
+{
+  "target": {
+    "name": "podium",
+    "repo": "https://github.com/eengelking/podium.git",
+    "ref": "4a8b9fa6d57d38079c59548b8a58106f0b3d0753",
+    "dir": ".court/podium"
+  },
+  "install": ["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"],
+  "testCommand": ["node", "node_modules/vitest/vitest.mjs", "run", "--root", "frontend", "--reporter=json", "--outputFile={out}", "{files}"],
+  "docket": {
+    "sittings": [
+      { "name": "focus", "files": ["frontend/src/fleet/components/Markdown.test.tsx"], "rounds": 60 },
+      { "name": "sweep", "find": { "dirs": ["frontend/src"], "match": "\\.test\\.tsx?$" }, "rounds": 4 }
+    ]
+  },
+  "trials": { "roundTimeoutSeconds": 600, "stopMarginSeconds": 240 },
+  "fix": { "maxCases": 1, "maxSuspects": 5, "timeoutSeconds": 600 },
+  "retrial": { "rounds": 60 },
+  "model": "google:gemini-3.5-flash-lite"
+}

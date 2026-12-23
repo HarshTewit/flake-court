@@ -1,0 +1,234 @@
+# The 7:30 to 8:16 AM IST shift on 23 Dec 2026, copied from GitHub's own job log
+#
+# This shift ran (GitHub Actions run 51223705621: https://github.com/HarshTewit/flake-court/actions/runs/51223705621),
+# but its record never reached the repository: the ledger had grown past GitHub's 100 MB file
+# limit, so the push was refused. The next shift resumed from the last saved checkpoint, so these
+# rounds are not in the ledger or the morning report's numbers. The lines below are the court's
+# log lines as GitHub printed them, each after GitHub's own UTC timestamp. The ledger now rotates
+# into gzipped archives so this cannot happen again.
+
+2026-12-23T02:00:49.1119645Z [23/12/2026 07:30:49] #1268 system    shift starts: 50 minutes, model google:gemini-3.5-flash-lite, Tirion ready
+2026-12-23T02:00:49.1183797Z [23/12/2026 07:30:49] #1269 system    resuming sitting 13 at the step that stopped (the last run stopped at this step)
+2026-12-23T02:01:17.6441205Z [23/12/2026 07:31:17] #1270 trials    round 20/150 (load) 72 passed in 16s, all passed
+2026-12-23T02:01:22.0547939Z [23/12/2026 07:31:22] #1271 trials    round 21/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:01:38.8758179Z [23/12/2026 07:31:38] #1272 trials    round 22/150 (load) 72 passed in 16s, all passed
+2026-12-23T02:01:43.0813238Z [23/12/2026 07:31:43] #1273 trials    round 23/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:01:58.4839874Z [23/12/2026 07:31:58] #1274 trials    round 24/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:02:02.6975571Z [23/12/2026 07:32:02] #1275 trials    round 25/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:02:17.8752026Z [23/12/2026 07:32:17] #1276 trials    round 26/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:02:22.0682659Z [23/12/2026 07:32:22] #1277 trials    round 27/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:02:37.9412352Z [23/12/2026 07:32:37] #1278 trials    round 28/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:02:42.1369528Z [23/12/2026 07:32:42] #1279 trials    round 29/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:02:55.8939499Z [23/12/2026 07:32:55] #1280 trials    round 30/150 (load) 72 passed in 13s, all passed
+2026-12-23T02:03:00.0448466Z [23/12/2026 07:33:00] #1281 trials    round 31/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:03:15.6400182Z [23/12/2026 07:33:15] #1282 trials    round 32/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:03:19.7792377Z [23/12/2026 07:33:19] #1283 trials    round 33/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:03:36.6520817Z [23/12/2026 07:33:36] #1284 trials    round 34/150 (load) 71 passed in 16s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+2026-12-23T02:03:40.8233382Z [23/12/2026 07:33:40] #1285 trials    round 35/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:03:55.9297479Z [23/12/2026 07:33:55] #1286 trials    round 36/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:04:00.0240324Z [23/12/2026 07:34:00] #1287 trials    round 37/150 (calm) 72 passed in 3s, all passed
+2026-12-23T02:04:15.0290711Z [23/12/2026 07:34:15] #1288 trials    round 38/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:04:19.1152377Z [23/12/2026 07:34:19] #1289 trials    round 39/150 (calm) 72 passed in 3s, all passed
+2026-12-23T02:04:34.0017575Z [23/12/2026 07:34:34] #1290 trials    round 40/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:04:38.1803755Z [23/12/2026 07:34:38] #1291 trials    round 41/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:04:51.9207750Z [23/12/2026 07:34:51] #1292 trials    round 42/150 (load) 72 passed in 13s, all passed
+2026-12-23T02:04:56.0625788Z [23/12/2026 07:34:56] #1293 trials    round 43/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:05:13.1161076Z [23/12/2026 07:35:13] #1294 trials    round 44/150 (load) 72 passed in 16s, all passed
+2026-12-23T02:05:17.6836912Z [23/12/2026 07:35:17] #1295 trials    round 45/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:05:32.1224896Z [23/12/2026 07:35:32] #1296 trials    round 46/150 (load) 71 passed in 14s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+2026-12-23T02:05:36.1832847Z [23/12/2026 07:35:36] #1297 trials    round 47/150 (calm) 72 passed in 3s, all passed
+2026-12-23T02:05:52.3206340Z [23/12/2026 07:35:52] #1298 trials    round 48/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:05:56.4762809Z [23/12/2026 07:35:56] #1299 trials    round 49/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:06:12.7975932Z [23/12/2026 07:36:12] #1300 trials    round 50/150 (load) 72 passed in 16s, all passed
+2026-12-23T02:06:16.9522787Z [23/12/2026 07:36:16] #1301 trials    round 51/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:06:33.4703322Z [23/12/2026 07:36:33] #1302 trials    round 52/150 (load) 72 passed in 16s, all passed
+2026-12-23T02:06:37.9914927Z [23/12/2026 07:36:37] #1303 trials    round 53/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:06:53.9919156Z [23/12/2026 07:36:53] #1304 trials    round 54/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:06:58.1267596Z [23/12/2026 07:36:58] #1305 trials    round 55/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:07:11.9559448Z [23/12/2026 07:37:11] #1306 trials    round 56/150 (load) 72 passed in 13s, all passed
+2026-12-23T02:07:16.1592246Z [23/12/2026 07:37:16] #1307 trials    round 57/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:07:31.1130362Z [23/12/2026 07:37:31] #1308 trials    round 58/150 (load) 71 passed in 14s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+2026-12-23T02:07:35.2426107Z [23/12/2026 07:37:35] #1309 trials    round 59/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:07:49.5769551Z [23/12/2026 07:37:49] #1310 trials    round 60/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:07:53.7697604Z [23/12/2026 07:37:53] #1311 trials    round 61/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:08:08.1670411Z [23/12/2026 07:38:08] #1312 trials    round 62/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:08:12.3593661Z [23/12/2026 07:38:12] #1313 trials    round 63/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:08:28.0341197Z [23/12/2026 07:38:28] #1314 trials    round 64/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:08:32.5883501Z [23/12/2026 07:38:32] #1315 trials    round 65/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:08:47.6446592Z [23/12/2026 07:38:47] #1316 trials    round 66/150 (load) 71 passed in 14s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+2026-12-23T02:08:51.7250883Z [23/12/2026 07:38:51] #1317 trials    round 67/150 (calm) 72 passed in 3s, all passed
+2026-12-23T02:09:07.0209869Z [23/12/2026 07:39:07] #1318 trials    round 68/150 (load) 71 passed in 15s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+2026-12-23T02:09:11.1624908Z [23/12/2026 07:39:11] #1319 trials    round 69/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:09:25.4590888Z [23/12/2026 07:39:25] #1320 trials    round 70/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:09:29.6081702Z [23/12/2026 07:39:29] #1321 trials    round 71/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:09:45.9420807Z [23/12/2026 07:39:45] #1322 trials    round 72/150 (load) 72 passed in 16s, all passed
+2026-12-23T02:09:50.1310424Z [23/12/2026 07:39:50] #1323 trials    round 73/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:10:03.8729928Z [23/12/2026 07:40:03] #1324 trials    round 74/150 (load) 71 passed in 13s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+2026-12-23T02:10:08.0513271Z [23/12/2026 07:40:08] #1325 trials    round 75/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:10:23.5239705Z [23/12/2026 07:40:23] #1326 trials    round 76/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:10:27.8034798Z [23/12/2026 07:40:27] #1327 trials    round 77/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:10:42.9860321Z [23/12/2026 07:40:42] #1328 trials    round 78/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:10:47.2747981Z [23/12/2026 07:40:47] #1329 trials    round 79/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:11:01.9326642Z [23/12/2026 07:41:01] #1330 trials    round 80/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:11:06.1616469Z [23/12/2026 07:41:06] #1331 trials    round 81/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:11:22.6281910Z [23/12/2026 07:41:22] #1332 trials    round 82/150 (load) 72 passed in 16s, all passed
+2026-12-23T02:11:26.9103564Z [23/12/2026 07:41:26] #1333 trials    round 83/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:11:42.3521211Z [23/12/2026 07:41:42] #1334 trials    round 84/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:11:46.6107829Z [23/12/2026 07:41:46] #1335 trials    round 85/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:12:00.5901857Z [23/12/2026 07:42:00] #1336 trials    round 86/150 (load) 72 passed in 13s, all passed
+2026-12-23T02:12:04.9109963Z [23/12/2026 07:42:04] #1337 trials    round 87/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:12:19.1730468Z [23/12/2026 07:42:19] #1338 trials    round 88/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:12:23.4027559Z [23/12/2026 07:42:23] #1339 trials    round 89/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:12:39.8236800Z [23/12/2026 07:42:39] #1340 trials    round 90/150 (load) 72 passed in 16s, all passed
+2026-12-23T02:12:44.0378500Z [23/12/2026 07:42:44] #1341 trials    round 91/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:12:58.2627417Z [23/12/2026 07:42:58] #1342 trials    round 92/150 (load) 72 passed in 13s, all passed
+2026-12-23T02:13:02.8694513Z [23/12/2026 07:43:02] #1343 trials    round 93/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:13:16.8150092Z [23/12/2026 07:43:16] #1344 trials    round 94/150 (load) 72 passed in 13s, all passed
+2026-12-23T02:13:21.1600842Z [23/12/2026 07:43:21] #1345 trials    round 95/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:13:36.5722453Z [23/12/2026 07:43:36] #1346 trials    round 96/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:13:41.1983880Z [23/12/2026 07:43:41] #1347 trials    round 97/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:13:56.7100904Z [23/12/2026 07:43:56] #1348 trials    round 98/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:14:01.0054418Z [23/12/2026 07:44:01] #1349 trials    round 99/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:14:17.6164083Z [23/12/2026 07:44:17] #1350 trials    round 100/150 (load) 72 passed in 16s, all passed
+2026-12-23T02:14:22.0123984Z [23/12/2026 07:44:22] #1351 trials    round 101/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:14:36.6713914Z [23/12/2026 07:44:36] #1352 trials    round 102/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:14:41.3787632Z [23/12/2026 07:44:41] #1353 trials    round 103/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:14:58.3097227Z [23/12/2026 07:44:58] #1354 trials    round 104/150 (load) 72 passed in 16s, all passed
+2026-12-23T02:15:03.0341481Z [23/12/2026 07:45:03] #1355 trials    round 105/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:15:19.0419722Z [23/12/2026 07:45:19] #1356 trials    round 106/150 (load) 71 passed in 15s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+2026-12-23T02:15:23.3305308Z [23/12/2026 07:45:23] #1357 trials    round 107/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:15:38.2688447Z [23/12/2026 07:45:38] #1358 trials    round 108/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:15:42.5225632Z [23/12/2026 07:45:42] #1359 trials    round 109/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:15:56.1680330Z [23/12/2026 07:45:56] #1360 trials    round 110/150 (load) 72 passed in 13s, all passed
+2026-12-23T02:16:00.4012981Z [23/12/2026 07:46:00] #1361 trials    round 111/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:16:15.8618735Z [23/12/2026 07:46:15] #1362 trials    round 112/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:16:20.2382186Z [23/12/2026 07:46:20] #1363 trials    round 113/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:16:36.6377445Z [23/12/2026 07:46:36] #1364 trials    round 114/150 (load) 72 passed in 16s, all passed
+2026-12-23T02:16:40.8736490Z [23/12/2026 07:46:40] #1365 trials    round 115/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:16:54.8621547Z [23/12/2026 07:46:54] #1366 trials    round 116/150 (load) 72 passed in 13s, all passed
+2026-12-23T02:16:59.4348379Z [23/12/2026 07:46:59] #1367 trials    round 117/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:17:14.9004573Z [23/12/2026 07:47:14] #1368 trials    round 118/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:17:19.1350804Z [23/12/2026 07:47:19] #1369 trials    round 119/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:17:32.7861380Z [23/12/2026 07:47:32] #1370 trials    round 120/150 (load) 72 passed in 13s, all passed
+2026-12-23T02:17:37.0992894Z [23/12/2026 07:47:37] #1371 trials    round 121/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:17:53.9232486Z [23/12/2026 07:47:53] #1372 trials    round 122/150 (load) 72 passed in 16s, all passed
+2026-12-23T02:17:58.1912805Z [23/12/2026 07:47:58] #1373 trials    round 123/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:18:13.9940140Z [23/12/2026 07:48:13] #1374 trials    round 124/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:18:18.2938815Z [23/12/2026 07:48:18] #1375 trials    round 125/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:18:33.7999279Z [23/12/2026 07:48:33] #1376 trials    round 126/150 (load) 71 passed in 15s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+2026-12-23T02:18:38.0091881Z [23/12/2026 07:48:38] #1377 trials    round 127/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:18:52.7180034Z [23/12/2026 07:48:52] #1378 trials    round 128/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:18:56.8854396Z [23/12/2026 07:48:56] #1379 trials    round 129/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:19:12.6905012Z [23/12/2026 07:49:12] #1380 trials    round 130/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:19:16.9067436Z [23/12/2026 07:49:16] #1381 trials    round 131/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:19:32.9009531Z [23/12/2026 07:49:32] #1382 trials    round 132/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:19:37.0907690Z [23/12/2026 07:49:37] #1383 trials    round 133/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:19:52.9498369Z [23/12/2026 07:49:52] #1384 trials    round 134/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:19:57.2029343Z [23/12/2026 07:49:57] #1385 trials    round 135/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:20:13.3317824Z [23/12/2026 07:50:13] #1386 trials    round 136/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:20:17.5862542Z [23/12/2026 07:50:17] #1387 trials    round 137/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:20:32.0798784Z [23/12/2026 07:50:32] #1388 trials    round 138/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:20:36.2755474Z [23/12/2026 07:50:36] #1389 trials    round 139/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:20:51.0197057Z [23/12/2026 07:50:51] #1390 trials    round 140/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:20:55.2720065Z [23/12/2026 07:50:55] #1391 trials    round 141/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:21:10.9902706Z [23/12/2026 07:51:10] #1392 trials    round 142/150 (load) 71 passed in 15s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+2026-12-23T02:21:15.1532595Z [23/12/2026 07:51:15] #1393 trials    round 143/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:21:29.5279531Z [23/12/2026 07:51:29] #1394 trials    round 144/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:21:33.7132824Z [23/12/2026 07:51:33] #1395 trials    round 145/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:21:49.8320419Z [23/12/2026 07:51:49] #1396 trials    round 146/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:21:54.4748431Z [23/12/2026 07:51:54] #1397 trials    round 147/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:22:09.2480040Z [23/12/2026 07:52:09] #1398 trials    round 148/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:22:13.8873462Z [23/12/2026 07:52:13] #1399 trials    round 149/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:22:29.2408182Z [23/12/2026 07:52:29] #1400 trials    round 150/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:22:29.2434586Z [23/12/2026 07:52:29] #1401 checkpoint after_superstep after trials; next: evidence
+2026-12-23T02:22:30.0362570Z [23/12/2026 07:52:30] #1402 evidence  9652 tests over 1092 rounds on record; 3 flaky: structure.repo.test.ts › the repository's structure lets a driver load the driver model from... failed 6/42; lease-files.test.ts › a lease's files at lease end an upload still running when its lease... failed 84/1092; dispatcher-usage.test.ts › Dispatcher: usage.get usage.get answers INTERNAL to a call in fligh... failed 1/42; 0 failing every round
+2026-12-23T02:22:30.0384265Z [23/12/2026 07:52:30] #1403 checkpoint after_superstep after evidence; next: indictment
+2026-12-23T02:22:32.4461603Z [23/12/2026 07:52:32] #1404 checkpoint after_superstep after indictment; next: fix
+2026-12-23T02:22:33.8544589Z [23/12/2026 07:52:33] #1405 indictment #0 flaky, fixable; #1 flaky, fixable; #2 flaky, fixable
+2026-12-23T02:22:33.8546480Z [23/12/2026 07:52:33] #1406 fix       nothing to fix this sitting
+2026-12-23T02:22:34.4782863Z [23/12/2026 07:52:34] #1407 checkpoint after_superstep after fix; next: retrial
+2026-12-23T02:22:35.0914300Z [23/12/2026 07:52:35] #1408 checkpoint after_superstep after retrial; next: verdict
+2026-12-23T02:22:36.0175684Z [23/12/2026 07:52:36] #1409 checkpoint after_superstep after verdict; next: report
+2026-12-23T02:22:38.8553217Z [23/12/2026 07:52:38] #1410 report    sitting 13 closed; morning report updated at runs/2026-12-22/morning-report.md
+2026-12-23T02:22:38.8574784Z [23/12/2026 07:52:38] #1411 checkpoint after_superstep after report; next: final
+2026-12-23T02:22:38.8598245Z [23/12/2026 07:52:38] #1412 checkpoint after_superstep after final; next: none
+2026-12-23T02:22:38.8609046Z [23/12/2026 07:52:38] #1413 checkpoint finished after final; next: none
+2026-12-23T02:22:38.8615847Z [23/12/2026 07:52:38] #1414 system    sitting finished in 11 steps
+2026-12-23T02:22:38.8651730Z [23/12/2026 07:52:38] #1415 checkpoint after_superstep after input; next: docket
+2026-12-23T02:22:38.8788040Z [23/12/2026 07:52:38] #1416 docket    night 2026-12-22, sitting 14 (sweep): 784 test files, 6 rounds
+2026-12-23T02:22:38.8794755Z [23/12/2026 07:52:38] #1417 checkpoint after_superstep after docket; next: trials
+2026-12-23T02:23:46.6117207Z [23/12/2026 07:53:46] #1418 trials    round 1/6 (calm) 9652 passed in 67s, all passed
+2026-12-23T02:27:44.3039779Z [23/12/2026 07:57:44] #1419 trials    round 2/6 (load) 9652 passed in 237s, all passed
+2026-12-23T02:28:52.0109559Z [23/12/2026 07:58:52] #1420 trials    round 3/6 (calm) 9652 passed in 67s, all passed
+2026-12-23T02:32:39.3314398Z [23/12/2026 08:02:39] #1421 trials    round 4/6 (load) 9652 passed in 226s, all passed
+2026-12-23T02:33:44.5625425Z [23/12/2026 08:03:44] #1422 trials    round 5/6 (calm) 9652 passed in 64s, all passed
+2026-12-23T02:37:36.7724426Z [23/12/2026 08:07:36] #1423 trials    round 6/6 (load) 9651 passed in 231s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+2026-12-23T02:37:36.7741951Z [23/12/2026 08:07:36] #1424 checkpoint after_superstep after trials; next: evidence
+2026-12-23T02:37:37.6792302Z [23/12/2026 08:07:37] #1425 evidence  9652 tests over 1098 rounds on record; 3 flaky: structure.repo.test.ts › the repository's structure lets a driver load the driver model from... failed 6/48; lease-files.test.ts › a lease's files at lease end an upload still running when its lease... failed 85/1098; dispatcher-usage.test.ts › Dispatcher: usage.get usage.get answers INTERNAL to a call in fligh... failed 1/48; 0 failing every round
+2026-12-23T02:37:37.6808945Z [23/12/2026 08:07:37] #1426 checkpoint after_superstep after evidence; next: indictment
+2026-12-23T02:37:38.8998047Z [23/12/2026 08:07:38] #1427 checkpoint after_superstep after indictment; next: fix
+2026-12-23T02:37:40.4306893Z [23/12/2026 08:07:40] #1428 indictment #0 flaky, fixable; #1 flaky, fixable; #2 flaky
+2026-12-23T02:37:40.4308523Z [23/12/2026 08:07:40] #1429 fix       nothing to fix this sitting
+2026-12-23T02:37:41.1206261Z [23/12/2026 08:07:41] #1430 checkpoint after_superstep after fix; next: retrial
+2026-12-23T02:37:41.8590501Z [23/12/2026 08:07:41] #1431 checkpoint after_superstep after retrial; next: verdict
+2026-12-23T02:37:42.8377192Z [23/12/2026 08:07:42] #1432 checkpoint after_superstep after verdict; next: report
+2026-12-23T02:37:46.0416976Z [23/12/2026 08:07:46] #1433 report    sitting 14 closed; morning report updated at runs/2026-12-22/morning-report.md
+2026-12-23T02:37:46.0430392Z [23/12/2026 08:07:46] #1434 checkpoint after_superstep after report; next: final
+2026-12-23T02:37:46.0444062Z [23/12/2026 08:07:46] #1435 checkpoint after_superstep after final; next: none
+2026-12-23T02:37:46.0455025Z [23/12/2026 08:07:46] #1436 checkpoint finished after final; next: none
+2026-12-23T02:37:46.0460408Z [23/12/2026 08:07:46] #1437 system    sitting finished in 10 steps
+2026-12-23T02:37:46.0493344Z [23/12/2026 08:07:46] #1438 checkpoint after_superstep after input; next: docket
+2026-12-23T02:37:46.0499842Z [23/12/2026 08:07:46] #1439 docket    night 2026-12-22, sitting 15 (focus): 6 test files, 150 rounds
+2026-12-23T02:37:46.0506499Z [23/12/2026 08:07:46] #1440 checkpoint after_superstep after docket; next: trials
+2026-12-23T02:37:50.3623735Z [23/12/2026 08:07:50] #1441 trials    round 1/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:38:05.6198716Z [23/12/2026 08:08:05] #1442 trials    round 2/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:38:09.9756771Z [23/12/2026 08:08:09] #1443 trials    round 3/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:38:25.7992213Z [23/12/2026 08:08:25] #1444 trials    round 4/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:38:30.1291657Z [23/12/2026 08:08:30] #1445 trials    round 5/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:38:47.2081230Z [23/12/2026 08:08:47] #1446 trials    round 6/150 (load) 72 passed in 16s, all passed
+2026-12-23T02:38:51.5126026Z [23/12/2026 08:08:51] #1447 trials    round 7/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:39:08.3362384Z [23/12/2026 08:09:08] #1448 trials    round 8/150 (load) 72 passed in 16s, all passed
+2026-12-23T02:39:12.6605431Z [23/12/2026 08:09:12] #1449 trials    round 9/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:39:28.2551482Z [23/12/2026 08:09:28] #1450 trials    round 10/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:39:32.6030060Z [23/12/2026 08:09:32] #1451 trials    round 11/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:39:47.2181437Z [23/12/2026 08:09:47] #1452 trials    round 12/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:39:51.6032036Z [23/12/2026 08:09:51] #1453 trials    round 13/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:40:08.2483774Z [23/12/2026 08:10:08] #1454 trials    round 14/150 (load) 72 passed in 16s, all passed
+2026-12-23T02:40:12.9422106Z [23/12/2026 08:10:12] #1455 trials    round 15/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:40:29.9709555Z [23/12/2026 08:10:29] #1456 trials    round 16/150 (load) 72 passed in 16s, all passed
+2026-12-23T02:40:34.3589710Z [23/12/2026 08:10:34] #1457 trials    round 17/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:40:51.1449657Z [23/12/2026 08:10:51] #1458 trials    round 18/150 (load) 72 passed in 16s, all passed
+2026-12-23T02:40:55.5064869Z [23/12/2026 08:10:55] #1459 trials    round 19/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:41:11.0986535Z [23/12/2026 08:11:11] #1460 trials    round 20/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:41:15.4828692Z [23/12/2026 08:11:15] #1461 trials    round 21/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:41:30.3721367Z [23/12/2026 08:11:30] #1462 trials    round 22/150 (load) 71 passed in 14s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+2026-12-23T02:41:34.5716969Z [23/12/2026 08:11:34] #1463 trials    round 23/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:41:50.2902525Z [23/12/2026 08:11:50] #1464 trials    round 24/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:41:54.5669629Z [23/12/2026 08:11:54] #1465 trials    round 25/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:42:09.3069962Z [23/12/2026 08:12:09] #1466 trials    round 26/150 (load) 71 passed in 14s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+2026-12-23T02:42:13.6709391Z [23/12/2026 08:12:13] #1467 trials    round 27/150 (calm) 71 passed in 4s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+2026-12-23T02:42:29.1608866Z [23/12/2026 08:12:29] #1468 trials    round 28/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:42:33.4755146Z [23/12/2026 08:12:33] #1469 trials    round 29/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:42:48.9537363Z [23/12/2026 08:12:48] #1470 trials    round 30/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:42:53.2828554Z [23/12/2026 08:12:53] #1471 trials    round 31/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:43:09.3708452Z [23/12/2026 08:13:09] #1472 trials    round 32/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:43:13.6768168Z [23/12/2026 08:13:13] #1473 trials    round 33/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:43:28.7078286Z [23/12/2026 08:13:28] #1474 trials    round 34/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:43:33.0518977Z [23/12/2026 08:13:33] #1475 trials    round 35/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:43:48.3785822Z [23/12/2026 08:13:48] #1476 trials    round 36/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:43:52.6132142Z [23/12/2026 08:13:52] #1477 trials    round 37/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:44:09.6647478Z [23/12/2026 08:14:09] #1478 trials    round 38/150 (load) 71 passed in 16s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+2026-12-23T02:44:13.8431002Z [23/12/2026 08:14:13] #1479 trials    round 39/150 (calm) 72 passed in 3s, all passed
+2026-12-23T02:44:28.4589001Z [23/12/2026 08:14:28] #1480 trials    round 40/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:44:32.7233914Z [23/12/2026 08:14:32] #1481 trials    round 41/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:44:46.4192500Z [23/12/2026 08:14:46] #1482 trials    round 42/150 (load) 72 passed in 13s, all passed
+2026-12-23T02:44:50.7181467Z [23/12/2026 08:14:50] #1483 trials    round 43/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:45:06.6967267Z [23/12/2026 08:15:06] #1484 trials    round 44/150 (load) 71 passed in 15s, 1 failed: lease-files.test.ts › a lease's files at lease end an upload still running when its lease...
+2026-12-23T02:45:10.9830341Z [23/12/2026 08:15:10] #1485 trials    round 45/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:45:26.8098533Z [23/12/2026 08:15:26] #1486 trials    round 46/150 (load) 72 passed in 15s, all passed
+2026-12-23T02:45:31.0753773Z [23/12/2026 08:15:31] #1487 trials    round 47/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:45:45.5464799Z [23/12/2026 08:15:45] #1488 trials    round 48/150 (load) 72 passed in 14s, all passed
+2026-12-23T02:45:49.8009700Z [23/12/2026 08:15:49] #1489 trials    round 49/150 (calm) 72 passed in 4s, all passed
+2026-12-23T02:45:50.5344166Z [23/12/2026 08:15:50] #1490 checkpoint failed after docket; next: none
+2026-12-23T02:45:50.5367670Z [23/12/2026 08:15:50] #1491 system    adjourned during trials; the next shift picks it up
+2026-12-23T02:45:50.5371518Z [23/12/2026 08:15:50] #1492 system    shift ends; 5 minutes were left

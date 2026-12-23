@@ -1,0 +1,19 @@
+{
+  "target": {
+    "name": "gemini-cli",
+    "repo": "https://github.com/google-gemini/gemini-cli.git",
+    "ref": "2c4e541ce7e0b0b01800f46a6c64c35a4c316979",
+    "dir": ".court/gemini-cli"
+  },
+  "install": ["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"],
+  "testCommand": ["node", "node_modules/vitest/vitest.mjs", "run", "--root", "packages/core", "--reporter=json", "--outputFile={out}", "{files}"],
+  "docket": {
+    "sittings": [
+      { "name": "core sweep", "find": { "dirs": ["packages/core/src"], "match": "\\.test\\.tsx?$", "skip": "\\.integration\\.test\\." }, "rounds": 6 }
+    ]
+  },
+  "trials": { "roundTimeoutSeconds": 900, "stopMarginSeconds": 300 },
+  "fix": { "maxCases": 1, "maxSuspects": 5, "timeoutSeconds": 600 },
+  "retrial": { "rounds": 40 },
+  "model": "google:gemini-3.5-flash-lite"
+}

@@ -28,3 +28,18 @@ test("tally splits failures into calm and under load", () => {
   assert.equal(outcomes.b.failuresCalm, 1);
   assert.deepEqual(outcomes.b.excerpts, ["x", "z"]);
 });
+
+test("a large ledger is gzipped into an archive and still reads back whole", async () => {
+  const { mkdtempSync, readdirSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { Ledger } = await import("../src/ledger.mjs");
+  const dir = mkdtempSync(join(tmpdir(), "ledger-rotate-"));
+  const ledger = new Ledger(join(dir, "ledger.jsonl"));
+  for (let i = 1; i <= 5; i++) ledger.record({ kind: "round", phase: "p", round: i });
+  ledger.rotate();
+  ledger.record({ kind: "round", phase: "p", round: 6 });
+  assert.deepEqual(readdirSync(dir).sort(), ["ledger-0001.jsonl.gz", "ledger.jsonl"]);
+  assert.equal(ledger.rounds("p").length, 6);
+  assert.equal(ledger.hasRound("p", 3), true);
+});

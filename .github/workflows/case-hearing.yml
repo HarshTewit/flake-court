@@ -1,0 +1,122 @@
+# A case hearing: Flake Court on another project, kept apart from the nightly simlock record.
+# Each case lives in cases/<name>/ with its own config, state and runs; the court works there.
+name: Case hearing
+
+on:
+  workflow_dispatch:
+    inputs:
+      case:
+        description: The case folder under cases/ (like podium)
+        required: true
+      minutes:
+        description: Shift length in minutes
+        default: "50"
+      until:
+        description: Keep starting shifts until this time (UTC, like 2026-12-23T12:30:00Z); empty for one shift
+        default: ""
+
+permissions:
+  contents: write
+  actions: write # to start the next shift of a long hearing
+
+concurrency:
+  group: case-${{ inputs.case }}
+  cancel-in-progress: false
+
+jobs:
+  hearing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      TIRION_HOME: ${{ github.workspace }}/.court/tirion-home
+      TIRION_MODEL: ${{ vars.TIRION_MODEL || 'gemini-3.1-flash-lite' }}
+      CASE: ${{ inputs.case }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Check the case name
+        run: |
+          case "$CASE" in *[!a-z0-9-]*|"") echo "case must be lower-case letters, digits and dashes"; exit 2 ;; esac
+          test -f "cases/$CASE/court.config.json"
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Keep the target checkout and its dependencies between shifts
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: cases/${{ inputs.case }}/.court
+          key: case-${{ inputs.case }}-${{ hashFiles(format('cases/{0}/court.config.json', inputs.case)) }}
+
+      - name: Install Flake Court
+        run: npm ci --ignore-scripts
+
+      - name: Install Tirion CLI
+        run: |
+          # the installer is pinned to one commit and checked against its SHA-256 before it runs;
+          # it then checks the release's own signature
+          installer="$RUNNER_TEMP/tirion-install.sh"
+          curl --proto '=https' --tlsv1.2 -fsS -o "$installer" \
+            https://raw.githubusercontent.com/tirioncode/tirion/b444b88eeaa0f5767c575011a77dfcdf78b6b376/install.sh
+          echo "a23306f3cc679eca5a225a3b2da5a92ebcfccba6db4b08c02101a98c74ad34fb  $installer" | sha256sum --check --strict
+          sh "$installer" --no-shell-update --version 0.6.0.998
+          echo "TIRION_BIN=$HOME/.local/bin/tirion" >> "$GITHUB_ENV"
+
+      - name: Point Tirion at Gemini, with telemetry and traces off
+        run: |
+          mkdir -p "$TIRION_HOME/config"
+          cat > "$TIRION_HOME/config/user-settings.toml" <<TOML
+          [provider_profiles.gemini]
+          service = "google"
+          authentication = { primary = { source = "environment", name = "GEMINI_API_KEY" } }
+
+          [model_profiles.night]
+          provider_profile = "gemini"
+          base_model = "${TIRION_MODEL}"
+
+          [roles]
+          build = "night"
+
+          [telemetry]
+          enabled = false
+
+          [traces]
+          uploads_enabled = false
+          TOML
+          "$TIRION_BIN" --version
+
+      - name: Work the shift
+        working-directory: cases/${{ inputs.case }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MINUTES: ${{ inputs.minutes || '50' }}
+        run: node ../../src/cli.mjs shift --minutes "$MINUTES"
+
+      - name: Commit the case record
+        if: always()
+        run: |
+          git config user.name "flake-court[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "cases/$CASE/runs" "cases/$CASE/state"
+          git diff --cached --quiet && exit 0
+          git commit -m "case $CASE: $(tail -n 1 "cases/$CASE/runs/night-shift.log" | cut -c1-80)"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase --quiet origin "$GITHUB_REF_NAME" && git push --quiet origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((attempt * 5))
+          done
+          exit 1
+
+      - name: Start the next shift
+        if: always() && inputs.until != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UNTIL: ${{ inputs.until }}
+          MINUTES: ${{ inputs.minutes }}
+        run: |
+          case "$UNTIL" in [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T[0-9][0-9]:[0-9][0-9]:[0-9][0-9]Z) ;; *) echo "until must look like 2026-12-23T12:30:00Z"; exit 2 ;; esac
+          if [ "$(date -u +%s)" -lt "$(( $(date -u -d "$UNTIL" +%s) - 600 ))" ]; then
+            gh workflow run case-hearing.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f case="$CASE" -f minutes="$MINUTES" -f until="$UNTIL"
+          else
+            echo "the hearing's end time has come: no next shift"
+          fi

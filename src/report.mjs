@@ -1,7 +1,7 @@
 // The morning report: what the court did overnight, what it found, what it fixed, and what went
 // wrong, written for someone with a coffee and two minutes.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { tally } from "./ledger.mjs";
 import { classify, fisherImprovement, wilson } from "./stats.mjs";
 
@@ -47,7 +47,23 @@ function sittingsOf(entries) {
 }
 
 /** Build the night's numbers from the ledger alone, so the report never claims more than the record. */
-export function nightSummary(entries) {
+/**
+ * A patch that only gives the test more time is not a fix: the test still races, it just has
+ * longer to win. Strip the numbers and timeout words from the changed lines; if the removed and
+ * added lines then read the same, the patch did nothing but move a time limit.
+ */
+export function isTimeLimitOnly(diff) {
+  if (!diff) return false;
+  const changed = diff.split("\n").filter((l) => /^[+-]/.test(l) && !/^(\+\+\+|---)/.test(l));
+  if (changed.length === 0) return false;
+  const squash = (l) => l.slice(1).replace(/\b(test|hook)?timeout\b/gi, "").replace(/[\d_,\s]/g, "");
+  const removed = changed.filter((l) => l.startsWith("-")).map(squash).filter(Boolean).sort();
+  const added = changed.filter((l) => l.startsWith("+")).map(squash).filter(Boolean).sort();
+  const touchesTime = changed.some((l) => l.startsWith("+") && (/\d{4,}/.test(l.replace(/_/g, "")) || /timeout/i.test(l)));
+  return touchesTime && removed.join("\n") === added.join("\n");
+}
+
+export function nightSummary(entries, readPatch = () => null) {
   const rounds = entries.filter((e) => e.kind === "round");
   const trialRounds = rounds.filter((e) => e.phase.endsWith(":trials"));
   const testRuns = rounds.reduce((n, e) => n + Object.keys(e.results ?? {}).length, 0);
@@ -67,7 +83,7 @@ export function nightSummary(entries) {
     const a = { failures: after.failures, runs: after.passes + after.failures };
     const p = fisherImprovement(b, a);
     let outcome = "not proven";
-    if (a.failures === 0 && p < 0.05) outcome = "fixed";
+    if (a.failures === 0 && p < 0.05) outcome = isTimeLimitOnly(readPatch(f.patchFile)) ? "time limit raised" : "fixed";
     else if (a.failures > 0 && a.failures / a.runs >= b.failures / b.runs) outcome = "fix failed";
     return { ...f, before: b, after: a, p, outcome };
   });
@@ -90,6 +106,8 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 function headline(s) {
   const fixed = s.verdicts.filter((v) => v.outcome === "fixed").length;
+  const timeOnly = s.verdicts.filter((v) => v.outcome === "time limit raised").length;
+  if (fixed === 0 && timeOnly > 0) return `**${plural(s.flaky.length, "flaky test")} caught; no real fix yet.** ${timeOnly === 1 ? "One patch" : `${timeOnly} patches`} only raised a time limit, which hides a flaky test rather than fixing it.`;
   if (fixed > 0) return `**${plural(fixed, "flaky test")} fixed and proven, ${s.flaky.length} caught in all.** Patches are in \`patches/\`, ready for a pull request.`;
   if (s.flaky.length > 0) return `**${plural(s.flaky.length, "flaky test")} caught; no fix proven yet.** Details below.`;
   return "**Quiet night: no flaky tests caught.** Every test passed every round.";
@@ -124,7 +142,12 @@ function targetLine(config) {
 
 export function renderMorningReport({ night, ledger, runsDir, config }) {
   const entries = ledger.entries();
-  const s = nightSummary(entries);
+  const readPatch = (file) => {
+    if (!file) return null;
+    const local = join(runsDir, "patches", basename(file));
+    return existsSync(local) ? readFileSync(local, "utf8") : null;
+  };
+  const s = nightSummary(entries, readPatch);
   const span = shiftSpan(join(runsDir, "..", "night-shift.log"));
   const lines = [`# Morning report: night of ${night}`, "", headline(s), "", targetLine(config)];
   if (span) lines.push(`Log spans: ${span.first} to ${span.last} (${process.env.COURT_TIME_ZONE ?? "Asia/Kolkata"})`);

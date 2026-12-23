@@ -27,3 +27,14 @@ test("a fix that fails as often as before has failed", () => {
   const s = nightSummary(ledger({ trialFailures: 4, trialRuns: 40, retrialFailures: 12, retrialRuns: 100 }));
   assert.equal(s.verdicts[0].outcome, "fix failed");
 });
+
+test("a patch that only raises a time limit is not counted as a fix", async () => {
+  const { isTimeLimitOnly } = await import("../src/report.mjs");
+  const bump = "--- a/x.test.ts\n+++ b/x.test.ts\n@@ -1 +1 @@\n-  });\n+  }, 60000);\n";
+  const config = "-    testTimeout: 5_000,\n+    testTimeout: 30_000,\n";
+  const real = "-  await sleep(25);\n+  await until(() => cache.ready);\n";
+  assert.equal(isTimeLimitOnly(bump), true);
+  assert.equal(isTimeLimitOnly(config), true);
+  assert.equal(isTimeLimitOnly(real), false);
+  assert.equal(isTimeLimitOnly(""), false);
+});
