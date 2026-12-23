@@ -32,3 +32,33 @@
 [23/12/2026 12:01:32] #0032 checkpoint failed after docket; next: none
 [23/12/2026 12:01:32] #0033 system    adjourned during trials; the next shift picks it up
 [23/12/2026 12:01:32] #0034 system    shift ends; 0 minutes were left
+[23/12/2026 12:02:15] #0035 system    shift starts: 50 minutes, model google:gemini-3.5-flash-lite, Tirion ready
+[23/12/2026 12:02:15] #0036 system    resuming sitting 1 at the step that stopped (the last run stopped at this step)
+[23/12/2026 12:05:06] #0037 trials    round 3/6 (calm) 6126 passed in 171s, 133 failed: event-translator.test.ts › (file failed to load); legacy-agent-session.test.ts › (file failed to load); agent-tool.test.ts › (file failed to load); agentLoader.test.ts › (file failed to load)
+[23/12/2026 12:15:06] #0038 trials    round 4/6 (load) 6125 passed in 598s, 134 failed: event-translator.test.ts › (file failed to load); legacy-agent-session.test.ts › (file failed to load); agent-tool.test.ts › (file failed to load); agentLoader.test.ts › (file failed to load)
+[23/12/2026 12:17:58] #0039 trials    round 5/6 (calm) 6126 passed in 172s, 133 failed: event-translator.test.ts › (file failed to load); legacy-agent-session.test.ts › (file failed to load); agent-tool.test.ts › (file failed to load); agentLoader.test.ts › (file failed to load)
+[23/12/2026 12:27:58] #0040 trials    round 6/6 (load) 6125 passed in 599s, 134 failed: event-translator.test.ts › (file failed to load); legacy-agent-session.test.ts › (file failed to load); agent-tool.test.ts › (file failed to load); agentLoader.test.ts › (file failed to load)
+[23/12/2026 12:27:58] #0041 checkpoint after_superstep after trials; next: evidence
+[23/12/2026 12:27:59] #0042 evidence  6292 tests over 12 rounds on record; no test failed some rounds and passed others; 5 failing every round
+[23/12/2026 12:27:59] #0043 checkpoint after_superstep after evidence; next: indictment
+[23/12/2026 12:28:09] #0044 checkpoint after_superstep after indictment; next: fix
+[23/12/2026 12:28:09] #0045 indictment #0 broken; #1 broken; #2 broken; #3 broken; #4 broken
+[23/12/2026 12:28:09] #0046 fix       nothing to fix this sitting
+[23/12/2026 12:28:09] #0047 checkpoint after_superstep after fix; next: retrial
+[23/12/2026 12:28:09] #0048 checkpoint after_superstep after retrial; next: verdict
+[23/12/2026 12:28:10] #0049 checkpoint after_superstep after verdict; next: report
+[23/12/2026 12:28:11] #0050 report    sitting 1 closed; morning report updated at runs/2026-12-23/morning-report.md
+[23/12/2026 12:28:11] #0051 checkpoint after_superstep after report; next: final
+[23/12/2026 12:28:11] #0052 checkpoint after_superstep after final; next: none
+[23/12/2026 12:28:11] #0053 checkpoint finished after final; next: none
+[23/12/2026 12:28:11] #0054 system    sitting finished in 11 steps
+[23/12/2026 12:28:11] #0055 checkpoint after_superstep after input; next: docket
+[23/12/2026 12:28:11] #0056 docket    night 2026-12-23, sitting 2 (core sweep): 428 test files, 6 rounds
+[23/12/2026 12:28:11] #0057 checkpoint after_superstep after docket; next: trials
+[23/12/2026 12:31:06] #0058 trials    round 1/6 (calm) 6126 passed in 175s, 133 failed: event-translator.test.ts › (file failed to load); legacy-agent-session.test.ts › (file failed to load); agent-tool.test.ts › (file failed to load); agentLoader.test.ts › (file failed to load)
+[23/12/2026 12:41:25] #0059 trials    round 2/6 (load) 6125 passed in 617s, 134 failed: event-translator.test.ts › (file failed to load); legacy-agent-session.test.ts › (file failed to load); agent-tool.test.ts › (file failed to load); agentLoader.test.ts › (file failed to load)
+[23/12/2026 12:44:21] #0060 trials    round 3/6 (calm) 6126 passed in 175s, 133 failed: event-translator.test.ts › (file failed to load); legacy-agent-session.test.ts › (file failed to load); agent-tool.test.ts › (file failed to load); agentLoader.test.ts › (file failed to load)
+[23/12/2026 12:54:35] #0061 trials    round 4/6 (load) 6123 passed in 613s, 136 failed: event-translator.test.ts › (file failed to load); legacy-agent-session.test.ts › (file failed to load); agent-tool.test.ts › (file failed to load); agentLoader.test.ts › (file failed to load)
+[23/12/2026 12:54:35] #0062 checkpoint failed after docket; next: none
+[23/12/2026 12:54:35] #0063 system    adjourned during trials; the next shift picks it up
+[23/12/2026 12:54:35] #0064 system    shift ends; 0 minutes were left
