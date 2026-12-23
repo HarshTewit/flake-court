@@ -1,5 +1,5 @@
 {
-  "nextSitting": 9,
+  "nextSitting": 11,
   "failures": {
     "sitting-0": 0,
     "sitting-1": 0,
@@ -8,6 +8,8 @@
     "sitting-4": 0,
     "sitting-5": 0,
     "sitting-6": 0,
-    "sitting-7": 0
+    "sitting-7": 0,
+    "sitting-8": 0,
+    "sitting-9": 0
   }
 }
