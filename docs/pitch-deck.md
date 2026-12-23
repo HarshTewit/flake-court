@@ -82,7 +82,7 @@ The report says how many failures came under load, which is usually the first cl
 ## Honest by design
 
 - A fix counts as **proven** only with zero failures in retrial and p < 0.05 (Fisher exact test).
-- Retries, skips and timeout-only changes are against the fixer's rules.
+- Retries, skips and timeout-only changes are against the fixer's rules. When Tirion raised a time limit anyway, the report called it "time limit raised", not "fixed".
 - The morning report is built from the ledger, and always has a "What went wrong" section.
 - Nothing goes upstream without a person: the court writes patches, a maintainer opens the PR.
 
@@ -92,15 +92,27 @@ The report says how many failures came under load, which is usually the first cl
 
 - Callstack's open-source control plane for iOS simulators and Android emulators.
 - Its maintainers have open reports of tests that fail only on loaded runners, including one in `lease-files.test.ts` on Linux.
-- The court sits on 18 daemon test files, pinned to one commit.
+- Pinned to commit `43671ce`, the day before the maintainers' fix.
 
-**Results:** see `runs/` and the morning report.
+**Night of Dec 22:** 1,096 trial rounds, 519,992 test runs, 9,652 tests watched, shifts running on their own from 2:05 to 9:02 AM IST.
+
+- `lease-files.test.ts`: failed **81 of 1,096** runs, 78 of them under load.
+- `structure.repo.test.ts`: timed out 8 of 46 runs, all under load.
+- Then the court put the maintainers' own fix (`f8e3db4`) on trial under the same load: **0 of 356** runs failed (p < 0.0001).
+
+---
+
+## Beyond one project
+
+- **podium:** its Markdown speed test, reported flaky on Dec 23, failed **18 of 30** load runs and **0 of 30** calm runs.
+- **Google's gemini-cli:** 6,274 core tests over 8 rounds, no flaky test found. A quiet night is a result too.
+- Each project is a folder under `cases/` with its own config, ledger and log.
 
 ---
 
 ## Would a real team leave it running?
 
-- Runs on a free GitHub Actions schedule, one secret to set up.
+- Runs on GitHub Actions in shifts that start each other, one secret to set up.
 - Costs nothing on Gemini's free tier; the trials need no model at all.
 - Points at any project whose test runner writes a Jest or Vitest JSON report.
 - Gives back a two-minute read and ready patches, not another dashboard.

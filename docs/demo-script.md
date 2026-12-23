@@ -20,7 +20,7 @@ The rules ask for three things on screen: Tirion, the agents running, and the pu
 **0:40 to 1:20 · Last night** (morning report, then `runs/night-shift.log`)
 - Scroll the morning report: what was caught, the failure rates, the fixed-and-proven line, "What went wrong".
 - Switch to the night log and scroll fast from the first line to the last, so the timestamps show the hours.
-> "That's last night: [N] rounds, [N] test runs, over [N] hours, nobody touching it."
+> "That's last night: 1,096 trial rounds, 519,992 test runs, shifts running on their own from 2 to 9 AM."
 
 **1:20 to 1:55 · Tirion** (Actions log, then the patch)
 - Show the Actions step where the log says "Tirion is working on …" and then "Tirion changed N lines".
