@@ -1,0 +1,74 @@
+[23/12/2026 11:11:08] #0001 system    shift starts: 50 minutes, model google:gemini-3.5-flash-lite, Tirion ready
+[23/12/2026 11:11:08] #0002 checkpoint after_superstep after input; next: docket
+[23/12/2026 11:11:08] #0003 docket    cloning podium at 4a8b9fa6d
+[23/12/2026 11:11:09] #0004 docket    installing podium's dependencies
+[23/12/2026 11:11:12] #0005 docket    night 2026-12-22, sitting 0 (focus): 1 test files, 60 rounds
+[23/12/2026 11:11:12] #0006 checkpoint after_superstep after docket; next: trials
+[23/12/2026 11:11:25] #0007 trials    round 1/60 (calm) 43 passed in 13s, all passed
+[23/12/2026 11:12:34] #0008 trials    round 2/60 (load) 43 passed in 68s, all passed
+[23/12/2026 11:12:47] #0009 trials    round 3/60 (calm) 43 passed in 13s, all passed
+[23/12/2026 11:13:54] #0010 trials    round 4/60 (load) 42 passed in 67s, 1 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link text then a...
+[23/12/2026 11:14:08] #0011 trials    round 5/60 (calm) 43 passed in 13s, all passed
+[23/12/2026 11:15:14] #0012 trials    round 6/60 (load) 43 passed in 66s, all passed
+[23/12/2026 11:15:27] #0013 trials    round 7/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 11:16:38] #0014 trials    round 8/60 (load) 43 passed in 71s, all passed
+[23/12/2026 11:16:51] #0015 trials    round 9/60 (calm) 43 passed in 13s, all passed
+[23/12/2026 11:18:00] #0016 trials    round 10/60 (load) 43 passed in 68s, all passed
+[23/12/2026 11:18:13] #0017 trials    round 11/60 (calm) 43 passed in 13s, all passed
+[23/12/2026 11:19:19] #0018 trials    round 12/60 (load) 41 passed in 66s, 2 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link opens; Markdown.test.tsx › Markdown stays linear on pathological input (#362) link text then a...
+[23/12/2026 11:19:32] #0019 trials    round 13/60 (calm) 43 passed in 13s, all passed
+[23/12/2026 11:20:36] #0020 trials    round 14/60 (load) 43 passed in 63s, all passed
+[23/12/2026 11:20:49] #0021 trials    round 15/60 (calm) 43 passed in 13s, all passed
+[23/12/2026 11:22:00] #0022 trials    round 16/60 (load) 41 passed in 70s, 2 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link opens; Markdown.test.tsx › Markdown stays linear on pathological input (#362) link text then a...
+[23/12/2026 11:22:13] #0023 trials    round 17/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 11:23:23] #0024 trials    round 18/60 (load) 43 passed in 69s, all passed
+[23/12/2026 11:23:36] #0025 trials    round 19/60 (calm) 43 passed in 13s, all passed
+[23/12/2026 11:24:40] #0026 trials    round 20/60 (load) 42 passed in 64s, 1 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link opens
+[23/12/2026 11:24:53] #0027 trials    round 21/60 (calm) 43 passed in 13s, all passed
+[23/12/2026 11:26:00] #0028 trials    round 22/60 (load) 42 passed in 67s, 1 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link url nested ...
+[23/12/2026 11:26:13] #0029 trials    round 23/60 (calm) 43 passed in 13s, all passed
+[23/12/2026 11:27:18] #0030 trials    round 24/60 (load) 43 passed in 64s, all passed
+[23/12/2026 11:27:31] #0031 trials    round 25/60 (calm) 43 passed in 13s, all passed
+[23/12/2026 11:28:39] #0032 trials    round 26/60 (load) 43 passed in 68s, all passed
+[23/12/2026 11:28:52] #0033 trials    round 27/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 11:29:59] #0034 trials    round 28/60 (load) 42 passed in 66s, 1 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link url nested ...
+[23/12/2026 11:30:12] #0035 trials    round 29/60 (calm) 43 passed in 13s, all passed
+[23/12/2026 11:31:21] #0036 trials    round 30/60 (load) 41 passed in 69s, 2 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link text then c...; Markdown.test.tsx › Markdown stays linear on pathological input (#362) link url nested ...
+[23/12/2026 11:31:35] #0037 trials    round 31/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 11:32:45] #0038 trials    round 32/60 (load) 43 passed in 70s, all passed
+[23/12/2026 11:32:59] #0039 trials    round 33/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 11:34:00] #0040 trials    round 34/60 (load) 43 passed in 61s, all passed
+[23/12/2026 11:34:14] #0041 trials    round 35/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 11:35:22] #0042 trials    round 36/60 (load) 43 passed in 68s, all passed
+[23/12/2026 11:35:36] #0043 trials    round 37/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 11:36:46] #0044 trials    round 38/60 (load) 43 passed in 70s, all passed
+[23/12/2026 11:37:00] #0045 trials    round 39/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 11:38:07] #0046 trials    round 40/60 (load) 42 passed in 67s, 1 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link opens
+[23/12/2026 11:38:20] #0047 trials    round 41/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 11:39:29] #0048 trials    round 42/60 (load) 42 passed in 69s, 1 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link opens
+[23/12/2026 11:39:43] #0049 trials    round 43/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 11:40:47] #0050 trials    round 44/60 (load) 43 passed in 64s, all passed
+[23/12/2026 11:41:01] #0051 trials    round 45/60 (calm) 43 passed in 13s, all passed
+[23/12/2026 11:42:06] #0052 trials    round 46/60 (load) 42 passed in 66s, 1 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) many dash lines
+[23/12/2026 11:42:20] #0053 trials    round 47/60 (calm) 43 passed in 13s, all passed
+[23/12/2026 11:43:33] #0054 trials    round 48/60 (load) 41 passed in 73s, 2 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link opens; Markdown.test.tsx › Markdown stays linear on pathological input (#362) link text then a...
+[23/12/2026 11:43:46] #0055 trials    round 49/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 11:44:49] #0056 trials    round 50/60 (load) 42 passed in 62s, 1 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link text then a...
+[23/12/2026 11:45:02] #0057 trials    round 51/60 (calm) 43 passed in 13s, all passed
+[23/12/2026 11:46:06] #0058 trials    round 52/60 (load) 42 passed in 64s, 1 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link opens
+[23/12/2026 11:46:20] #0059 trials    round 53/60 (calm) 43 passed in 13s, all passed
+[23/12/2026 11:47:23] #0060 trials    round 54/60 (load) 42 passed in 63s, 1 failed: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link text then a...
+[23/12/2026 11:47:36] #0061 trials    round 55/60 (calm) 43 passed in 14s, all passed
+[23/12/2026 11:48:43] #0062 trials    round 56/60 (load) 43 passed in 67s, all passed
+[23/12/2026 11:48:56] #0063 trials    round 57/60 (calm) 43 passed in 13s, all passed
+[23/12/2026 11:50:03] #0064 trials    round 58/60 (load) 43 passed in 66s, all passed
+[23/12/2026 11:50:16] #0065 trials    round 59/60 (calm) 43 passed in 13s, all passed
+[23/12/2026 11:51:18] #0066 trials    round 60/60 (load) 43 passed in 62s, all passed
+[23/12/2026 11:51:18] #0067 checkpoint after_superstep after trials; next: evidence
+[23/12/2026 11:51:18] #0068 evidence  43 tests over 60 rounds on record; 5 flaky: Markdown.test.tsx › Markdown stays linear on pathological input (#362) link opens failed 7/60; Markdown.test.tsx › Markdown stays linear on pathological input (#362) link text then a... failed 6/60; Markdown.test.tsx › Markdown stays linear on pathological input (#362) link url nested ... failed 3/60; Markdown.test.tsx › Markdown stays linear on pathological input (#362) link text then c... failed 1/60; Markdown.test.tsx › Markdown stays linear on pathological input (#362) many dash lines failed 1/60; 0 failing every round
+[23/12/2026 11:51:18] #0069 checkpoint after_superstep after evidence; next: indictment
+[23/12/2026 11:51:20] #0070 checkpoint after_superstep after indictment; next: fix
+[23/12/2026 11:51:20] #0071 indictment #0 flaky, fixable; #1 flaky, fixable; #2 flaky, fixable; #3 flaky; #4 flaky
+[23/12/2026 11:51:20] #0072 checkpoint failed after indictment; next: none
+[23/12/2026 11:51:20] #0073 system    adjourned during fix; the next shift picks it up
+[23/12/2026 11:51:20] #0074 system    shift ends; 10 minutes were left
